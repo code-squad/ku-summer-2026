@@ -1,0 +1,348 @@
+<!DOCTYPE html><html><head><!-- frame-runtime --><base href="/_f/1785222040-9d45/"><script>window.__FRAME_PREAMBLE={"capabilities":{"downloads":"downloads.BABDwU1K.js","mcp":"mcp.hoz5jxDa.js","permissions":"permissions.ByA9Fd8x.js","self":"self.D3u1zjZe.js","user":"user.Cp1-RnjB.js"},"transforms":"_transforms.DYk1Ltlh.js","comments":"_comments.DiwQajF_.js","translate":"_translate.C5leZL2A.js"}</script><script>(function(){"use strict";const Ee="modulepreload",we=function(e){return"/"+e},Se={},ee=function(t,n,l){let i=Promise.resolve();function s(f){const c=new Event("vite:preloadError",{cancelable:!0});if(c.payload=f,window.dispatchEvent(c),!c.defaultPrevented)throw f}return i.then(f=>{for(const c of f||[])c.status==="rejected"&&s(c.reason);return t().catch(s)})},te=["light","dark","system"];function ne(e){if(e===null||typeof e!="object")return!1;const t=e.__frame_init;return t!==null&&typeof t=="object"}function W(e){return e!==null&&typeof e=="object"&&e.__frame_size_poke===!0}function re(e){if(e===null||typeof e!="object")return!1;const t=e.__frame_theme;if(t===null||typeof t!="object")return!1;const n=t.theme;return typeof n=="string"&&te.includes(n)}function se(e){try{typeof reportError=="function"?reportError(e):setTimeout(()=>{throw e},0)}catch{}}const oe=Object.freeze(Object.assign(Object.create(null),{user:Object.freeze(Object.assign(Object.create(null),{id:null,isOwner:!1,canEdit:!1,name:null,avatarUrl:null,email:null}))}));function Y(e){if(window===top||e.type==="auxclick"&&e.button!==1)return;const t=e.composedPath?e.composedPath():[e.target];let n=null;for(let f=0;f<t.length;f++){const c=t[f];if(c&&c.matches&&c.matches("a[href],area[href]")){n=c;break}}if(!n&&e.target&&e.target.closest&&(n=e.target.closest("a[href],area[href]")),!n)return;const l=n.getAttribute("href");if(!l)return;let i,s;try{i=new URL(l,document.baseURI),s=new URL(document.baseURI).origin}catch{return}(i.protocol==="http:"||i.protocol==="https:")&&i.origin!==s&&(e.preventDefault(),parent.postMessage({__frame_nav:!0,url:i.href},"*"))}const K={};function D(e){if(window===top)return;const t=Date.now();t-(K[e]||0)<500||(K[e]=t,parent.postMessage({__frame_engaged:!0,kind:e},"*"))}const ie=2e3,x=["wheel","touchstart","touchmove","keydown","pointerdown"];let J=0;function ae(e){e.isTrusted&&(J=Date.now())}function ce(){addEventListener("click",Y,!0),addEventListener("auxclick",Y,!0)}function le(){for(let e=0;e<x.length;e++)addEventListener(x[e],ae,{capture:!0,passive:!0});addEventListener("scroll",e=>{e.isTrusted&&Date.now()-J<ie&&D("scroll")},{capture:!0,passive:!0}),addEventListener("pointermove",e=>{e.isTrusted&&D("pointer")},{capture:!0,passive:!0}),addEventListener("click",e=>{e.isTrusted&&D("click")},{capture:!0,passive:!0})}const I="__frame_scroll",ue=150,fe=310,de=160,me=3e4;function pe(){let e=0,t=!1,n=!1,l=!1,i=0;const s=a=>{try{sessionStorage.setItem(I,JSON.stringify({y:a}))}catch{}},f=()=>{if(t){t=!1;return}n=!0,clearTimeout(e),e=setTimeout(()=>s(scrollY),ue)};try{addEventListener("scroll",f,{passive:!0}),addEventListener("pagehide",()=>{clearTimeout(e),s(scrollY)})}catch{}const c=()=>{let a;try{a=sessionStorage.getItem(I)}catch{return null}if(a===null)return null;let _;try{_=JSON.parse(a)}catch{_=null}const m=_?.y;if(!(typeof m=="number"&&Number.isFinite(m)&&m>=0)){try{sessionStorage.removeItem(I)}catch{}return null}return m};let g=!1;const p=a=>{try{const _=scrollY;scrollTo({top:a,left:0,behavior:"instant"}),i=a,l=!0,s(a);const m=scrollY;m!==_&&(t=!0),m!==a&&!g&&(g=!0,addEventListener("load",()=>{try{if(scrollY===m){const y=c();p(y!==null?y:i)}}catch{}},{once:!0}))}catch{}},o=()=>{try{return!!location.hash}catch{return!0}};let u=!1;const d=()=>{try{if(u||innerWidth>fe||innerHeight>de)return;u=!0;const a=Date.now(),_=()=>{try{removeEventListener("resize",_)}catch{}if(Date.now()-a>me||n||o())return;const m=c();p(m!==null?m:i)};addEventListener("resize",_)}catch{}};let h=!1,b=!1;return{restore(){if(h||(h=!0,o()))return;const a=c();a!==null&&(p(a),d())},promoted(){if(b||(b=!0,o()))return;const a=c();a!==null?(p(a),d()):l&&p(i)}}}function he(e,t,n){const l=[...t.values()].filter(i=>i.targets.some(s=>s.startsWith(e+".")));return{wrap(i,s){const f=`${e}.${i}`,c=l.filter(g=>g.targets.includes(f));return c.length===0?(...g)=>{try{return s(...g)}catch(p){return Promise.reject(p)}}:(...g)=>{let p=g;for(const u of c){const d=u.module.parameters;if(d)try{p=d(p)}catch{return Promise.reject({code:"transform_error",id:u.id,scope:e,message:"parameters transform failed"})}}let o;try{o=s(...p)}catch(u){o=Promise.reject(u)}return o.then(u=>{for(let d=c.length-1;d>=0;d--){const h=c[d],b=h.module.returns;if(b)try{u=b(u)}catch{return n({id:h.id,scope:e,leg:"returns"}),u}}return u},u=>{for(let d=c.length-1;d>=0;d--){const h=c[d],b=h.module.throws;if(b)try{u=b(u)}catch{return n({id:h.id,scope:e,leg:"throws"}),Promise.reject(u)}}return Promise.reject(u)})}}}}function ge(e,t,n,l=()=>{}){const i=new Set(e.changes??[]),s=new Map;for(const f of i){const c=t[f];c&&s.set(f,c)}return{contract:e.contract,changes:i,flags:new Set(e.flags??[]),capabilities:e.capabilities??{},capBudgets:e.capBudgets??{},transforms:s,shellOrigin:n.shellOrigin,mount:n.mount,pipe:f=>he(f,s,l)}}(function(){const e=Object.defineProperty,t=globalThis,n=["RTCPeerConnection","webkitRTCPeerConnection","RTCDataChannel","RTCIceCandidate","RTCSessionDescription","RTCRtpSender","RTCRtpReceiver"];let l=0;for(let i=0;i<n.length;i++){const s=n[i];try{e(t,s,{value:void 0,writable:!1,configurable:!1})}catch{try{delete t[s]}catch{}try{e(t,s,{value:void 0,writable:!1,configurable:!0})}catch{}}typeof t[s]=="function"&&l++}if(l&&window!==top)try{parent.postMessage({__frame_rtc_lockdown_failed:l},"*")}catch{}})();const _e=1e4,ye=Object.freeze([...window.__FRAME_PREAMBLE?.origins??["https://claude.ai","https://preview.claude.ai"]]);function G(e){for(const t of ye)if(t.endsWith(":*"))try{const n=new URL(e);if(`${n.protocol}//${n.hostname}:*`===t)return!0}catch{}else if(e===t)return!0;return!1}const R=Object.freeze({...window.__FRAME_PREAMBLE?.capabilities}),U=window.__FRAME_PREAMBLE?.transforms,z=window.__FRAME_PREAMBLE?.comments,$=window.__FRAME_PREAMBLE?.translate,T=/^[\w.-]+\.js$/,be=/^[a-z][a-z0-9_-]{0,63}$/;let V=null,j=null;function q(e,t,n){try{Object.defineProperty(e,t,{value:n,writable:!1,configurable:!1,enumerable:!0})}catch{try{Object.defineProperty(e,t,{value:n,writable:!1,configurable:!0,enumerable:!0})}catch{}}}let B=!1;function X(e){const t=document.documentElement;e==="light"||e==="dark"?(t.dataset.theme=e,t.style.colorScheme=e,B=!0):B&&(delete t.dataset.theme,t.style.colorScheme="",B=!1)}const A=Object.assign(Object.create(null),{mcp:Object.assign(Object.create(null),{watchTool:{handlerArg:3}})}),M=new Map;function Q(e,t){const n=M.get(e);if(!n)return;const l=Object.assign(Object.create(null),t);Object.assign(n.impl,l),n.impl.__settled=()=>Promise.reject({code:"capability_removed",message:`${e}: method not in this runtime`});const i=n.queue;n.queue=[];for(const s of i){const f=l[s.method];if(f)if(A[e]?.[s.method])try{s.resolve(f(...s.args))}catch{k(s,A[e][s.method].handlerArg,{code:"transform_error",message:`${e}.${s.method} rejected its arguments`})}else f(...s.args).then(s.resolve,s.reject);else{const c={code:"capability_removed",message:`${e}.${s.method} is not in this runtime`},g=A[e]?.[s.method];if(g){k(s,g.handlerArg,c);continue}s.reject(c)}}}function ve(e,t){const n=M.get(e);if(!n)return;n.impl.__settled=()=>Promise.reject(t);const l=n.queue;n.queue=[];for(const i of l){const s=A[e]?.[i.method];if(s){k(i,s.handlerArg,t);continue}i.reject(t)}}function N(e,t){const n=oe[e];if(!n){ve(e,t);return}Q(e,Object.fromEntries(Object.entries(n).map(([l,i])=>[l,()=>Promise.resolve(i)])))}function k(e,t,n){if(e.syncState?.dead)return;const l=e.args[t];typeof l=="function"&&queueMicrotask(()=>{if(!e.syncState?.dead)try{l({type:"error",error:n})}catch(i){se(i)}})}const F=Object.getOwnPropertyDescriptor(window,"claude");if(window!==top&&!(F&&F.writable===!1)){ce(),le();let e=null;try{e=pe()}catch{}const t=F?.value??{};q(window,"claude",t);const n=o=>{const u={impl:Object.create(null),queue:[]};M.set(o,u);const d=u.impl,h=new Proxy(d,{get:(b,a)=>{if(typeof a!="string"||a==="then"||a==="toJSON"||a==="valueOf")return;if(a==="toString")return Object.prototype.toString;const _=A[o]?.[a];return _?(...m)=>{if(typeof m[_.handlerArg]!="function")throw new TypeError(`${o}.${a} requires a handler function`);const y=d[a];if(y)return y(...m);if(d.__settled){const v={dead:!1},P={args:[...m],syncState:v};return d.__settled().catch(C=>k(P,_.handlerArg,C)),()=>{v.dead=!0}}let E=null;const S={dead:!1};return u.queue.push({method:a,args:m,resolve:v=>{E=typeof v=="function"?v:null,S.dead&&E?.()},reject:()=>{},syncState:S}),()=>{S.dead=!0,E?.()}}:(...m)=>{const y=d[a]??d.__settled;return y?y(...m):new Promise((E,S)=>{u.queue.push({method:a,args:m,resolve:E,reject:S})})}},set:()=>!1});q(t,o,h)};for(const o of Object.keys(R)){if(t[o]!==void 0){q(t,o,t[o]);continue}n(o)}let l=null,i=null,s=0;const f=o=>{o.source!==parent||!G(o.origin)||ne(o.data)&&(l=o.data.__frame_init,j=o.origin,removeEventListener("message",f),clearTimeout(s),i?.())};addEventListener("message",f),parent.postMessage({__frame_connect:!0},"*");const c=new Promise(o=>{i=o,s=setTimeout(()=>{removeEventListener("message",f),o()},_e)}),g=document.readyState==="loading"?new Promise(o=>document.addEventListener("DOMContentLoaded",()=>o(),{once:!0})):Promise.resolve();g.then(()=>{try{e?.restore()}catch{}});const p=o=>{if(!(o.source!==parent||!G(o.origin))&&W(o.data)){removeEventListener("message",p);try{e?.promoted()}catch{}}};addEventListener("message",p),c.then(async()=>{if(!l||!j){for(const r of M.keys())N(r,{code:"not_granted",message:"frame initialization did not arrive - capability unavailable"});return}X(l.theme);const o=j;let u=!1,d=!1;addEventListener("message",r=>{if(r.source!==parent||r.origin!==o)return;re(r.data)&&X(r.data.__frame_theme.theme);const w=r.data?.__fc_mode;w&&typeof w=="object"&&!u&&z&&T.test(z)&&(u=!0,h(z).then(H=>H.install?.(o,w.on===!0)).catch(()=>{}));const O=r.data?.__ft_cmd;O&&typeof O=="object"&&!d&&$&&T.test($)&&(d=!0,h($).then(H=>H.install?.(o,O)).catch(()=>{}))});const h=r=>ee(()=>import("/_runtime/"+r),void 0),b=Object.keys(l.capabilities??{});for(const r of b)Object.hasOwn(R,r)||be.test(r)&&t[r]===void 0&&(n(r),N(r,{code:"capability_disabled",message:"capability not in this runtime generation"}));const a=b.filter(r=>Object.hasOwn(R,r)).map(r=>[r,R[r]]).filter(r=>typeof r[1]=="string"&&T.test(r[1])),[_,...m]=await Promise.allSettled([U&&T.test(U)?h(U):Promise.resolve({}),...a.map(([,r])=>h(r))]),y=j;V=ge(l,_.status==="fulfilled"&&_.value?.TRANSFORMS||{},{shellOrigin:y,mount:Q},r=>parent.postMessage({__frame_cap_telemetry:r},y));const E=r=>parent.postMessage({__frame_cap_telemetry:{kind:"cap-load-error",cap:r}},y),S=V;m.forEach((r,w)=>{const O=a[w][0];if(r.status!=="fulfilled"){E(O);return}try{r.value?.install?.(S)}catch{E(O)}});for(const[r,w]of M)if(!(w.queue.length===0&&Object.keys(w.impl).length>0)){if(b.includes(r)){N(r,{code:"capability_disabled",message:"capability not available in this session"});continue}N(r,{code:"not_granted",message:"capability not available in this session"})}await g,parent.postMessage({__frame_ready:!0},j);let v=-1,P=0;const C=()=>{P=0;const r=Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0);r!==v&&(v=r,parent.postMessage({__frame_size:!0,h:r},y))},L=()=>{P||(P=setTimeout(C,200))},Z=new ResizeObserver(L);Z.observe(document.documentElement),document.body&&Z.observe(document.body),document.addEventListener("load",L,!0),document.fonts?.ready.then(L,()=>{}),addEventListener("beforeprint",()=>{v=-1,C()}),L(),addEventListener("message",r=>{if(!(r.source!==parent||r.origin!==y)&&W(r.data)){try{e?.promoted()}catch{}v=-1,L()}})})}})();</script><!-- /frame-runtime --><meta charset="utf8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<title>STUDYMATE</title>
+<style>
+  :root{
+    --primary:#ffffff;
+    --ink:#ffffff;
+    --body:#cccccc;
+    --body-strong:#e6e6e6;
+    --muted:#999999;
+    --muted-soft:#666666;
+    --hairline:#262626;
+    --hairline-strong:#3a3a3a;
+    --canvas:#000000;
+    --surface-soft:#0d0d0d;
+    --surface-card:#141414;
+    --link:#c3d9f3;
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--canvas); color:var(--body);
+    font-family: Garamond, "Cormorant Garamond", "Noto Serif KR", Batang, Georgia, serif;
+    line-height:1.5;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--primary); color:var(--canvas); }
+  a{ color:var(--link); }
+  *:focus-visible{ outline:1px solid var(--primary); outline-offset:3px; }
+
+  .sans{ font-family: -apple-system, "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .mono{ font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; }
+
+  /* ---- type roles ---- */
+  .display{ font-family: -apple-system, "Pretendard Variable", Pretendard, "Malgun Gothic", "Apple SD Gothic Neo", BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-weight:400; color:var(--ink); }
+  .wordmark{ font-size:14px; letter-spacing:6px; text-transform:uppercase; font-weight:400; }
+  .caption{ font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; font-size:11px; letter-spacing:2px; text-transform:uppercase; font-weight:400; color:var(--muted); }
+  .btnlabel{ font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; font-size:13px; letter-spacing:2.5px; text-transform:uppercase; font-weight:400; }
+
+  .wrap{ max-width:1180px; margin:0 auto; padding:0 40px; }
+
+  /* ---------- NAV ---------- */
+  .top-nav{ height:64px; display:flex; align-items:center; justify-content:space-between; }
+  .top-nav .side{ color:var(--muted); }
+  .top-nav .wordmark{ color:var(--ink); }
+
+  /* ---------- HERO (photo band substitute: engineered grid) ---------- */
+  .hero-band{
+    position:relative; overflow:hidden;
+    padding: 96px 0 84px;
+    background:
+      radial-gradient(760px 420px at 50% 8%, rgba(255,255,255,.07), transparent 65%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0px, rgba(255,255,255,.035) 1px, transparent 1px, transparent 64px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0px, rgba(255,255,255,.035) 1px, transparent 1px, transparent 64px),
+      var(--canvas);
+  }
+  .hero-inner{ position:relative; text-align:center; max-width:820px; margin:0 auto; }
+  .hero-eyebrow{ margin:0 0 22px; }
+  h1.hero-h1{
+    font-size:clamp(30px, 5.2vw, 58px); letter-spacing:.5px; line-height:1.28; margin:0 0 26px; text-wrap:balance;
+  }
+  h1.hero-h1 .en{ letter-spacing:2px; }
+  .hero-caption{ margin:0 auto 34px; max-width:56ch; color:var(--body); font-size:16px; }
+  .hero-tag{ display:inline-block; border:1px solid var(--hairline-strong); padding:13px 30px; }
+
+  /* ---------- SCHEDULE PREVIEW ---------- */
+  section{ padding:88px 0; }
+  .row-divide{ border-top:1px solid var(--hairline); }
+  .section-head{ max-width:64ch; margin:0 auto 48px; text-align:center; }
+  .section-head .caption{ margin-bottom:14px; }
+  .section-head h2{
+    font-family:inherit; font-weight:400; color:var(--ink); font-size:clamp(22px,3vw,32px);
+    letter-spacing:.3px; line-height:1.3; margin:0 0 14px; text-wrap:balance;
+  }
+  .section-head p{ color:var(--body); font-size:16px; margin:0; }
+
+  .schedule{ max-width:920px; margin:0 auto; }
+  .cal{ display:grid; grid-template-columns:repeat(5,1fr); border-top:1px solid var(--hairline); border-left:1px solid var(--hairline); }
+  .cal-col{ border-right:1px solid var(--hairline); border-bottom:1px solid var(--hairline); padding:20px 14px; min-height:150px; }
+  .cal-day{ margin-bottom:16px; text-align:center; }
+  .cal-item{ font-family: -apple-system, "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif; font-size:13px; letter-spacing:.2px; line-height:1.4; margin-bottom:8px; }
+  .cal-item.primary{ color:var(--body-strong); }
+  .cal-item.muted{ color:var(--muted); }
+  .cal-legend{ display:flex; justify-content:center; gap:28px; margin-top:22px; }
+  .cal-legend span{ display:flex; align-items:center; gap:8px; }
+  .cal-legend i{ width:7px; height:7px; display:inline-block; border:1px solid var(--body-strong); }
+  .cal-legend i.filled{ background:var(--body-strong); }
+
+  /* ---------- SPEC ROW (3 stages) ---------- */
+  .spec-row{ display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--hairline); }
+  .spec-cell{ padding:36px 28px 8px; border-left:1px solid var(--hairline); }
+  .spec-cell:first-child{ border-left:none; }
+  .spec-num{ font-size:40px; letter-spacing:3px; margin-bottom:22px; color:var(--ink); }
+  .spec-cell h3{ font-family:inherit; font-weight:400; font-size:20px; letter-spacing:.3px; color:var(--ink); margin:0 0 12px; }
+  .spec-cell p{ color:var(--body); font-size:15px; margin:0 0 18px; }
+  .spec-tag{ color:var(--muted); display:block; margin-bottom:8px; }
+
+  /* ---------- BOX SYSTEM ---------- */
+  .box-grid{ display:grid; grid-template-columns:.95fr 1.05fr; gap:64px; align-items:start; }
+  .rule-rows{ border-top:1px solid var(--hairline); }
+  .rule-row{ display:flex; gap:20px; padding:22px 0; border-bottom:1px solid var(--hairline); }
+  .rule-num{ flex:none; width:28px; color:var(--muted); }
+  .rule-row h4{ font-family: -apple-system, "Pretendard Variable", Pretendard, sans-serif; font-weight:400; font-size:16px; letter-spacing:.2px; color:var(--ink); margin:0 0 4px; }
+  .rule-row p{ margin:0; color:var(--body); font-size:14px; }
+
+  .diagram{ padding-top:4px; }
+  .track-row{ position:relative; display:flex; justify-content:space-between; align-items:center; height:100px; }
+  .track-line{ position:absolute; left:0; right:0; top:50%; height:1px; background:var(--hairline); }
+  .node{
+    position:relative; z-index:2; width:118px; height:92px; background:var(--canvas);
+    border-top:1px solid var(--hairline-strong); border-bottom:1px solid var(--hairline-strong);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+    transition:border-color .25s ease, background .25s ease;
+  }
+  .node b{ font-family: -apple-system, "Pretendard Variable", Pretendard, sans-serif; font-weight:400; font-size:15px; letter-spacing:.3px; color:var(--body); }
+  .node span{ font-size:11px; color:var(--muted); text-align:center; }
+  .token{ position:absolute; z-index:3; width:6px; height:6px; background:var(--ink); top:50%; left:0; margin-top:-3px; }
+  .reset-row{ margin-top:28px; padding-top:20px; border-top:1px solid var(--hairline); text-align:center; }
+
+  @media (prefers-reduced-motion: no-preference){
+    .token{ animation:tokenTravel 9s cubic-bezier(.45,0,.2,1) infinite; }
+    .node-1{ animation:nodeGlow1 9s ease infinite; }
+    .node-2{ animation:nodeGlow2 9s ease infinite; }
+    .node-3{ animation:nodeGlow3 9s ease infinite; }
+    .reset-row{ animation:resetFlash 9s ease infinite; }
+  }
+  @keyframes tokenTravel{
+    0%,6%   { left:0%;   opacity:1; }
+    30%,38% { left:50%;  opacity:1; }
+    62%,72% { left:calc(100% - 6px); opacity:1; }
+    80%     { left:calc(100% - 6px); opacity:0; }
+    84%     { left:0%; opacity:0; }
+    90%,100%{ left:0%; opacity:1; }
+  }
+  @keyframes nodeGlow1{
+    0%,6%{ border-color:var(--ink); background:var(--surface-soft); }
+    18%,84%{ border-color:var(--hairline-strong); background:var(--canvas); }
+    90%,100%{ border-color:var(--ink); background:var(--surface-soft); }
+  }
+  @keyframes nodeGlow2{
+    0%,24%{ border-color:var(--hairline-strong); background:var(--canvas); }
+    30%,38%{ border-color:var(--ink); background:var(--surface-soft); }
+    46%,100%{ border-color:var(--hairline-strong); background:var(--canvas); }
+  }
+  @keyframes nodeGlow3{
+    0%,56%{ border-color:var(--hairline-strong); background:var(--canvas); }
+    62%,72%{ border-color:var(--ink); background:var(--surface-soft); }
+    80%,100%{ border-color:var(--hairline-strong); background:var(--canvas); }
+  }
+  @keyframes resetFlash{
+    0%,74%{ opacity:.4; }
+    80%,88%{ opacity:1; }
+    94%,100%{ opacity:.4; }
+  }
+
+  /* ---------- FEATURE SPECS ---------- */
+  .feat-row{ display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--hairline); }
+  .feat-cell{ padding:36px 28px; border-left:1px solid var(--hairline); }
+  .feat-cell:first-child{ border-left:none; }
+  .feat-glyph{ font-size:26px; letter-spacing:0; color:var(--ink); margin-bottom:18px; font-family: Garamond, Georgia, serif; }
+  .feat-cell h4{ font-family: -apple-system, "Pretendard Variable", Pretendard, sans-serif; font-weight:400; font-size:16px; color:var(--ink); margin:0 0 10px; letter-spacing:.2px; }
+  .feat-cell p{ color:var(--body); font-size:14px; margin:0; }
+
+  /* ---------- ABOUT ---------- */
+  .about{ max-width:760px; margin:0 auto; text-align:center; }
+  .about blockquote{ margin:0 0 26px; font-size:26px; line-height:1.5; color:var(--body-strong); font-style:italic; text-wrap:balance; }
+  .about-meta{ color:var(--muted); font-size:15px; margin:0; }
+
+  .status-rows{ max-width:640px; margin:52px auto 0; border-top:1px solid var(--hairline); }
+  .status-row{ display:flex; align-items:center; justify-content:space-between; padding:18px 0; border-bottom:1px solid var(--hairline); }
+  .status-row .label{ font-family: -apple-system, "Pretendard Variable", Pretendard, sans-serif; color:var(--body-strong); font-size:14px; letter-spacing:.1px; }
+  .status-row .state{ color:var(--muted); }
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band{
+    text-align:center; padding:110px 0;
+    background: radial-gradient(680px 320px at 50% 50%, rgba(255,255,255,.05), transparent 70%), var(--canvas);
+    border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline);
+  }
+  .cta-band h2{ font-family: -apple-system, "Pretendard Variable", Pretendard, sans-serif; font-weight:400; color:var(--ink); font-size:clamp(22px,3.4vw,36px); letter-spacing:.3px; margin:0 0 16px; text-wrap:balance; }
+  .cta-band p{ color:var(--muted); margin:0; }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:64px 0 48px; text-align:center; }
+  .foot-wordmark{ margin-bottom:36px; }
+  .foot-links{ display:flex; justify-content:center; gap:36px; flex-wrap:wrap; margin-bottom:36px; }
+  .foot-links span{ color:var(--muted); }
+  .foot-copy{ color:var(--muted-soft); font-size:12px; }
+
+  @media (max-width: 860px){
+    .wrap{ padding:0 22px; }
+    .spec-row, .feat-row{ grid-template-columns:1fr; }
+    .spec-cell, .feat-cell{ border-left:none; border-top:1px solid var(--hairline); }
+    .spec-cell:first-child, .feat-cell:first-child{ border-top:none; }
+    .cal{ grid-template-columns:repeat(2,1fr); }
+    .box-grid{ grid-template-columns:1fr; gap:40px; }
+    .track-row{ height:auto; flex-direction:column; gap:14px; }
+    .track-line, .token{ display:none; }
+    .node{ width:100%; }
+  }
+</style>
+
+<div class="wrap top-nav">
+  <span class="side caption">STUDY AGENT</span>
+  <span class="wordmark">Studymate</span>
+  <span class="side caption">MVP · WIP</span>
+</div>
+
+<div class="hero-band">
+  <div class="wrap hero-inner">
+    <p class="hero-eyebrow caption">전공 학습 자동화 에이전트</p>
+    <h1 class="hero-h1 display">시간표를 넣으면,<br>복습까지 자동으로 짜입니다.</h1>
+    <p class="hero-caption">전기전자공학부 학생이 직접 겪은 문제에서 출발한 개인 학습 에이전트. 시간표로 커리큘럼을 세우고, 강의자료로 단권화 노트와 문제를 만들고, 잊어버리기 전에 다시 복습하도록 이끕니다.</p>
+    <span class="hero-tag btnlabel">Personal MVP · In Progress</span>
+  </div>
+</div>
+
+<section class="row-divide">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="caption">Weekly Schedule</p>
+      <h2>이번 주 복습 스케줄은 이렇게 만들어집니다</h2>
+      <p>시간표를 넣으면 요일별 당일 복습과 주말 총정리가 자동으로 배치됩니다.</p>
+    </div>
+    <div class="schedule">
+      <div class="cal">
+        <div class="cal-col"><div class="cal-day caption">Mon</div><div class="cal-item primary">회로이론 당일복습</div></div>
+        <div class="cal-col"><div class="cal-day caption">Tue</div><div class="cal-item primary">신호및시스템</div></div>
+        <div class="cal-col"><div class="cal-day caption">Wed</div><div class="cal-item primary">전자기학</div></div>
+        <div class="cal-col"><div class="cal-day caption">Thu</div><div class="cal-item primary">회로이론</div></div>
+        <div class="cal-col"><div class="cal-day caption">Sat</div><div class="cal-item muted">주말 총정리</div><div class="cal-item muted">3과목 통합</div></div>
+      </div>
+      <div class="cal-legend caption">
+        <span><i class="filled"></i> 당일 복습</span>
+        <span><i></i> 주말 총정리</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="row-divide">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="caption">How It Works</p>
+      <h2>강의를 듣는 순간부터, 복습이 끝날 때까지</h2>
+      <p>세 가지 기능이 하나의 흐름으로 이어집니다.</p>
+    </div>
+    <div class="spec-row">
+      <div class="spec-cell">
+        <div class="spec-num display">01</div>
+        <h3>커리큘럼 자동 생성</h3>
+        <p>시간표만 입력하면 과목별 당일 복습과 주말 총정리를 요일별로 자동 배치합니다. 하루 학습량이 몰리지 않도록 분산합니다.</p>
+        <span class="spec-tag caption">Timetable → Schedule</span>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-num display">02</div>
+        <h3>단권화 노트 · 연습문제 생성</h3>
+        <p>업로드한 강의자료를 바탕으로 그 주 범위의 핵심 개념을 정리한 단권화 노트와, 복습용 연습문제·시험지를 함께 만듭니다.</p>
+        <span class="spec-tag caption">Lecture PDF → Note + Quiz</span>
+      </div>
+      <div class="spec-cell">
+        <div class="spec-num display">03</div>
+        <h3>상황에 맞는 복습</h3>
+        <p>시험 결과에 따라 다음 복습 시점이 스스로 조정됩니다. 잘 아는 내용은 미뤄두고, 자주 틀리는 내용은 더 자주 돌아오게 합니다.</p>
+        <span class="spec-tag caption">Result → Next Review</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="row-divide">
+  <div class="wrap">
+    <div class="box-grid">
+      <div>
+        <p class="caption" style="margin:0 0 14px;">Core Mechanism</p>
+        <h2 class="sans" style="font-weight:400; color:var(--ink); font-size:clamp(22px,3vw,32px); letter-spacing:.3px; margin:0 0 16px; text-wrap:balance;">박스 시스템으로 복습 주기를 관리합니다</h2>
+        <p style="color:var(--body); font-size:16px; margin:0 0 8px;">한 번 복습해도 1~2주면 잊어버리고, 매번 전부 복습하면 양이 감당 못할 만큼 쌓입니다. 망각곡선을 참고한 3단계 박스로, 통과할수록 복습 간격을 늘리고 틀리면 즉시 되돌립니다.</p>
+        <div class="rule-rows">
+          <div class="rule-row"><span class="rule-num caption">01</span><div><h4>박스 1 — 신규 · 오답</h4><p>다음 주에 바로 다시 시험을 봅니다.</p></div></div>
+          <div class="rule-row"><span class="rule-num caption">02</span><div><h4>박스 2 — 1회 통과</h4><p>한 주를 건너뛰고 다다음 주에 재시험합니다.</p></div></div>
+          <div class="rule-row"><span class="rule-num caption">03</span><div><h4>박스 3 — 2회 연속 통과</h4><p>한 달 뒤, 또는 다음 정기 시험 전까지 보류합니다.</p></div></div>
+        </div>
+      </div>
+
+      <div class="diagram">
+        <div class="track-row">
+          <div class="track-line"></div>
+          <div class="token"></div>
+          <div class="node node-1"><b>Box 1</b><span class="caption" style="letter-spacing:1px;">신규 · 오답</span></div>
+          <div class="node node-2"><b>Box 2</b><span class="caption" style="letter-spacing:1px;">1회 통과</span></div>
+          <div class="node node-3"><b>Box 3</b><span class="caption" style="letter-spacing:1px;">2연속 통과</span></div>
+        </div>
+        <div class="reset-row caption">어느 단계에서든 오답이 나오면 즉시 Box 1로 리셋</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="row-divide">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="caption">Built For Math &amp; Science</p>
+      <h2>수식과 도식이 많아도 그대로 다룹니다</h2>
+      <p>텍스트 추출이 깨지기 쉬운 자료는 페이지를 이미지로 그대로 해석해, 원본과 나란히 확인할 수 있게 만듭니다.</p>
+    </div>
+    <div class="feat-row">
+      <div class="feat-cell"><div class="feat-glyph">∑</div><h4>수식 그대로 인식</h4><p>PDF 페이지를 이미지로 캡처해 해석하기 때문에 복잡한 수식·회로도·그래프도 정확히 다룹니다.</p></div>
+      <div class="feat-cell"><div class="feat-glyph">§</div><h4>과목별 맞춤 설명</h4><p>수식 중심 과목과 개념·공정 중심 과목을 구분해, 설명 방식과 문제 유형 비율을 조정합니다.</p></div>
+      <div class="feat-cell"><div class="feat-glyph">✓</div><h4>원본과 나란히 확인</h4><p>생성된 노트·시험지는 항상 원본 강의자료 뷰어와 함께 제공되어, 원문과 바로 대조할 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap about">
+    <blockquote>"시간표만 있고, 언제 무엇을 복습해야 하는지 알려주는 도구는 없었다."</blockquote>
+    <p class="about-meta">한 학기 동안 예습·복습 계획 없이 공부하다 비효율을 직접 겪은 뒤, 이 문제를 해결하기 위해 만들기 시작한 개인 프로젝트입니다. 1차 사용자는 만든 사람 본인이며, 같은 고민을 하는 다른 수학·과학 전공자로 넓혀갈 계획입니다.</p>
+
+    <div class="status-rows">
+      <div class="status-row"><span class="label">시간표 기반 주간 복습 스케줄 생성</span><span class="state caption">Done</span></div>
+      <div class="status-row"><span class="label">박스 시스템 승급·리셋 로직</span><span class="state caption">Done</span></div>
+      <div class="status-row"><span class="label">강의자료 기반 단권화 노트·시험지 생성 연동</span><span class="state caption">WIP</span></div>
+      <div class="status-row"><span class="label">Streamlit MVP → 웹 UI 고도화</span><span class="state caption">WIP</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="wrap">
+    <h2>고려대학교 전기전자공학부 · 의준</h2>
+    <p class="caption" style="color:var(--muted);">한 학기의 비효율을 겪고, 다음 학기를 설계하다</p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-wordmark wordmark">Studymate</div>
+    <div class="foot-links caption">
+      <span>Claude API</span>
+      <span>RAG</span>
+      <span>Streamlit</span>
+      <span>Personal MVP</span>
+    </div>
+    <p class="foot-copy">© 2026 StudyMate — 개인 학습 지원 에이전트</p>
+  </div>
+</footer>
+
+</body></html>

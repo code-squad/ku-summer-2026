@@ -1,0 +1,565 @@
+<!DOCTYPE html><html><head><style>
+    .sc-placeholder{background:color-mix(in srgb,currentColor 8%,transparent);
+      border:1px solid color-mix(in srgb,currentColor 50%,transparent);
+      border-radius:2px;box-sizing:border-box;overflow:hidden}
+    @keyframes sc-shine{0%{background-position:100% 50%}100%{background-position:0% 50%}}
+    html.sc-dc-streaming .sc-placeholder,
+    html.sc-dc-streaming .sc-interp.sc-missing{position:relative;
+      background:color-mix(in srgb,currentColor 5%,transparent);
+      border-color:transparent}
+    html.sc-dc-streaming .sc-placeholder::before,
+    html.sc-dc-streaming .sc-interp.sc-missing::before{content:'';
+      position:absolute;inset:0;pointer-events:none;
+      background:linear-gradient(90deg,rgba(217,119,87,0) 25%,rgba(247,225,211,.95) 37%,rgba(217,119,87,0) 63%);
+      background-size:400% 100%;animation:sc-shine 1.4s ease infinite}
+    html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before,
+    html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before{animation:none;
+      background:color-mix(in srgb,currentColor 8%,transparent)}
+    .sc-placeholder-error{padding:4px 8px;font:11px/1.4 ui-monospace,monospace;
+      color:color-mix(in srgb,currentColor 70%,transparent);word-break:break-word}
+    .sc-interp.sc-missing{display:inline-block;width:2em;height:1em;overflow:hidden;
+      vertical-align:text-bottom;background:rgba(255,255,255,.3);border:1px solid rgba(0,0,0,.5);
+      border-radius:2px;box-sizing:border-box;color:transparent;
+      user-select:none}
+    .sc-interp.sc-unresolved{font-family:ui-monospace,monospace;font-size:.85em;
+      color:color-mix(in srgb,currentColor 50%,transparent);
+      background:color-mix(in srgb,currentColor 10%,transparent);border-radius:3px;
+      padding:0 3px}
+    .sc-host.sc-has-error{position:relative}
+    .sc-logic-error{position:absolute;top:8px;left:8px;z-index:2147483647;max-width:60ch;
+      padding:6px 10px;background:#b00020;color:#fff;font:12px/1.4 ui-monospace,monospace;
+      border-radius:4px;white-space:pre-wrap;pointer-events:none}
+    /* Mirrors PRINT_BASELINE_CSS in apps/web deck-stage-export.ts — keep both
+       in sync until dc-runtime regains a build step. */
+    @media print {
+      @page { margin: 0.5cm; }
+      figure, table { break-inside: avoid; }
+      #dc-root, #dc-root > .sc-host { height: auto; }
+      *, *::before, *::after {
+        print-color-adjust: exact; -webkit-print-color-adjust: exact;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+        animation-delay: -99s !important; animation-duration: .001s !important;
+        animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+        animation-play-state: running !important; transition-duration: 0s !important;
+      }
+    }
+  </style><script>window.__resources = {"https://unpkg.com/react@18.3.1/umd/react.production.min.js":"blob:https://193a631e-f09e-42ef-8035-2d2f0a7f1f91.frame.claudeusercontent.com/82913727-b813-4b57-9693-1a7819148b2a","https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js":"blob:https://193a631e-f09e-42ef-8035-2d2f0a7f1f91.frame.claudeusercontent.com/4fb62785-0cb9-44bb-8927-8260344757ea"};</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="blob:https://193a631e-f09e-42ef-8035-2d2f0a7f1f91.frame.claudeusercontent.com/571fda77-11dc-4491-8bd1-4f1e58a1dfa4"></script>
+
+<style>x-dc{display:none!important}</style><script src="blob:https://193a631e-f09e-42ef-8035-2d2f0a7f1f91.frame.claudeusercontent.com/82913727-b813-4b57-9693-1a7819148b2a"></script><script src="blob:https://193a631e-f09e-42ef-8035-2d2f0a7f1f91.frame.claudeusercontent.com/4fb62785-0cb9-44bb-8927-8260344757ea"></script><style></style><style>html,body{height:100%;margin:0}#dc-root,#dc-root>.sc-host{height:100%}</style><link rel="preconnect" href="https://fonts.googleapis.com" data-dc-tpl="1"><link rel="preconnect" href="https://fonts.gstatic.com" data-dc-tpl="2"><style data-dc-tpl="3">/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+/* vietnamese */
+
+/* latin-ext */
+
+/* latin */
+
+</style><style data-dc-tpl="4">/**
+ * Minified by jsDelivr using clean-css v5.3.3.
+ * Original file: /gh/orioncactus/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css
+ *
+ * Do NOT use SRI with dynamically generated files! More information: https://www.jsdelivr.com/using-sri-with-dynamic-files
+ */
+
+/*# sc-camel-source-mapping-u-r-l=/sm/49af798104dba87a942919357f383e653ce9152ba9bdc9bbfa8ba846a1b04235.map */</style><style data-dc-tpl="5">
+  html { scroll-behavior: smooth; background: #000000; }
+  body { margin: 0; background: #000000; color: #FFFFFF; -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    font-family: "Archivo", "Pretendard Variable", Pretendard, system-ui, sans-serif; }
+  a { color: #FFFFFF; text-decoration: none; }
+  a:hover { color: #FFC000; }
+  ::selection { background: #FFC000; color: #000000; }
+
+  [style*="display: grid"] > * { min-width: 0; }
+  @media (max-width: 1180px) {
+    [style*="repeat(7, 1fr)"] { grid-template-columns: repeat(4,1fr) !important; }
+  }
+  @media (max-width: 1000px) {
+    [style*="1.1fr 0.9fr"] { grid-template-columns: 1fr !important; gap: 48px !important; }
+    [style*="repeat(3, 1fr)"] { grid-template-columns: repeat(2,1fr) !important; }
+    [style*="repeat(4, 1fr); gap: 1px"] { grid-template-columns: repeat(2,1fr) !important; }
+    header nav a:not(:last-child) { display: none !important; }
+    h1 { font-size: 72px !important; }
+    h2 { font-size: 38px !important; }
+    [style*="font-size: 80px"] { font-size: 44px !important; }
+    [style*="font-size: 56px; font-weight: 400"] { font-size: 40px !important; }
+    section, footer { padding-left: 24px !important; padding-right: 24px !important; }
+    [style*="padding: 0 40px"] { padding-left: 24px !important; padding-right: 24px !important; }
+    [style*="padding: 56px"] { padding: 36px !important; }
+  }
+  @media (max-width: 680px) {
+    [style*="repeat(3, 1fr)"],
+    [style*="repeat(4, 1fr); gap: 1px"],
+    [style*="repeat(7, 1fr)"] { grid-template-columns: 1fr !important; }
+    [style*="repeat(3, max-content)"] { grid-template-columns: 1fr 1fr !important; gap: 28px !important; }
+    h1 { font-size: 52px !important; }
+    h2 { font-size: 30px !important; }
+    [style*="font-size: 64px"] { font-size: 40px !important; }
+    [style*="140px 1fr"] { grid-template-columns: 1fr !important; gap: 12px !important; }
+    section { padding-top: 72px !important; padding-bottom: 72px !important; }
+  }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes sweep { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+</style></head>
+<body>
+<div id="dc-root"><div class="sc-host" data-sc-name="Root"><div data-dc-tpl="6" style="background: rgb(0, 0, 0); color: rgb(255, 255, 255); font-family: Archivo, &quot;Pretendard Variable&quot;, Pretendard, system-ui, sans-serif; min-height: 100vh;">
+
+  <header data-dc-tpl="7" style="position: sticky; top: 0px; z-index: 60; background: rgba(0, 0, 0, 0.72); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255, 255, 255, 0.12);">
+    <div data-dc-tpl="8" style="max-width: 1440px; margin: 0px auto; padding: 0px 40px; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+      <div data-dc-tpl="9" style="display: flex; align-items: center; gap: 14px;">
+        <div data-dc-tpl="10" style="width: 26px; height: 30px; background: rgb(255, 192, 0); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); display: grid; place-items: center; color: rgb(0, 0, 0); font-size: 13px; font-weight: 600; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif;">강</div>
+        <div data-dc-tpl="11" style="display: flex; flex-direction: column; line-height: 1;">
+          <span data-dc-tpl="12" style="font-size: 14px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;">KANG</span>
+          <span data-dc-tpl="13" style="font-size: 10px; letter-spacing: 0.22em; color: rgb(125, 125, 125); text-transform: uppercase; margin-top: 4px;">Sales Persona AI</span>
+        </div>
+      </div>
+      <nav data-dc-tpl="14" style="display: flex; align-items: center; gap: 34px;">
+        <a data-dc-tpl="15" href="#problem" class="scp0" style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(245, 245, 245);">문제</a>
+        <a data-dc-tpl="16" href="#how" class="scp0" style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(245, 245, 245);">작동 방식</a>
+        <a data-dc-tpl="17" href="#heart" class="scp0" style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(245, 245, 245);">설득 설계</a>
+        <a data-dc-tpl="18" href="#status" class="scp0" style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(245, 245, 245);">개발 현황</a>
+        <a data-dc-tpl="19" href="#status" class="scp1" style="background: rgb(255, 192, 0); color: rgb(0, 0, 0); padding: 16px 22px; font-size: 12px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; border-radius: 0px;">지금 만드는 중</a>
+      </nav>
+    </div>
+  </header>
+
+  <section data-dc-tpl="20" style="position: relative; padding: 120px 40px 96px; border-bottom: 1px solid rgb(32, 32, 32);">
+    <div data-dc-tpl="21" style="max-width: 1440px; margin: 0px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 72px; min-width: 0px; align-items: center;">
+      <div data-dc-tpl="22">
+        <div data-dc-tpl="23" style="display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(255, 255, 255, 0.4); padding: 8px 14px; margin-bottom: 36px;">
+          <span data-dc-tpl="24" style="width: 6px; height: 6px; background: rgb(255, 192, 0); display: block;"></span>
+          <span data-dc-tpl="25" style="font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: rgb(245, 245, 245);">개발 중 · MVP 파이프라인 가동</span>
+        </div>
+        <h1 data-dc-tpl="26" style="margin: 0px; font-size: 104px; line-height: 0.92; font-weight: 400; letter-spacing: -0.01em; text-transform: uppercase;">PERSONA<br data-dc-tpl="27"><span data-dc-tpl="28" style="color: rgb(255, 192, 0);">FIRST.</span></h1>
+        <p data-dc-tpl="29" style="margin: 28px 0px 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 26px; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; max-width: 16em;">자료를 먼저 만들지 않습니다. 상대를 먼저 이해합니다.</p>
+        <p data-dc-tpl="30" style="margin: 22px 0px 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 16px; line-height: 1.7; color: rgb(125, 125, 125); max-width: 34em;">영업 대상을 심리적으로 완전 분석해 페르소나를 세우고, 그 이해를 뼈대 삼아 <b data-dc-tpl="31" style="color: rgb(255, 255, 255); font-weight: 600;">바로 발표할 수 있는 완성본 영업 PPT</b>를 자동 생성하는 AI 웹 서비스. 숫자를 들이밀기 전에, 마음이 움직이는 구조를 먼저 설계합니다.</p>
+        <div data-dc-tpl="32" style="display: flex; gap: 14px; margin-top: 40px; flex-wrap: wrap;">
+          <a data-dc-tpl="33" href="#how" class="scp2" style="background: rgb(255, 192, 0); color: rgb(0, 0, 0); padding: 22px 34px; font-size: 14px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;">작동 방식 보기</a>
+          <a data-dc-tpl="34" href="#heart" class="scp3" style="background: transparent; color: rgb(255, 255, 255); border: 1px solid rgba(255, 255, 255, 0.5); padding: 22px 34px; font-size: 14px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase;">이 제품의 심장</a>
+        </div>
+        <div data-dc-tpl="35" style="display: grid; grid-template-columns: repeat(3, max-content); gap: 56px; margin-top: 56px;">
+          <div data-dc-tpl="36">
+            <div data-dc-tpl="37" style="font-size: 44px; font-weight: 400; line-height: 1; letter-spacing: -0.02em;">4<span data-dc-tpl="38" style="font-size: 20px; color: rgb(125, 125, 125); font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif;">단계</span></div>
+            <div data-dc-tpl="39" style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(125, 125, 125); margin-top: 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif;">페르소나 → 설득 → 생성</div>
+          </div>
+          <div data-dc-tpl="40">
+            <div data-dc-tpl="41" style="font-size: 44px; font-weight: 400; line-height: 1; letter-spacing: -0.02em;">6<span data-dc-tpl="42" style="font-size: 20px; color: rgb(125, 125, 125); font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif;">원칙</span></div>
+            <div data-dc-tpl="43" style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(125, 125, 125); margin-top: 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif;">구조에만 녹인 설득 심리</div>
+          </div>
+          <div data-dc-tpl="44">
+            <div data-dc-tpl="45" style="font-size: 44px; font-weight: 400; line-height: 1; letter-spacing: -0.02em;">.PPTX</div>
+            <div data-dc-tpl="46" style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(125, 125, 125); margin-top: 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif;">편집 가능한 완성본</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-dc-tpl="47" style="background: rgb(24, 24, 24); border: 1px solid rgb(32, 32, 32); padding: 32px;">
+        <div data-dc-tpl="48" style="font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: rgb(125, 125, 125); margin-bottom: 24px;">Pipeline</div>
+        <div data-dc-tpl="49" style="display: grid; gap: 12px;">
+          <div data-dc-tpl="50" style="background: rgb(32, 32, 32); padding: 18px 20px; display: flex; align-items: center; gap: 16px; opacity: 0; transform: translateY(10px); animation: 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.1s 1 normal forwards running rise;">
+            <span data-dc-tpl="51" style="width: 34px; height: 38px; flex: 0 0 auto; background: rgba(255, 192, 0, 0.14); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); display: grid; place-items: center; color: rgb(255, 192, 0); font-size: 12px; font-weight: 500;">01</span>
+            <span data-dc-tpl="52" style="display: flex; flex-direction: column; gap: 5px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif;">
+              <span data-dc-tpl="53" style="font-size: 15px; font-weight: 600;">영업 자료 한 장</span>
+              <span data-dc-tpl="54" style="font-size: 12px; color: rgb(125, 125, 125);">PDF · PPTX · DOCX 업로드</span>
+            </span>
+          </div>
+          <div data-dc-tpl="55" style="height: 20px; display: grid; place-items: center; color: rgb(73, 73, 73); font-size: 12px;">↓</div>
+          <div data-dc-tpl="56" style="background: rgb(32, 32, 32); padding: 18px 20px; display: flex; align-items: center; gap: 16px; opacity: 0; transform: translateY(10px); animation: 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.35s 1 normal forwards running rise;">
+            <span data-dc-tpl="57" style="width: 34px; height: 38px; flex: 0 0 auto; background: rgba(255, 192, 0, 0.14); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); display: grid; place-items: center; color: rgb(255, 192, 0); font-size: 12px; font-weight: 500;">02</span>
+            <span data-dc-tpl="58" style="display: flex; flex-direction: column; gap: 5px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif;">
+              <span data-dc-tpl="59" style="font-size: 15px; font-weight: 600;">페르소나 완전 분석</span>
+              <span data-dc-tpl="60" style="font-size: 12px; color: rgb(125, 125, 125);">욕구 · 페인포인트 · 인지된 리스크</span>
+            </span>
+          </div>
+          <div data-dc-tpl="61" style="height: 20px; display: grid; place-items: center; color: rgb(73, 73, 73); font-size: 12px;">↓</div>
+          <div data-dc-tpl="62" style="background: rgb(32, 32, 32); padding: 18px 20px; display: flex; align-items: center; gap: 16px; opacity: 0; transform: translateY(10px); animation: 0.6s cubic-bezier(0.22, 0.61, 0.36, 1) 0.6s 1 normal forwards running rise;">
+            <span data-dc-tpl="63" style="width: 34px; height: 38px; flex: 0 0 auto; background: rgba(255, 192, 0, 0.14); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); display: grid; place-items: center; color: rgb(255, 192, 0); font-size: 12px; font-weight: 500;">03</span>
+            <span data-dc-tpl="64" style="display: flex; flex-direction: column; gap: 5px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif;">
+              <span data-dc-tpl="65" style="font-size: 15px; font-weight: 600;">설득 흐름 자율 설계</span>
+              <span data-dc-tpl="66" style="font-size: 12px; color: rgb(125, 125, 125);">이 상대에게 유효한 지렛대만 선별</span>
+            </span>
+          </div>
+        </div>
+        <div data-dc-tpl="67" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 20px;">
+          <div data-dc-tpl="68" style="aspect-ratio: 16 / 10; background: rgb(0, 0, 0); border: 1px solid rgb(32, 32, 32); padding: 10px; display: flex; flex-direction: column; gap: 6px;">
+            <div data-dc-tpl="69" style="height: 4px; width: 60%; background: rgb(255, 192, 0);"></div>
+            <div data-dc-tpl="70" style="height: 4px; width: 40%; background: rgb(73, 73, 73);"></div>
+            <div data-dc-tpl="71" style="margin-top: auto; height: 14px; background: rgb(32, 32, 32);"></div>
+          </div>
+          <div data-dc-tpl="72" style="aspect-ratio: 16 / 10; background: rgb(0, 0, 0); border: 1px solid rgb(32, 32, 32); padding: 10px; display: flex; flex-direction: column; gap: 6px;">
+            <div data-dc-tpl="73" style="height: 4px; width: 80%; background: rgb(73, 73, 73);"></div>
+            <div data-dc-tpl="74" style="height: 4px; width: 40%; background: rgb(73, 73, 73);"></div>
+            <div data-dc-tpl="75" style="margin-top: auto; height: 14px; background: rgb(32, 32, 32);"></div>
+          </div>
+          <div data-dc-tpl="76" style="aspect-ratio: 16 / 10; background: rgb(0, 0, 0); border: 1px solid rgb(255, 192, 0); padding: 10px; display: flex; flex-direction: column; gap: 6px;">
+            <div data-dc-tpl="77" style="height: 4px; width: 60%; background: rgb(255, 192, 0);"></div>
+            <div data-dc-tpl="78" style="height: 4px; width: 80%; background: rgb(255, 192, 0);"></div>
+            <div data-dc-tpl="79" style="margin-top: auto; height: 14px; background: rgba(255, 192, 0, 0.2);"></div>
+          </div>
+          <div data-dc-tpl="80" style="aspect-ratio: 16 / 10; background: rgb(0, 0, 0); border: 1px solid rgb(32, 32, 32); padding: 10px; display: flex; flex-direction: column; gap: 6px;">
+            <div data-dc-tpl="81" style="height: 4px; width: 40%; background: rgb(73, 73, 73);"></div>
+            <div data-dc-tpl="82" style="height: 4px; width: 60%; background: rgb(73, 73, 73);"></div>
+            <div data-dc-tpl="83" style="margin-top: auto; height: 14px; background: rgb(32, 32, 32);"></div>
+          </div>
+        </div>
+        <div data-dc-tpl="84" style="margin-top: 16px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(125, 125, 125); text-align: center;">완성본 16:9 PPT — 그대로 발표 가능</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-dc-tpl="85" id="problem" style="padding: 112px 40px; border-bottom: 1px solid rgb(32, 32, 32);">
+    <div data-dc-tpl="86" style="max-width: 1440px; margin: 0px auto;">
+      <div data-dc-tpl="87" style="display: flex; align-items: center; gap: 14px; margin-bottom: 28px;">
+        <span data-dc-tpl="88" style="width: 24px; height: 1px; background: rgb(255, 192, 0); display: block;"></span>
+        <span data-dc-tpl="89" style="font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: rgb(255, 192, 0);">Why · 문제 정의</span>
+      </div>
+      <h2 data-dc-tpl="90" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 54px; line-height: 1.19; font-weight: 600; letter-spacing: -0.03em; max-width: 18em;">지금의 영업 자료는 <span data-dc-tpl="91" style="color: rgb(125, 125, 125); text-decoration: line-through 3px rgb(145, 115, 0);">정보</span>는 담지만,<br data-dc-tpl="92"><span data-dc-tpl="93" style="color: rgb(255, 192, 0);">설득</span>은 못 합니다.</h2>
+      <div data-dc-tpl="94" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgb(32, 32, 32); border: 1px solid rgb(32, 32, 32); margin-top: 64px;">
+        <div data-dc-tpl="95" style="background: rgb(0, 0, 0); padding: 40px 34px;">
+          <div data-dc-tpl="96" style="font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: rgb(255, 192, 0);">01 · 나열식 구성</div>
+          <h3 data-dc-tpl="97" style="margin: 20px 0px 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 27px; font-weight: 600; line-height: 1.37; letter-spacing: -0.02em;">숫자만 던진다</h3>
+          <p data-dc-tpl="98" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 15px; line-height: 1.7; color: rgb(125, 125, 125);">투자비·매출·회수기간의 딱딱한 나열. fact는 충분하지만 마음을 움직이는 구조가 없습니다.</p>
+        </div>
+        <div data-dc-tpl="99" style="background: rgb(0, 0, 0); padding: 40px 34px;">
+          <div data-dc-tpl="100" style="font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: rgb(255, 192, 0);">02 · 심리적 다리 생략</div>
+          <h3 data-dc-tpl="101" style="margin: 20px 0px 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 27px; font-weight: 600; line-height: 1.37; letter-spacing: -0.02em;">“나에게 무슨 의미?”를 건너뛴다</h3>
+          <p data-dc-tpl="102" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 15px; line-height: 1.7; color: rgb(125, 125, 125);">상대는 숫자를 신뢰하기 전에 그 의미부터 판단합니다. 기존 자료는 이 단계를 생략하고 곧장 수치를 들이밉니다.</p>
+        </div>
+        <div data-dc-tpl="103" style="background: rgb(0, 0, 0); padding: 40px 34px;">
+          <div data-dc-tpl="104" style="font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: rgb(255, 192, 0);">03 · 매번 처음부터</div>
+          <h3 data-dc-tpl="105" style="margin: 20px 0px 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 27px; font-weight: 600; line-height: 1.37; letter-spacing: -0.02em;">품질이 개인기에 의존한다</h3>
+          <p data-dc-tpl="106" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 15px; line-height: 1.7; color: rgb(125, 125, 125);">상대를 감으로 추정하고, 구조·논리·디자인을 수작업으로 조립합니다. 시간이 들고 담당자 역량에 좌우됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-dc-tpl="107" id="turn" style="padding: 140px 40px; text-align: center; border-bottom: 1px solid rgb(32, 32, 32);">
+    <div data-dc-tpl="108" style="max-width: 1440px; margin: 0px auto;">
+      <div data-dc-tpl="109" style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 36px;">
+        <span data-dc-tpl="110" style="width: 24px; height: 1px; background: rgb(255, 192, 0); display: block;"></span>
+        <span data-dc-tpl="111" style="font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: rgb(255, 192, 0);">The Turn · 차별점</span>
+      </div>
+      <p data-dc-tpl="112" style="margin: 0px auto; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 80px; line-height: 1.13; font-weight: 600; letter-spacing: -0.04em; max-width: 14em;"><span data-dc-tpl="113" style="color: rgb(255, 192, 0);">선(先)페르소나</span>,<br data-dc-tpl="114">후(後)자료.</p>
+      <p data-dc-tpl="115" style="margin: 32px auto 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 18px; line-height: 1.56; color: rgb(125, 125, 125); max-width: 40em;">디자인이 아니라 <b data-dc-tpl="116" style="color: rgb(255, 255, 255); font-weight: 600;">“상대에 대한 이해”</b>에서 출발합니다. 경쟁 도구가 예쁜 자료를 만든다면, 강실장은 심리적으로 설계된 <b data-dc-tpl="117" style="color: rgb(255, 255, 255); font-weight: 600;">설득되는 자료</b>를 만듭니다.</p>
+      <div data-dc-tpl="118" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgb(32, 32, 32); border: 1px solid rgb(32, 32, 32); margin-top: 72px; text-align: left;">
+        <div data-dc-tpl="119" class="scp4" style="background: rgb(24, 24, 24); padding: 40px 34px;">
+          <div data-dc-tpl="120" style="width: 34px; height: 38px; background: rgb(255, 192, 0); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); margin-bottom: 24px;"></div>
+          <h3 data-dc-tpl="121" style="margin: 0px 0px 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">선(先)페르소나, 후(後)자료</h3>
+          <p data-dc-tpl="122" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 15px; line-height: 1.7; color: rgb(125, 125, 125);">구매 의사결정자 <b data-dc-tpl="123" style="color: rgb(245, 245, 245); font-weight: 600;">개인 한 사람</b>을 모델링합니다. 잠재 Needs를 우리 아이템이 해소하는 구체적 Wants로 전환하는 심리 설계가 자료의 골격이 됩니다.</p>
+        </div>
+        <div data-dc-tpl="124" class="scp4" style="background: rgb(24, 24, 24); padding: 40px 34px;">
+          <div data-dc-tpl="125" style="width: 34px; height: 38px; background: rgb(255, 192, 0); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); margin-bottom: 24px;"></div>
+          <h3 data-dc-tpl="126" style="margin: 0px 0px 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">심리학적 근거의 내장</h3>
+          <p data-dc-tpl="127" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 15px; line-height: 1.7; color: rgb(125, 125, 125);">치알디니 6원칙을 슬라이드 구조에 반영해, 설득력이 개인기가 아니라 <b data-dc-tpl="128" style="color: rgb(245, 245, 245); font-weight: 600;">도구의 기본값</b>이 되게 합니다. 영업이 서툴러도 흐름만 따라가면 설득 기술을 쓰게 됩니다.</p>
+        </div>
+        <div data-dc-tpl="129" class="scp4" style="background: rgb(24, 24, 24); padding: 40px 34px;">
+          <div data-dc-tpl="130" style="width: 34px; height: 38px; background: rgb(255, 192, 0); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); margin-bottom: 24px;"></div>
+          <h3 data-dc-tpl="131" style="margin: 0px 0px 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 24px; font-weight: 600; letter-spacing: -0.02em;">fact와 설득의 통합</h3>
+          <p data-dc-tpl="132" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 15px; line-height: 1.7; color: rgb(125, 125, 125);">딱딱한 재무 fact를 버리거나 왜곡하지 않고, 설득 서사 위에 정확히 얹습니다. 핵심 수치 누락은 시스템이 기계적으로 검증합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-dc-tpl="133" id="how" style="padding: 112px 40px; border-bottom: 1px solid rgb(32, 32, 32);">
+    <div data-dc-tpl="134" style="max-width: 1440px; margin: 0px auto;">
+      <div data-dc-tpl="135" style="display: flex; align-items: center; gap: 14px; margin-bottom: 28px;">
+        <span data-dc-tpl="136" style="width: 24px; height: 1px; background: rgb(255, 192, 0); display: block;"></span>
+        <span data-dc-tpl="137" style="font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: rgb(255, 192, 0);">How · 사용자 여정</span>
+      </div>
+      <h2 data-dc-tpl="138" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 54px; line-height: 1.19; font-weight: 600; letter-spacing: -0.03em; max-width: 16em;">순차형 골격 + 2개의 반복 루프</h2>
+      <p data-dc-tpl="139" style="margin: 20px 0px 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 18px; line-height: 1.56; color: rgb(125, 125, 125); max-width: 44em;">앞단(입력 → 페르소나 분석)은 논리가 어긋나면 전체가 흔들리므로 순차·고정. 사람을 설득하는 뒷단은 한 번에 완벽할 수 없어 반복 루프로 엽니다.</p>
+      <div data-dc-tpl="140" style="display: grid; margin-top: 64px; border-top: 1px solid rgb(32, 32, 32);">
+        <div data-dc-tpl="141" style="display: grid; grid-template-columns: 140px 1fr; gap: 40px; padding: 40px 0px; border-bottom: 1px solid rgb(32, 32, 32);">
+          <div data-dc-tpl="142" style="font-size: 64px; font-weight: 400; line-height: 0.92; color: rgb(255, 192, 0); letter-spacing: -0.03em;">01</div>
+          <div data-dc-tpl="143">
+            <h3 data-dc-tpl="144" style="margin: 0px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 27px; font-weight: 600; letter-spacing: -0.02em;">입력 수집 <span data-dc-tpl="145" style="background: rgb(150, 150, 150); color: rgb(0, 0, 0); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 10px; font-family: Archivo, sans-serif; font-weight: 500;">파일 첨부 1순위</span></h3>
+            <p data-dc-tpl="146" style="margin: 14px 0px 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 15px; line-height: 1.7; color: rgb(125, 125, 125); max-width: 52em;">“영업 파일 하나만 올리면 나머지는 저희가 합니다.” 큰 드롭존이 주인공 — 올리면 투자비·매출·회수기간 같은 fact가 확인·수정 가능한 표로 자동 추출됩니다. 잠재 고객 정보는 태그형 다중 선택으로 타이핑을 최소화합니다.</p>
+          </div>
+        </div>
+        <div data-dc-tpl="147" style="display: grid; grid-template-columns: 140px 1fr; gap: 40px; padding: 40px 0px; border-bottom: 1px solid rgb(32, 32, 32);">
+          <div data-dc-tpl="148" style="font-size: 64px; font-weight: 400; line-height: 0.92; color: rgb(255, 192, 0); letter-spacing: -0.03em;">02</div>
+          <div data-dc-tpl="149">
+            <h3 data-dc-tpl="150" style="margin: 0px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 27px; font-weight: 600; letter-spacing: -0.02em;">페르소나 구축 &amp; 완전 분석 <span data-dc-tpl="151" style="border: 1px solid rgb(255, 192, 0); color: rgb(255, 192, 0); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 10px; font-family: Archivo, sans-serif; font-weight: 500;">⟲ 루프① 승인 게이트</span></h3>
+            <p data-dc-tpl="152" style="margin: 14px 0px 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 15px; line-height: 1.7; color: rgb(125, 125, 125); max-width: 52em;">입력값 + 공신력 있는 외부 데이터를 결합해 구매 의사결정자 개인의 페르소나를 세웁니다. 추론한 항목엔 <b data-dc-tpl="153" style="color: rgb(245, 245, 245); font-weight: 600;">“추정” 배지</b>를 붙여 사실과 구분. 핵심 욕구·페인포인트·인지된 리스크·가치 추정치를 사용자가 검토·수정·승인해야 다음 단계로 넘어갑니다.</p>
+          </div>
+        </div>
+        <div data-dc-tpl="154" style="display: grid; grid-template-columns: 140px 1fr; gap: 40px; padding: 40px 0px; border-bottom: 1px solid rgb(32, 32, 32);">
+          <div data-dc-tpl="155" style="font-size: 64px; font-weight: 400; line-height: 0.92; color: rgb(255, 192, 0); letter-spacing: -0.03em;">03</div>
+          <div data-dc-tpl="156">
+            <h3 data-dc-tpl="157" style="margin: 0px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 27px; font-weight: 600; letter-spacing: -0.02em;">설득 전략 설계 <span data-dc-tpl="158" style="background: rgb(255, 192, 0); color: rgb(0, 0, 0); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 10px; font-family: Archivo, sans-serif; font-weight: 500;">제품의 심장</span></h3>
+            <p data-dc-tpl="159" style="margin: 14px 0px 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 15px; line-height: 1.7; color: rgb(125, 125, 125); max-width: 52em;">확정된 페르소나를 <b data-dc-tpl="160" style="color: rgb(245, 245, 245); font-weight: 600;">자율 설득 전략 에이전트</b>에게 넘깁니다. 상황을 진단해 무엇이 설득의 병목인지 판단하고, 6원칙 중 유효한 것만 선별하며, 슬라이드 개수·순서·역할을 상황에 맞게 스스로 결정합니다. 자기 비평 루프로 약한 고리까지 보강합니다.</p>
+          </div>
+        </div>
+        <div data-dc-tpl="161" style="display: grid; grid-template-columns: 140px 1fr; gap: 40px; padding: 40px 0px; border-bottom: 1px solid rgb(32, 32, 32);">
+          <div data-dc-tpl="162" style="font-size: 64px; font-weight: 400; line-height: 0.92; color: rgb(255, 192, 0); letter-spacing: -0.03em;">04</div>
+          <div data-dc-tpl="163">
+            <h3 data-dc-tpl="164" style="margin: 0px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 27px; font-weight: 600; letter-spacing: -0.02em;">자료 생성 · 미리보기 · 내보내기 <span data-dc-tpl="165" style="border: 1px solid rgb(255, 192, 0); color: rgb(255, 192, 0); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; padding: 5px 10px; font-family: Archivo, sans-serif; font-weight: 500;">⟲ 루프② 슬라이드 재생성</span></h3>
+            <p data-dc-tpl="166" style="margin: 14px 0px 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 15px; line-height: 1.7; color: rgb(125, 125, 125); max-width: 52em;">설득 골격 위에 핵심 fact를 채워 시각적으로 구조화된 완성본 PPT를 생성합니다. 웹에서 미리보고 슬라이드 단위 재생성·텍스트 인라인 수정, 로고·키 컬러 브랜딩 적용 후 <b data-dc-tpl="167" style="color: rgb(245, 245, 245); font-weight: 600;">편집 가능한 .pptx</b>로 다운로드합니다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-dc-tpl="168" id="heart" style="padding: 112px 40px; background: rgb(24, 24, 24); border-bottom: 1px solid rgb(32, 32, 32);">
+    <div data-dc-tpl="169" style="max-width: 1440px; margin: 0px auto;">
+      <div data-dc-tpl="170" style="display: flex; align-items: center; gap: 14px; margin-bottom: 28px;">
+        <span data-dc-tpl="171" style="width: 24px; height: 1px; background: rgb(255, 192, 0); display: block;"></span>
+        <span data-dc-tpl="172" style="font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: rgb(255, 192, 0);">The Heart · 설득 설계</span>
+      </div>
+      <h2 data-dc-tpl="173" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 54px; line-height: 1.19; font-weight: 600; letter-spacing: -0.03em;">설득은 보이지 않아야 합니다</h2>
+      <p data-dc-tpl="174" style="margin: 20px 0px 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 18px; line-height: 1.56; color: rgb(125, 125, 125); max-width: 44em;">치알디니 6원칙은 <b data-dc-tpl="175" style="color: rgb(255, 255, 255); font-weight: 600;">구조에만</b> 반영하고, 원칙 이름은 산출물 표면에 단 한 번도 드러내지 않습니다. 영업 당하는 상대가 보기에 자연스럽고 더 설득력 있게 다가와야 합니다.</p>
+      <div data-dc-tpl="176" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgb(32, 32, 32); border: 1px solid rgb(32, 32, 32); margin-top: 56px;">
+        <div data-dc-tpl="177" style="background: rgb(0, 0, 0); padding: 30px;">
+          <div data-dc-tpl="178" style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255, 192, 0);">Social Proof</div>
+          <div data-dc-tpl="179" style="font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 20px; font-weight: 600; margin-top: 10px;">사회적 증거</div>
+          <div data-dc-tpl="180" style="display: flex; gap: 10px; margin-top: 20px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(125, 125, 125);"><span data-dc-tpl="181" style="color: rgb(73, 73, 73); font-weight: 700;">✕</span><span data-dc-tpl="182">“사회적 증거: 가맹점 200개”</span></div>
+          <div data-dc-tpl="183" style="display: flex; gap: 10px; margin-top: 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(245, 245, 245);"><span data-dc-tpl="184" style="color: rgb(255, 192, 0); font-weight: 700;">✓</span><span data-dc-tpl="185">“이미 200분의 점주님이 같은 결정을 하셨습니다” + 지역 분포 시각화</span></div>
+        </div>
+        <div data-dc-tpl="186" style="background: rgb(0, 0, 0); padding: 30px;">
+          <div data-dc-tpl="187" style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255, 192, 0);">Scarcity</div>
+          <div data-dc-tpl="188" style="font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 20px; font-weight: 600; margin-top: 10px;">희소성</div>
+          <div data-dc-tpl="189" style="display: flex; gap: 10px; margin-top: 20px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(125, 125, 125);"><span data-dc-tpl="190" style="color: rgb(73, 73, 73); font-weight: 700;">✕</span><span data-dc-tpl="191">“희소성 원칙 적용”</span></div>
+          <div data-dc-tpl="192" style="display: flex; gap: 10px; margin-top: 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(245, 245, 245);"><span data-dc-tpl="193" style="color: rgb(255, 192, 0); font-weight: 700;">✓</span><span data-dc-tpl="194">“○○구 상권은 1개 점포만 운영 — 현재 남은 자리 2곳”</span></div>
+        </div>
+        <div data-dc-tpl="195" style="background: rgb(0, 0, 0); padding: 30px;">
+          <div data-dc-tpl="196" style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255, 192, 0);">Authority</div>
+          <div data-dc-tpl="197" style="font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 20px; font-weight: 600; margin-top: 10px;">권위</div>
+          <div data-dc-tpl="198" style="display: flex; gap: 10px; margin-top: 20px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(125, 125, 125);"><span data-dc-tpl="199" style="color: rgb(73, 73, 73); font-weight: 700;">✕</span><span data-dc-tpl="200">“권위 원칙”</span></div>
+          <div data-dc-tpl="201" style="display: flex; gap: 10px; margin-top: 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(245, 245, 245);"><span data-dc-tpl="202" style="color: rgb(255, 192, 0); font-weight: 700;">✓</span><span data-dc-tpl="203">인증마크·수상이력·전문가 코멘트를 근거로 배치</span></div>
+        </div>
+        <div data-dc-tpl="204" style="background: rgb(0, 0, 0); padding: 30px;">
+          <div data-dc-tpl="205" style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255, 192, 0);">Reciprocity</div>
+          <div data-dc-tpl="206" style="font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 20px; font-weight: 600; margin-top: 10px;">상호성</div>
+          <div data-dc-tpl="207" style="display: flex; gap: 10px; margin-top: 20px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(125, 125, 125);"><span data-dc-tpl="208" style="color: rgb(73, 73, 73); font-weight: 700;">✕</span><span data-dc-tpl="209">“상호성 원칙”</span></div>
+          <div data-dc-tpl="210" style="display: flex; gap: 10px; margin-top: 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(245, 245, 245);"><span data-dc-tpl="211" style="color: rgb(255, 192, 0); font-weight: 700;">✓</span><span data-dc-tpl="212">무료 상권분석 리포트·초기 컨설팅을 먼저 제공하는 구성</span></div>
+        </div>
+        <div data-dc-tpl="213" style="background: rgb(0, 0, 0); padding: 30px;">
+          <div data-dc-tpl="214" style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255, 192, 0);">Consistency</div>
+          <div data-dc-tpl="215" style="font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 20px; font-weight: 600; margin-top: 10px;">일관성</div>
+          <div data-dc-tpl="216" style="display: flex; gap: 10px; margin-top: 20px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(125, 125, 125);"><span data-dc-tpl="217" style="color: rgb(73, 73, 73); font-weight: 700;">✕</span><span data-dc-tpl="218">“일관성 원칙”</span></div>
+          <div data-dc-tpl="219" style="display: flex; gap: 10px; margin-top: 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(245, 245, 245);"><span data-dc-tpl="220" style="color: rgb(255, 192, 0); font-weight: 700;">✓</span><span data-dc-tpl="221">앞에서 상대가 동의한 문제 인식을 클로징에서 되짚기</span></div>
+        </div>
+        <div data-dc-tpl="222" style="background: rgb(0, 0, 0); padding: 30px;">
+          <div data-dc-tpl="223" style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255, 192, 0);">Liking</div>
+          <div data-dc-tpl="224" style="font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 20px; font-weight: 600; margin-top: 10px;">호감</div>
+          <div data-dc-tpl="225" style="display: flex; gap: 10px; margin-top: 20px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(125, 125, 125);"><span data-dc-tpl="226" style="color: rgb(73, 73, 73); font-weight: 700;">✕</span><span data-dc-tpl="227">“호감 원칙”</span></div>
+          <div data-dc-tpl="228" style="display: flex; gap: 10px; margin-top: 12px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(245, 245, 245);"><span data-dc-tpl="229" style="color: rgb(255, 192, 0); font-weight: 700;">✓</span><span data-dc-tpl="230">페르소나의 언어·관심사·배경을 그대로 반영한 카피</span></div>
+        </div>
+      </div>
+      <div data-dc-tpl="231" style="margin-top: 32px; border: 1px solid rgb(73, 73, 73); padding: 26px 30px; display: flex; gap: 18px; align-items: flex-start;">
+        <span data-dc-tpl="232" style="width: 26px; height: 30px; flex: 0 0 auto; background: rgb(255, 192, 0); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);"></span>
+        <p data-dc-tpl="233" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 15px; line-height: 1.7; color: rgb(125, 125, 125);"><b data-dc-tpl="234" style="color: rgb(255, 255, 255); font-weight: 600;">기계적으로 보장합니다.</b> 산출물 전체 텍스트에서 원칙 용어(치알디니·희소성·사회적 증거 등)가 검출되면 해당 슬라이드를 자동 재생성하고, isCritical로 표시된 핵심 fact가 누락되면 재삽입하거나 부록으로 자동 수용합니다 — “AI가 잘 하겠지”에 맡기지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section data-dc-tpl="235" id="features" style="padding: 112px 40px; border-bottom: 1px solid rgb(32, 32, 32);">
+    <div data-dc-tpl="236" style="max-width: 1440px; margin: 0px auto;">
+      <div data-dc-tpl="237" style="display: flex; align-items: center; gap: 14px; margin-bottom: 28px;">
+        <span data-dc-tpl="238" style="width: 24px; height: 1px; background: rgb(255, 192, 0); display: block;"></span>
+        <span data-dc-tpl="239" style="font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: rgb(255, 192, 0);">Capabilities · 핵심 기능</span>
+      </div>
+      <h2 data-dc-tpl="240" style="margin: 0px 0px 56px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 54px; line-height: 1.19; font-weight: 600; letter-spacing: -0.03em;">입력 마찰은 최소로, 완성도는 최대로</h2>
+      <div data-dc-tpl="241" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgb(32, 32, 32); border: 1px solid rgb(32, 32, 32);">
+        <div data-dc-tpl="242" class="scp5" style="background: rgb(0, 0, 0); padding: 30px;">
+          <div data-dc-tpl="243" style="font-size: 10px; letter-spacing: 0.24em; color: rgb(125, 125, 125);">01</div>
+          <h3 data-dc-tpl="244" style="margin: 18px 0px 10px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">파일 → fact 자동 추출</h3>
+          <p data-dc-tpl="245" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(125, 125, 125);">PDF·PPTX·DOCX를 읽어 구조화된 fact로 추출. 결과는 확인·수정 가능한 표로.</p>
+        </div>
+        <div data-dc-tpl="246" class="scp5" style="background: rgb(0, 0, 0); padding: 30px;">
+          <div data-dc-tpl="247" style="font-size: 10px; letter-spacing: 0.24em; color: rgb(125, 125, 125);">02</div>
+          <h3 data-dc-tpl="248" style="margin: 18px 0px 10px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">페르소나 자동 구축</h3>
+          <p data-dc-tpl="249" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(125, 125, 125);">부족한 정보는 공신력 있는 외부 자료로 보강. 필수 입력은 “대상 유형” 하나뿐.</p>
+        </div>
+        <div data-dc-tpl="250" class="scp5" style="background: rgb(0, 0, 0); padding: 30px;">
+          <div data-dc-tpl="251" style="font-size: 10px; letter-spacing: 0.24em; color: rgb(125, 125, 125);">03</div>
+          <h3 data-dc-tpl="252" style="margin: 18px 0px 10px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">자율 설득 에이전트</h3>
+          <p data-dc-tpl="253" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(125, 125, 125);">도구를 호출하며 다단계로 추론하고 자기 비평으로 논리 구멍을 보강.</p>
+        </div>
+        <div data-dc-tpl="254" class="scp5" style="background: rgb(0, 0, 0); padding: 30px;">
+          <div data-dc-tpl="255" style="font-size: 10px; letter-spacing: 0.24em; color: rgb(125, 125, 125);">04</div>
+          <h3 data-dc-tpl="256" style="margin: 18px 0px 10px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">웹 슬라이드 미리보기</h3>
+          <p data-dc-tpl="257" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(125, 125, 125);">미리보기와 .pptx가 같은 슬라이드 JSON을 소비 — 보는 것과 받는 것이 같습니다.</p>
+        </div>
+        <div data-dc-tpl="258" class="scp5" style="background: rgb(0, 0, 0); padding: 30px;">
+          <div data-dc-tpl="259" style="font-size: 10px; letter-spacing: 0.24em; color: rgb(125, 125, 125);">05</div>
+          <h3 data-dc-tpl="260" style="margin: 18px 0px 10px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">편집 가능한 .pptx</h3>
+          <p data-dc-tpl="261" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(125, 125, 125);">이미지 통짜가 아닌 네이티브 도형·텍스트 객체로 생성 — 파워포인트에서 자유 편집.</p>
+        </div>
+        <div data-dc-tpl="262" class="scp5" style="background: rgb(0, 0, 0); padding: 30px;">
+          <div data-dc-tpl="263" style="font-size: 10px; letter-spacing: 0.24em; color: rgb(125, 125, 125);">06</div>
+          <h3 data-dc-tpl="264" style="margin: 18px 0px 10px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">브랜딩 반영</h3>
+          <p data-dc-tpl="265" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(125, 125, 125);">로고·키 컬러를 표지와 머리말에 반영. 미지정 시 기본 팔레트 적용.</p>
+        </div>
+        <div data-dc-tpl="266" class="scp5" style="background: rgb(0, 0, 0); padding: 30px;">
+          <div data-dc-tpl="267" style="font-size: 10px; letter-spacing: 0.24em; color: rgb(125, 125, 125);">07</div>
+          <h3 data-dc-tpl="268" style="margin: 18px 0px 10px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">다국어 산출물</h3>
+          <p data-dc-tpl="269" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(125, 125, 125);">UI는 한국어, 산출물 언어는 한/영/일/중 선택 <span data-dc-tpl="270" style="color: rgb(125, 125, 125);">(로드맵)</span>.</p>
+        </div>
+        <div data-dc-tpl="271" class="scp5" style="background: rgb(0, 0, 0); padding: 30px;">
+          <div data-dc-tpl="272" style="font-size: 10px; letter-spacing: 0.24em; color: rgb(125, 125, 125);">08</div>
+          <h3 data-dc-tpl="273" style="margin: 18px 0px 10px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 18px; font-weight: 600; letter-spacing: -0.02em;">실시간 진행 스트리밍</h3>
+          <p data-dc-tpl="274" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; line-height: 1.6; color: rgb(125, 125, 125);">빈 스피너 없이 “자료 읽는 중 → 흐름 짜는 중 → 슬라이드 그리는 중” 단계 노출.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section data-dc-tpl="276" id="demo" style="padding: 112px 40px; border-bottom: 1px solid rgb(32, 32, 32);">
+    <div data-dc-tpl="277" style="max-width: 1440px; margin: 0px auto; display: grid; grid-template-columns: 1.1fr 0.9fr; border: 1px solid rgb(32, 32, 32);">
+      <div data-dc-tpl="278" style="padding: 56px; background: rgb(0, 0, 0);">
+        <div data-dc-tpl="279" style="display: flex; align-items: center; gap: 14px; margin-bottom: 24px;">
+          <span data-dc-tpl="280" style="width: 24px; height: 1px; background: rgb(255, 192, 0); display: block;"></span>
+          <span data-dc-tpl="281" style="font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: rgb(255, 192, 0);">Reference Scenario</span>
+        </div>
+        <h3 data-dc-tpl="282" style="margin: 0px 0px 16px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 40px; line-height: 1.15; font-weight: 600; letter-spacing: -0.03em;">스크린파크골프 프랜차이즈</h3>
+        <p data-dc-tpl="283" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 16px; line-height: 1.7; color: rgb(125, 125, 125); max-width: 36em;">본사가 예비 가맹점주에게 <b data-dc-tpl="284" style="color: rgb(245, 245, 245); font-weight: 600;">“매장을 개업해보시는 게 어떠세요?”</b>라고 제안하는 상황. 검증과 데모를 이 시나리오에 집중하되, 제품 구조는 특정 업종에 종속시키지 않는 범용 B2B 영업 도구입니다.</p>
+        <div data-dc-tpl="285" style="display: flex; align-items: center; gap: 12px; margin-top: 32px; flex-wrap: wrap;">
+          <span data-dc-tpl="286" style="border: 1px solid rgba(255, 255, 255, 0.4); padding: 10px 16px; font-size: 12px; letter-spacing: 0.1em; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif;">본사</span>
+          <span data-dc-tpl="287" style="color: rgb(255, 192, 0);">→</span>
+          <span data-dc-tpl="288" style="border: 1px solid rgba(255, 255, 255, 0.4); padding: 10px 16px; font-size: 12px; letter-spacing: 0.1em; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif;">예비 가맹점주 분석</span>
+          <span data-dc-tpl="289" style="color: rgb(255, 192, 0);">→</span>
+          <span data-dc-tpl="290" style="background: rgb(255, 192, 0); color: rgb(0, 0, 0); padding: 10px 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif;">맞춤 제안 PPT</span>
+        </div>
+      </div>
+      <div data-dc-tpl="291" style="padding: 56px; background: rgb(255, 192, 0); color: rgb(0, 0, 0); display: flex; flex-direction: column; justify-content: center; gap: 28px;">
+        <div data-dc-tpl="292">
+          <div data-dc-tpl="293" style="font-size: 56px; font-weight: 400; line-height: 0.92; letter-spacing: -0.03em;">1/10</div>
+          <div data-dc-tpl="294" style="font-size: 13px; line-height: 1.5; margin-top: 10px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-weight: 600;">기존 수작업 대비 제작 시간 목표 (수 시간 → 10분 내)</div>
+        </div>
+        <div data-dc-tpl="295" style="height: 1px; background: rgba(0, 0, 0, 0.25);"></div>
+        <div data-dc-tpl="296">
+          <div data-dc-tpl="297" style="font-size: 56px; font-weight: 400; line-height: 0.92; letter-spacing: -0.03em;">100%</div>
+          <div data-dc-tpl="298" style="font-size: 13px; line-height: 1.5; margin-top: 10px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-weight: 600;">핵심 계약 fact 반영률 (기계 검증)</div>
+        </div>
+        <div data-dc-tpl="299" style="height: 1px; background: rgba(0, 0, 0, 0.25);"></div>
+        <div data-dc-tpl="300">
+          <div data-dc-tpl="301" style="font-size: 56px; font-weight: 400; line-height: 0.92; letter-spacing: -0.03em;">0건</div>
+          <div data-dc-tpl="302" style="font-size: 13px; line-height: 1.5; margin-top: 10px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-weight: 600;">원칙 용어 노출 (금칙어 자동 검사)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+  <section data-dc-tpl="303" id="status" style="padding: 112px 40px; background: rgb(24, 24, 24);">
+    <div data-dc-tpl="304" style="max-width: 1440px; margin: 0px auto;">
+      <div data-dc-tpl="305" style="display: flex; align-items: center; gap: 14px; margin-bottom: 28px;">
+        <span data-dc-tpl="306" style="width: 24px; height: 1px; background: rgb(255, 192, 0); display: block;"></span>
+        <span data-dc-tpl="307" style="font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: rgb(255, 192, 0);">Build Status · 지금 만들고 있어요</span>
+      </div>
+      <h2 data-dc-tpl="308" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 54px; line-height: 1.19; font-weight: 600; letter-spacing: -0.03em;">MVP 파이프라인이 돌아가고 있습니다</h2>
+      <p data-dc-tpl="309" style="margin: 20px 0px 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 18px; line-height: 1.56; color: rgb(125, 125, 125); max-width: 44em;">1인 개발 · 3~4주 계획. 입력부터 브랜딩까지의 핵심 파이프라인(Phase 0~4)이 완성됐고, 웹 데이터 보강·다국어·마감이 남았습니다.</p>
+
+      <div data-dc-tpl="310" style="display: flex; align-items: center; gap: 24px; margin-top: 48px; flex-wrap: wrap;">
+        <span data-dc-tpl="311" style="font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(125, 125, 125);">전체 진행 <b data-dc-tpl="312" style="color: rgb(255, 255, 255); font-weight: 500;">5 / 7 Phase</b></span>
+        <div data-dc-tpl="313" style="flex: 1 1 0%; min-width: 240px; height: 6px; background: rgb(32, 32, 32); overflow: hidden;">
+          <div data-dc-tpl="314" style="height: 100%; background: rgb(255, 192, 0); transition: width 1.4s cubic-bezier(0.22, 0.61, 0.36, 1); width: 71%;"></div>
+        </div>
+        <span data-dc-tpl="315" style="font-size: 22px; color: rgb(255, 192, 0); letter-spacing: -0.01em;"><span class="sc-interp">약 71%</span></span>
+      </div>
+
+      <div data-dc-tpl="316" style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 1px; background: rgb(32, 32, 32); border: 1px solid rgb(32, 32, 32); margin-top: 32px;">
+        <div data-dc-tpl="317" style="background: rgb(0, 0, 0); padding: 22px 18px; border-top: 2px solid rgb(255, 192, 0);">
+          <div data-dc-tpl="318" style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255, 192, 0);">Phase 0</div>
+          <div data-dc-tpl="319" style="font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; font-weight: 600; margin-top: 12px; line-height: 1.4;">기반 세팅</div>
+          <div data-dc-tpl="320" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(255, 192, 0); margin-top: 16px;">● 완료</div>
+        </div>
+        <div data-dc-tpl="321" style="background: rgb(0, 0, 0); padding: 22px 18px; border-top: 2px solid rgb(255, 192, 0);">
+          <div data-dc-tpl="322" style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255, 192, 0);">Phase 1</div>
+          <div data-dc-tpl="323" style="font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; font-weight: 600; margin-top: 12px; line-height: 1.4;">입력 &amp; 파일 파싱</div>
+          <div data-dc-tpl="324" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(255, 192, 0); margin-top: 16px;">● 완료</div>
+        </div>
+        <div data-dc-tpl="325" style="background: rgb(0, 0, 0); padding: 22px 18px; border-top: 2px solid rgb(255, 192, 0);">
+          <div data-dc-tpl="326" style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255, 192, 0);">Phase 2</div>
+          <div data-dc-tpl="327" style="font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; font-weight: 600; margin-top: 12px; line-height: 1.4;">페르소나 &amp; 루프①</div>
+          <div data-dc-tpl="328" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(255, 192, 0); margin-top: 16px;">● 완료</div>
+        </div>
+        <div data-dc-tpl="329" style="background: rgb(0, 0, 0); padding: 22px 18px; border-top: 2px solid rgb(255, 192, 0);">
+          <div data-dc-tpl="330" style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255, 192, 0);">Phase 3</div>
+          <div data-dc-tpl="331" style="font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; font-weight: 600; margin-top: 12px; line-height: 1.4;">설득 전략 에이전트</div>
+          <div data-dc-tpl="332" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(255, 192, 0); margin-top: 16px;">● 완료</div>
+        </div>
+        <div data-dc-tpl="333" style="background: rgb(0, 0, 0); padding: 22px 18px; border-top: 2px solid rgb(255, 192, 0);">
+          <div data-dc-tpl="334" style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(255, 192, 0);">Phase 4</div>
+          <div data-dc-tpl="335" style="font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; font-weight: 600; margin-top: 12px; line-height: 1.4;">생성 · 내보내기 · 브랜딩</div>
+          <div data-dc-tpl="336" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(255, 192, 0); margin-top: 16px;">● 완료</div>
+        </div>
+        <div data-dc-tpl="337" style="background: rgb(0, 0, 0); padding: 22px 18px; border-top: 2px solid rgb(32, 32, 32);">
+          <div data-dc-tpl="338" style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(125, 125, 125);">Phase 5</div>
+          <div data-dc-tpl="339" style="font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; font-weight: 600; margin-top: 12px; line-height: 1.4; color: rgb(150, 150, 150);">웹 보강 · 다국어</div>
+          <div data-dc-tpl="340" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(125, 125, 125); margin-top: 16px;">○ 예정</div>
+        </div>
+        <div data-dc-tpl="341" style="background: rgb(0, 0, 0); padding: 22px 18px; border-top: 2px solid rgb(32, 32, 32);">
+          <div data-dc-tpl="342" style="font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgb(125, 125, 125);">Phase 6</div>
+          <div data-dc-tpl="343" style="font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 14px; font-weight: 600; margin-top: 12px; line-height: 1.4; color: rgb(150, 150, 150);">마감 &amp; 배포</div>
+          <div data-dc-tpl="344" style="font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(125, 125, 125); margin-top: 16px;">○ 예정</div>
+        </div>
+      </div>
+
+      <div data-dc-tpl="345" style="margin-top: 32px; border-width: 1px 1px 1px 3px; border-style: solid; border-color: rgb(32, 32, 32) rgb(32, 32, 32) rgb(32, 32, 32) rgb(255, 192, 0); border-image: none; padding: 24px 28px; background: rgb(0, 0, 0);">
+        <p data-dc-tpl="346" style="margin: 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 15px; line-height: 1.7; color: rgb(125, 125, 125);"><b data-dc-tpl="347" style="color: rgb(255, 255, 255); font-weight: 600;">현재 블로커.</b> 상위 모델(gemini-3.1-pro 계열)은 무료 티어 할당량 0이라 전 단계를 gemini-3.5-flash로 통일 운영 중입니다. 유료 결제를 연결하면 설득 전략 에이전트만 상위 모델로 한 줄 교체해 즉시 승격되도록 설계했습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer data-dc-tpl="348" style="padding: 64px 40px 80px; background: rgb(0, 0, 0); border-top: 1px solid rgb(32, 32, 32);">
+    <div data-dc-tpl="349" style="max-width: 1440px; margin: 0px auto;">
+      <div data-dc-tpl="350" style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;">
+        <div data-dc-tpl="351" style="display: flex; align-items: center; gap: 14px;">
+          <div data-dc-tpl="352" style="width: 26px; height: 30px; background: rgb(255, 192, 0); clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); display: grid; place-items: center; color: rgb(0, 0, 0); font-size: 13px; font-weight: 600; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif;">강</div>
+          <span data-dc-tpl="353" style="font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 15px; font-weight: 600;">영업달인 강실장</span>
+        </div>
+        <div data-dc-tpl="354" style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <span data-dc-tpl="355" style="border: 1px solid rgb(32, 32, 32); color: rgb(125, 125, 125); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; padding: 7px 12px;">Next.js</span>
+          <span data-dc-tpl="356" style="border: 1px solid rgb(32, 32, 32); color: rgb(125, 125, 125); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; padding: 7px 12px;">TypeScript</span>
+          <span data-dc-tpl="357" style="border: 1px solid rgb(32, 32, 32); color: rgb(125, 125, 125); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; padding: 7px 12px;">Tailwind CSS</span>
+          <span data-dc-tpl="358" style="border: 1px solid rgb(32, 32, 32); color: rgb(125, 125, 125); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; padding: 7px 12px;">Zustand</span>
+          <span data-dc-tpl="359" style="border: 1px solid rgb(32, 32, 32); color: rgb(125, 125, 125); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; padding: 7px 12px;">Gemini API</span>
+          <span data-dc-tpl="360" style="border: 1px solid rgb(32, 32, 32); color: rgb(125, 125, 125); font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; padding: 7px 12px;">pptxgenjs</span>
+        </div>
+      </div>
+      <p data-dc-tpl="361" style="margin: 32px 0px 0px; font-family: &quot;Pretendard Variable&quot;, Pretendard, sans-serif; font-size: 13px; line-height: 1.8; color: rgb(125, 125, 125); max-width: 60em;">고객 완전 분석 &amp; 원클릭 영업 자료 생성 서비스 · 개발 중인 서비스의 소개 페이지입니다. MVP는 세션 단위 1회성으로 동작하며 잠재 고객의 실명·연락처 등 식별 정보 입력을 권장하지 않습니다.</p>
+    </div>
+  </footer></div></div></div>
+<script type="text/x-dc" data-dc-script="" data-props="{&quot;progressPercent&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:71,&quot;min&quot;:0,&quot;max&quot;:100,&quot;unit&quot;:&quot;%&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;개발 현황&quot;},&quot;showDemo&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;섹션&quot;}}">
+class Component extends DCLogic {
+  state = { armed: false };
+  componentDidMount() {
+    this._t = setTimeout(() => this.setState({ armed: true }), 400);
+  }
+  componentWillUnmount() { clearTimeout(this._t); }
+  renderVals() {
+    const pct = this.props.progressPercent ?? 71;
+    return {
+      showDemo: this.props.showDemo ?? true,
+      progressWidth: this.state.armed ? pct + "%" : "0%",
+      progressLabel: "약 " + pct + "%"
+    };
+  }
+}
+</script>
+
+
+</body></html>

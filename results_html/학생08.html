@@ -1,0 +1,594 @@
+<!DOCTYPE html><html><head><!-- frame-runtime --><base href="/_f/1785238587-a268/"><script>window.__FRAME_PREAMBLE={"capabilities":{"downloads":"downloads.BABDwU1K.js","mcp":"mcp.hoz5jxDa.js","permissions":"permissions.ByA9Fd8x.js","self":"self.D3u1zjZe.js","user":"user.Cp1-RnjB.js"},"transforms":"_transforms.DYk1Ltlh.js","comments":"_comments.DiwQajF_.js","translate":"_translate.C5leZL2A.js"}</script><script>(function(){"use strict";const Ee="modulepreload",we=function(e){return"/"+e},Se={},ee=function(t,n,l){let i=Promise.resolve();function s(f){const c=new Event("vite:preloadError",{cancelable:!0});if(c.payload=f,window.dispatchEvent(c),!c.defaultPrevented)throw f}return i.then(f=>{for(const c of f||[])c.status==="rejected"&&s(c.reason);return t().catch(s)})},te=["light","dark","system"];function ne(e){if(e===null||typeof e!="object")return!1;const t=e.__frame_init;return t!==null&&typeof t=="object"}function W(e){return e!==null&&typeof e=="object"&&e.__frame_size_poke===!0}function re(e){if(e===null||typeof e!="object")return!1;const t=e.__frame_theme;if(t===null||typeof t!="object")return!1;const n=t.theme;return typeof n=="string"&&te.includes(n)}function se(e){try{typeof reportError=="function"?reportError(e):setTimeout(()=>{throw e},0)}catch{}}const oe=Object.freeze(Object.assign(Object.create(null),{user:Object.freeze(Object.assign(Object.create(null),{id:null,isOwner:!1,canEdit:!1,name:null,avatarUrl:null,email:null}))}));function Y(e){if(window===top||e.type==="auxclick"&&e.button!==1)return;const t=e.composedPath?e.composedPath():[e.target];let n=null;for(let f=0;f<t.length;f++){const c=t[f];if(c&&c.matches&&c.matches("a[href],area[href]")){n=c;break}}if(!n&&e.target&&e.target.closest&&(n=e.target.closest("a[href],area[href]")),!n)return;const l=n.getAttribute("href");if(!l)return;let i,s;try{i=new URL(l,document.baseURI),s=new URL(document.baseURI).origin}catch{return}(i.protocol==="http:"||i.protocol==="https:")&&i.origin!==s&&(e.preventDefault(),parent.postMessage({__frame_nav:!0,url:i.href},"*"))}const K={};function D(e){if(window===top)return;const t=Date.now();t-(K[e]||0)<500||(K[e]=t,parent.postMessage({__frame_engaged:!0,kind:e},"*"))}const ie=2e3,x=["wheel","touchstart","touchmove","keydown","pointerdown"];let J=0;function ae(e){e.isTrusted&&(J=Date.now())}function ce(){addEventListener("click",Y,!0),addEventListener("auxclick",Y,!0)}function le(){for(let e=0;e<x.length;e++)addEventListener(x[e],ae,{capture:!0,passive:!0});addEventListener("scroll",e=>{e.isTrusted&&Date.now()-J<ie&&D("scroll")},{capture:!0,passive:!0}),addEventListener("pointermove",e=>{e.isTrusted&&D("pointer")},{capture:!0,passive:!0}),addEventListener("click",e=>{e.isTrusted&&D("click")},{capture:!0,passive:!0})}const I="__frame_scroll",ue=150,fe=310,de=160,me=3e4;function pe(){let e=0,t=!1,n=!1,l=!1,i=0;const s=a=>{try{sessionStorage.setItem(I,JSON.stringify({y:a}))}catch{}},f=()=>{if(t){t=!1;return}n=!0,clearTimeout(e),e=setTimeout(()=>s(scrollY),ue)};try{addEventListener("scroll",f,{passive:!0}),addEventListener("pagehide",()=>{clearTimeout(e),s(scrollY)})}catch{}const c=()=>{let a;try{a=sessionStorage.getItem(I)}catch{return null}if(a===null)return null;let _;try{_=JSON.parse(a)}catch{_=null}const m=_?.y;if(!(typeof m=="number"&&Number.isFinite(m)&&m>=0)){try{sessionStorage.removeItem(I)}catch{}return null}return m};let g=!1;const p=a=>{try{const _=scrollY;scrollTo({top:a,left:0,behavior:"instant"}),i=a,l=!0,s(a);const m=scrollY;m!==_&&(t=!0),m!==a&&!g&&(g=!0,addEventListener("load",()=>{try{if(scrollY===m){const y=c();p(y!==null?y:i)}}catch{}},{once:!0}))}catch{}},o=()=>{try{return!!location.hash}catch{return!0}};let u=!1;const d=()=>{try{if(u||innerWidth>fe||innerHeight>de)return;u=!0;const a=Date.now(),_=()=>{try{removeEventListener("resize",_)}catch{}if(Date.now()-a>me||n||o())return;const m=c();p(m!==null?m:i)};addEventListener("resize",_)}catch{}};let h=!1,b=!1;return{restore(){if(h||(h=!0,o()))return;const a=c();a!==null&&(p(a),d())},promoted(){if(b||(b=!0,o()))return;const a=c();a!==null?(p(a),d()):l&&p(i)}}}function he(e,t,n){const l=[...t.values()].filter(i=>i.targets.some(s=>s.startsWith(e+".")));return{wrap(i,s){const f=`${e}.${i}`,c=l.filter(g=>g.targets.includes(f));return c.length===0?(...g)=>{try{return s(...g)}catch(p){return Promise.reject(p)}}:(...g)=>{let p=g;for(const u of c){const d=u.module.parameters;if(d)try{p=d(p)}catch{return Promise.reject({code:"transform_error",id:u.id,scope:e,message:"parameters transform failed"})}}let o;try{o=s(...p)}catch(u){o=Promise.reject(u)}return o.then(u=>{for(let d=c.length-1;d>=0;d--){const h=c[d],b=h.module.returns;if(b)try{u=b(u)}catch{return n({id:h.id,scope:e,leg:"returns"}),u}}return u},u=>{for(let d=c.length-1;d>=0;d--){const h=c[d],b=h.module.throws;if(b)try{u=b(u)}catch{return n({id:h.id,scope:e,leg:"throws"}),Promise.reject(u)}}return Promise.reject(u)})}}}}function ge(e,t,n,l=()=>{}){const i=new Set(e.changes??[]),s=new Map;for(const f of i){const c=t[f];c&&s.set(f,c)}return{contract:e.contract,changes:i,flags:new Set(e.flags??[]),capabilities:e.capabilities??{},capBudgets:e.capBudgets??{},transforms:s,shellOrigin:n.shellOrigin,mount:n.mount,pipe:f=>he(f,s,l)}}(function(){const e=Object.defineProperty,t=globalThis,n=["RTCPeerConnection","webkitRTCPeerConnection","RTCDataChannel","RTCIceCandidate","RTCSessionDescription","RTCRtpSender","RTCRtpReceiver"];let l=0;for(let i=0;i<n.length;i++){const s=n[i];try{e(t,s,{value:void 0,writable:!1,configurable:!1})}catch{try{delete t[s]}catch{}try{e(t,s,{value:void 0,writable:!1,configurable:!0})}catch{}}typeof t[s]=="function"&&l++}if(l&&window!==top)try{parent.postMessage({__frame_rtc_lockdown_failed:l},"*")}catch{}})();const _e=1e4,ye=Object.freeze([...window.__FRAME_PREAMBLE?.origins??["https://claude.ai","https://preview.claude.ai"]]);function G(e){for(const t of ye)if(t.endsWith(":*"))try{const n=new URL(e);if(`${n.protocol}//${n.hostname}:*`===t)return!0}catch{}else if(e===t)return!0;return!1}const R=Object.freeze({...window.__FRAME_PREAMBLE?.capabilities}),U=window.__FRAME_PREAMBLE?.transforms,z=window.__FRAME_PREAMBLE?.comments,$=window.__FRAME_PREAMBLE?.translate,T=/^[\w.-]+\.js$/,be=/^[a-z][a-z0-9_-]{0,63}$/;let V=null,j=null;function q(e,t,n){try{Object.defineProperty(e,t,{value:n,writable:!1,configurable:!1,enumerable:!0})}catch{try{Object.defineProperty(e,t,{value:n,writable:!1,configurable:!0,enumerable:!0})}catch{}}}let B=!1;function X(e){const t=document.documentElement;e==="light"||e==="dark"?(t.dataset.theme=e,t.style.colorScheme=e,B=!0):B&&(delete t.dataset.theme,t.style.colorScheme="",B=!1)}const A=Object.assign(Object.create(null),{mcp:Object.assign(Object.create(null),{watchTool:{handlerArg:3}})}),M=new Map;function Q(e,t){const n=M.get(e);if(!n)return;const l=Object.assign(Object.create(null),t);Object.assign(n.impl,l),n.impl.__settled=()=>Promise.reject({code:"capability_removed",message:`${e}: method not in this runtime`});const i=n.queue;n.queue=[];for(const s of i){const f=l[s.method];if(f)if(A[e]?.[s.method])try{s.resolve(f(...s.args))}catch{k(s,A[e][s.method].handlerArg,{code:"transform_error",message:`${e}.${s.method} rejected its arguments`})}else f(...s.args).then(s.resolve,s.reject);else{const c={code:"capability_removed",message:`${e}.${s.method} is not in this runtime`},g=A[e]?.[s.method];if(g){k(s,g.handlerArg,c);continue}s.reject(c)}}}function ve(e,t){const n=M.get(e);if(!n)return;n.impl.__settled=()=>Promise.reject(t);const l=n.queue;n.queue=[];for(const i of l){const s=A[e]?.[i.method];if(s){k(i,s.handlerArg,t);continue}i.reject(t)}}function N(e,t){const n=oe[e];if(!n){ve(e,t);return}Q(e,Object.fromEntries(Object.entries(n).map(([l,i])=>[l,()=>Promise.resolve(i)])))}function k(e,t,n){if(e.syncState?.dead)return;const l=e.args[t];typeof l=="function"&&queueMicrotask(()=>{if(!e.syncState?.dead)try{l({type:"error",error:n})}catch(i){se(i)}})}const F=Object.getOwnPropertyDescriptor(window,"claude");if(window!==top&&!(F&&F.writable===!1)){ce(),le();let e=null;try{e=pe()}catch{}const t=F?.value??{};q(window,"claude",t);const n=o=>{const u={impl:Object.create(null),queue:[]};M.set(o,u);const d=u.impl,h=new Proxy(d,{get:(b,a)=>{if(typeof a!="string"||a==="then"||a==="toJSON"||a==="valueOf")return;if(a==="toString")return Object.prototype.toString;const _=A[o]?.[a];return _?(...m)=>{if(typeof m[_.handlerArg]!="function")throw new TypeError(`${o}.${a} requires a handler function`);const y=d[a];if(y)return y(...m);if(d.__settled){const v={dead:!1},P={args:[...m],syncState:v};return d.__settled().catch(C=>k(P,_.handlerArg,C)),()=>{v.dead=!0}}let E=null;const S={dead:!1};return u.queue.push({method:a,args:m,resolve:v=>{E=typeof v=="function"?v:null,S.dead&&E?.()},reject:()=>{},syncState:S}),()=>{S.dead=!0,E?.()}}:(...m)=>{const y=d[a]??d.__settled;return y?y(...m):new Promise((E,S)=>{u.queue.push({method:a,args:m,resolve:E,reject:S})})}},set:()=>!1});q(t,o,h)};for(const o of Object.keys(R)){if(t[o]!==void 0){q(t,o,t[o]);continue}n(o)}let l=null,i=null,s=0;const f=o=>{o.source!==parent||!G(o.origin)||ne(o.data)&&(l=o.data.__frame_init,j=o.origin,removeEventListener("message",f),clearTimeout(s),i?.())};addEventListener("message",f),parent.postMessage({__frame_connect:!0},"*");const c=new Promise(o=>{i=o,s=setTimeout(()=>{removeEventListener("message",f),o()},_e)}),g=document.readyState==="loading"?new Promise(o=>document.addEventListener("DOMContentLoaded",()=>o(),{once:!0})):Promise.resolve();g.then(()=>{try{e?.restore()}catch{}});const p=o=>{if(!(o.source!==parent||!G(o.origin))&&W(o.data)){removeEventListener("message",p);try{e?.promoted()}catch{}}};addEventListener("message",p),c.then(async()=>{if(!l||!j){for(const r of M.keys())N(r,{code:"not_granted",message:"frame initialization did not arrive - capability unavailable"});return}X(l.theme);const o=j;let u=!1,d=!1;addEventListener("message",r=>{if(r.source!==parent||r.origin!==o)return;re(r.data)&&X(r.data.__frame_theme.theme);const w=r.data?.__fc_mode;w&&typeof w=="object"&&!u&&z&&T.test(z)&&(u=!0,h(z).then(H=>H.install?.(o,w.on===!0)).catch(()=>{}));const O=r.data?.__ft_cmd;O&&typeof O=="object"&&!d&&$&&T.test($)&&(d=!0,h($).then(H=>H.install?.(o,O)).catch(()=>{}))});const h=r=>ee(()=>import("/_runtime/"+r),void 0),b=Object.keys(l.capabilities??{});for(const r of b)Object.hasOwn(R,r)||be.test(r)&&t[r]===void 0&&(n(r),N(r,{code:"capability_disabled",message:"capability not in this runtime generation"}));const a=b.filter(r=>Object.hasOwn(R,r)).map(r=>[r,R[r]]).filter(r=>typeof r[1]=="string"&&T.test(r[1])),[_,...m]=await Promise.allSettled([U&&T.test(U)?h(U):Promise.resolve({}),...a.map(([,r])=>h(r))]),y=j;V=ge(l,_.status==="fulfilled"&&_.value?.TRANSFORMS||{},{shellOrigin:y,mount:Q},r=>parent.postMessage({__frame_cap_telemetry:r},y));const E=r=>parent.postMessage({__frame_cap_telemetry:{kind:"cap-load-error",cap:r}},y),S=V;m.forEach((r,w)=>{const O=a[w][0];if(r.status!=="fulfilled"){E(O);return}try{r.value?.install?.(S)}catch{E(O)}});for(const[r,w]of M)if(!(w.queue.length===0&&Object.keys(w.impl).length>0)){if(b.includes(r)){N(r,{code:"capability_disabled",message:"capability not available in this session"});continue}N(r,{code:"not_granted",message:"capability not available in this session"})}await g,parent.postMessage({__frame_ready:!0},j);let v=-1,P=0;const C=()=>{P=0;const r=Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0);r!==v&&(v=r,parent.postMessage({__frame_size:!0,h:r},y))},L=()=>{P||(P=setTimeout(C,200))},Z=new ResizeObserver(L);Z.observe(document.documentElement),document.body&&Z.observe(document.body),document.addEventListener("load",L,!0),document.fonts?.ready.then(L,()=>{}),addEventListener("beforeprint",()=>{v=-1,C()}),L(),addEventListener("message",r=>{if(!(r.source!==parent||r.origin!==y)&&W(r.data)){try{e?.promoted()}catch{}v=-1,L()}})})}})();</script><!-- /frame-runtime --><meta charset="utf8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<title>OPIC 어시스턴트 — 소개</title>
+<style>
+  :root {
+    --primary: #000000;
+    --on-primary: #ffffff;
+    --ink: #000000;
+    --canvas: #ffffff;
+    --inverse-canvas: #000000;
+    --inverse-ink: #ffffff;
+    --hairline: #e6e6e6;
+    --hairline-soft: #f1f1f1;
+    --surface-soft: #f7f7f5;
+
+    --block-lime: #dceeb1;
+    --block-lilac: #c5b0f4;
+    --block-cream: #f4ecd6;
+    --block-pink: #efd4d4;
+    --block-mint: #c8e6cd;
+    --block-coral: #f3c9b6;
+    --block-navy: #1f1d3d;
+    --block-ink: #141313;
+    --navy-ink: #ffffff;
+
+    --accent-magenta: #ff3d8b;
+    --success: #1ea64a;
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
+    --font-mono: "SF Mono", "Cascadia Mono", "JetBrains Mono", Consolas, Menlo, monospace;
+
+    --r-xs: 2px; --r-sm: 6px; --r-md: 8px; --r-lg: 24px; --r-xl: 32px; --r-pill: 50px; --r-full: 9999px;
+    --sp-hair: 1px; --sp-xxs: 4px; --sp-xs: 8px; --sp-sm: 12px; --sp-md: 16px; --sp-lg: 24px; --sp-xl: 32px; --sp-xxl: 48px; --sp-section: 96px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --primary: #ffffff;
+      --on-primary: #000000;
+      --ink: #f5f5f5;
+      --canvas: #0a0a0a;
+      --inverse-canvas: #f5f5f5;
+      --inverse-ink: #000000;
+      --hairline: rgba(245,245,245,0.16);
+      --hairline-soft: rgba(245,245,245,0.08);
+      --surface-soft: #161616;
+    }
+  }
+  :root[data-theme="dark"] {
+    --primary: #ffffff;
+    --on-primary: #000000;
+    --ink: #f5f5f5;
+    --canvas: #0a0a0a;
+    --inverse-canvas: #f5f5f5;
+    --inverse-ink: #000000;
+    --hairline: rgba(245,245,245,0.16);
+    --hairline-soft: rgba(245,245,245,0.08);
+    --surface-soft: #161616;
+  }
+  :root[data-theme="light"] {
+    --primary: #000000;
+    --on-primary: #ffffff;
+    --ink: #000000;
+    --canvas: #ffffff;
+    --inverse-canvas: #000000;
+    --inverse-ink: #ffffff;
+    --hairline: #e6e6e6;
+    --hairline-soft: #f1f1f1;
+    --surface-soft: #f7f7f5;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  .fig { background: var(--canvas); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; font-feature-settings: "kern"; overflow-x: hidden; counter-reset: section-idx; }
+  .fig ::selection { background: var(--accent-magenta); color: #fff; }
+  .fig a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 var(--sp-xxl); }
+  @media (max-width: 640px) { .wrap { padding: 0 var(--sp-lg); } }
+
+  /* type scale */
+  .eyebrow { font-family: var(--font-mono); font-size: 15px; font-weight: 400; line-height: 1.3; letter-spacing: 0.54px; text-transform: uppercase; color: var(--primary); }
+  .eyebrow.section-index { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+  .eyebrow.section-index::before { counter-increment: section-idx; content: counter(section-idx, decimal-leading-zero); color: var(--canvas); background: var(--ink); border-radius: var(--r-full); width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; letter-spacing: 0; flex: none; }
+  .caption { font-family: var(--font-mono); font-size: 12px; font-weight: 400; line-height: 1.0; letter-spacing: 0.6px; text-transform: uppercase; }
+  .display-xl { font-family: var(--font-sans); font-weight: 340; line-height: 1.0; letter-spacing: -1.72px; font-size: clamp(38px, 7.5vw, 86px); text-wrap: balance; margin: 0; }
+  .hero .display-xl { font-weight: 700; letter-spacing: -2.4px; }
+  .display-lg { font-family: var(--font-sans); font-weight: 340; line-height: 1.1; letter-spacing: -0.96px; font-size: clamp(28px, 5vw, 56px); text-wrap: balance; margin: 0; }
+  .headline { font-family: var(--font-sans); font-weight: 540; line-height: 1.35; letter-spacing: -0.26px; font-size: clamp(22px, 3vw, 26px); text-wrap: balance; margin: 0; }
+  .subhead { font-family: var(--font-sans); font-weight: 340; line-height: 1.35; letter-spacing: -0.26px; font-size: clamp(19px, 2.4vw, 24px); text-wrap: balance; margin: 0; }
+  .card-title { font-family: var(--font-sans); font-weight: 700; line-height: 1.45; letter-spacing: 0; font-size: 22px; margin: 0; }
+  .body-lg { font-family: var(--font-sans); font-weight: 330; line-height: 1.4; letter-spacing: -0.14px; font-size: 19px; margin: 0; text-wrap: pretty; }
+  .body { font-family: var(--font-sans); font-weight: 320; line-height: 1.45; letter-spacing: -0.26px; font-size: 17px; margin: 0; text-wrap: pretty; }
+  .body-sm { font-family: var(--font-sans); font-weight: 330; line-height: 1.45; letter-spacing: -0.14px; font-size: 15px; margin: 0; text-wrap: pretty; }
+
+  /* nav */
+  .top-nav { position: sticky; top: 0; z-index: 20; background: var(--surface-soft); border-bottom: 2px solid var(--ink); height: 64px; display: flex; align-items: center; }
+  .top-nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-lg); width: 100%; }
+  .nav-brand { font-weight: 700; font-size: 17px; letter-spacing: -0.2px; white-space: nowrap; }
+  .nav-links { display: flex; gap: var(--sp-lg); }
+  .nav-links a { font-size: 15px; font-weight: 480; color: var(--ink); opacity: 0.62; }
+  .nav-links a:hover { opacity: 1; }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* hero */
+  .hero { padding: 72px 0 64px; }
+  .hero-stats { display: flex; gap: var(--sp-xl); flex-wrap: wrap; margin-top: var(--sp-xxl); }
+  .hero-stat { display: flex; flex-direction: column; gap: 5px; padding-left: var(--sp-lg); border-left: var(--sp-hair) solid var(--hairline); }
+  .hero-stat:first-child { padding-left: 0; border-left: none; }
+  .hero-stat .caption { color: var(--ink); opacity: 0.5; }
+  .hero-stat .hs-val { font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: 0; }
+
+  /* marquee divider between hero and intro */
+  .marquee-strip { background: var(--inverse-canvas); color: var(--inverse-ink); overflow: hidden; }
+  .marquee-track { text-align: center; padding: var(--sp-sm) var(--sp-lg); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.6px; text-transform: uppercase; opacity: 0.85; text-wrap: balance; }
+
+  /* section shell */
+  section.plain { padding: var(--sp-section) 0 var(--sp-xl); }
+  section.plain.tight { padding-bottom: 0; }
+  .eyebrow + .headline, .eyebrow + .display-lg { margin-top: var(--sp-sm); }
+  .headline + .body, .display-lg + .body { margin-top: var(--sp-md); }
+  .lede-max { max-width: 62ch; }
+
+  /* bridge: short pivot sentence between a white section and the next color block, always the same rhythm */
+  section.bridge { padding: var(--sp-xl) 0; }
+
+  /* color-block sections */
+  .block-wrap { padding: var(--sp-xxl) 0; }
+  .block { border-radius: var(--r-lg); padding: var(--sp-xxl); color: var(--block-ink); }
+  .block.bg-navy { color: var(--navy-ink); }
+  @media (max-width: 768px) { .block { border-radius: 0; margin: 0 calc(var(--sp-lg) * -1); padding: var(--sp-xl) var(--sp-lg); } }
+  .bg-lime { background: var(--block-lime); }
+  .bg-lilac { background: var(--block-lilac); }
+  .bg-cream { background: var(--block-cream); }
+  .bg-mint { background: var(--block-mint); }
+  .bg-coral { background: var(--block-coral); }
+  .bg-navy { background: var(--block-navy); }
+
+  /* grade pills */
+  .grade-row { display: flex; gap: var(--sp-xs); flex-wrap: wrap; margin-top: var(--sp-xl); }
+  .grade-chip { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.3px; padding: 9px 16px; border-radius: var(--r-pill); background: var(--canvas); color: var(--ink); border: var(--sp-hair) solid var(--hairline); }
+  .grade-chip.target { background: var(--primary); color: var(--on-primary); border-color: transparent; font-weight: 700; }
+  .caption-note { margin-top: var(--sp-sm); color: var(--ink); opacity: 0.55; }
+
+  /* two-column editorial inside blocks */
+  .col-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-xxl); margin-top: var(--sp-lg); }
+  @media (max-width: 640px) { .col-2 { grid-template-columns: 1fr; gap: var(--sp-lg); } }
+  .col-2 .card-title { margin-bottom: var(--sp-xs); }
+  .col-2 .body { opacity: 0.92; }
+  .tag-now { display: inline-flex; align-items: center; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; background: var(--accent-magenta); color: #fff; border-radius: var(--r-pill); padding: 4px 10px; margin-bottom: var(--sp-sm); }
+
+  /* architecture */
+  .arch { margin-top: var(--sp-xxl); }
+  .arch-user { display: flex; justify-content: center; margin-bottom: var(--sp-xs); }
+  .arch-pill { font-family: var(--font-mono); font-size: 13px; background: var(--surface-soft); border: var(--sp-hair) solid var(--hairline); border-radius: var(--r-pill); padding: 8px 18px; }
+  .arch-arrows { display: flex; justify-content: center; gap: var(--sp-xxl); margin: var(--sp-xs) 0; }
+  .arch-arrow { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .arch-arrow .arrow-glyph { font-size: 16px; opacity: 0.35; }
+  .arch-arrow .caption { opacity: 0.55; }
+  .arch-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-lg); margin-top: var(--sp-xs); }
+  @media (max-width: 640px) { .arch-tiles, .arch-arrows { grid-template-columns: 1fr; flex-direction: column; gap: var(--sp-lg); } }
+  .tile { background: var(--surface-soft); border-radius: var(--r-md); padding: var(--sp-lg); border-top: 3px solid var(--ink); }
+  .tile .eyebrow { font-size: 13px; }
+  .tile .body-sm { margin: var(--sp-xxs) 0 var(--sp-md); opacity: 0.65; }
+  .tile-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tile-chip { font-size: 12px; padding: 5px 10px; border-radius: var(--r-pill); background: var(--canvas); border: var(--sp-hair) solid var(--hairline); white-space: nowrap; }
+  .arch-caption { text-align: center; margin-top: var(--sp-lg); color: var(--ink); opacity: 0.55; }
+
+  /* feature pill row (on block) */
+  .feature-row { display: flex; flex-wrap: wrap; gap: var(--sp-sm); margin-top: var(--sp-xl); }
+  .feature-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.55); border-radius: var(--r-full); padding: 10px 16px; font-size: 14px; font-weight: 480; }
+  .feature-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--block-ink); flex: none; }
+
+  /* bar chart */
+  .chart { margin-top: var(--sp-xl); }
+  .chart-groups { display: flex; gap: var(--sp-xl); align-items: flex-end; }
+  @media (max-width: 640px) { .chart-groups { flex-direction: column; } }
+  .chart-group { flex: 1; }
+  .chart-bars { display: flex; align-items: flex-end; gap: 6px; height: 92px; border-bottom: 1px solid rgba(20,19,19,0.25); }
+  .bar-col { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; position: relative; }
+  .bar { width: 100%; border-radius: var(--r-xs) var(--r-xs) 0 0; background: rgba(20,19,19,0.28); position: relative; }
+  .bar.max { background: var(--block-ink); }
+  .bar-val { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-family: var(--font-mono); font-size: 10px; opacity: 0.7; }
+  .bar.max .bar-val { opacity: 1; font-weight: 700; }
+  .chart-glabel { text-align: center; margin-top: var(--sp-sm); font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.3px; opacity: 0.7; }
+
+  /* story flow */
+  .story-flow { display: flex; align-items: stretch; margin-top: var(--sp-xl); gap: 0; }
+  @media (max-width: 720px) { .story-flow { flex-direction: column; gap: var(--sp-md); } }
+  .story-box { flex: 1; }
+  .story-box .caption { opacity: 0.6; margin-bottom: var(--sp-xs); }
+  .story-arrow { display: flex; align-items: center; justify-content: center; padding: 0 var(--sp-lg); font-size: 20px; opacity: 0.4; }
+  @media (max-width: 720px) { .story-arrow { transform: rotate(90deg); padding: var(--sp-xxs) 0; } }
+  .story-note { margin-top: var(--sp-xl); opacity: 0.75; }
+
+  /* flow chips */
+  .flow-block + .flow-block { margin-top: var(--sp-xl); }
+  .flow-heading { display: inline-flex; align-items: center; background: var(--block-cream); color: var(--block-ink); font-weight: 700; font-size: 14px; padding: 7px 14px; border-radius: var(--r-sm); margin-bottom: var(--sp-md); flex: none; }
+  .flow-heading-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-md); }
+  .flow-heading-row .flow-heading { margin-bottom: 0; }
+  .flow-sub { opacity: 0.6; margin-bottom: var(--sp-md); }
+  .flow-heading-row .flow-sub { margin-bottom: var(--sp-md); }
+  .flow-track { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 2px; }
+  .flow-track + .flow-track { margin-top: var(--sp-sm); }
+  .flow-label { font-size: 13px; font-weight: 480; color: var(--ink); opacity: 0.55; white-space: nowrap; }
+  .flow-divider { padding: 0 var(--sp-sm); opacity: 0.3; font-weight: 300; }
+  .flow-chip { font-size: 13.5px; padding: 8px 15px; border-radius: var(--r-pill); background: var(--canvas); border: var(--sp-hair) solid var(--hairline); white-space: nowrap; }
+  .flow-arrow { padding: 0 6px; opacity: 0.35; font-size: 13px; }
+  .flow-converge { margin-top: var(--sp-lg); padding-top: var(--sp-md); border-top: 1px dashed var(--hairline); opacity: 0.65; }
+
+  /* feedback / navy quote */
+  .quote-block { text-align: left; }
+  .quote-block .display-lg { margin-top: var(--sp-lg); max-width: 40ch; font-size: clamp(20px, 2.6vw, 30px); line-height: 1.45; }
+
+  /* footer */
+  .site-footer { padding: var(--sp-section) 0 var(--sp-xxl); border-top: var(--sp-hair) solid var(--hairline); margin-top: var(--sp-xl); }
+  .footer-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: var(--sp-md); }
+  .footer-row .caption { opacity: 0.5; }
+
+  .stack-lg > * + * { margin-top: var(--sp-lg); }
+  .stack-xl > * + * { margin-top: var(--sp-xl); }
+
+  /* back to top */
+  .back-to-top { position: fixed; right: 20px; bottom: 20px; z-index: 50; width: 44px; height: 44px; border-radius: var(--r-full); background: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; box-shadow: 0 4px 16px rgba(0,0,0,0.28); }
+  .fig .back-to-top { color: var(--canvas); }
+  .back-to-top:hover { opacity: 0.85; }
+  .back-to-top:focus-visible { outline: 2px solid var(--accent-magenta); outline-offset: 2px; }
+
+  /* page beats: each major story beat gets real height and reveals in as you scroll to it */
+  html { scroll-snap-type: y mandatory; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-snap-type: none; } }
+  .page { min-height: clamp(440px, 56vw, 680px); display: flex; flex-direction: column; justify-content: flex-start; scroll-snap-align: start; scroll-snap-stop: always; }
+  section.plain.page { padding-top: var(--sp-xl); }
+  .page { opacity: 0; transform: translateY(28px); transition: opacity 0.7s cubic-bezier(.16,.84,.44,1), transform 0.7s cubic-bezier(.16,.84,.44,1); }
+  .page.is-visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 640px) { .page { min-height: 0; scroll-snap-align: none; } }
+  @media (prefers-reduced-motion: reduce) { .page { opacity: 1; transform: none; transition: none; } }
+</style>
+
+<div class="fig" id="top">
+
+  <div class="top-nav">
+    <div class="wrap">
+      <span class="nav-brand">OPIC 어시스턴트</span>
+      <nav class="nav-links">
+        <a href="#intro">소개</a>
+        <a href="#features">기능</a>
+        <a href="#story">어려움</a>
+        <a href="#flow">흐름</a>
+      </nav>
+    </div>
+  </div>
+
+  <section class="hero page is-visible">
+    <div class="wrap">
+      <div class="eyebrow">OPIC 학습 도우미</div>
+      <h1 class="display-xl">OPIC 어시스턴트</h1>
+      <p class="body-lg lede-max" style="margin-top:var(--sp-lg);">대본 쓰고 표현 정리하고 복습 챙기고 채점까지. 이제 OPIC 공부는 Claude와 함께한다.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><span class="caption">서비스 대상</span><span class="hs-val">오픽 준비생</span></div>
+        <div class="hero-stat"><span class="caption">목표 등급</span><span class="hs-val">IH ~ AL</span></div>
+        <div class="hero-stat"><span class="caption">준비 기간</span><span class="hs-val">3주</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">OPIC 어시스턴트 · 대본 · 표현 · 복습 · 채점</div>
+  </div>
+
+  <div class="page is-visible">
+  <section class="plain" id="intro">
+    <div class="wrap">
+      <div class="eyebrow section-index">OPIC 소개</div>
+      <h2 class="headline">OPIC이란</h2>
+      <p class="body lede-max" style="margin-top:var(--sp-md);">컴퓨터 앞에서 치르는 영어 말하기 시험이다. 배경설문으로 주제를 고르면 그 주제로 즉석 답변을 녹음하고, 그 답변으로 등급을 받는다.</p>
+
+      <div class="grade-row">
+        <span class="grade-chip">NL</span>
+        <span class="grade-chip">NM</span>
+        <span class="grade-chip">NH</span>
+        <span class="grade-chip">IL</span>
+        <span class="grade-chip">IM</span>
+        <span class="grade-chip target">IH</span>
+        <span class="grade-chip target">AL</span>
+      </div>
+      <p class="caption-note body-sm">Novice Low부터 Advanced Low까지 일곱 단계, 목표 구간은 IH부터 AL까지다</p>
+    </div>
+  </section>
+  </div>
+
+  <div class="page is-visible">
+  <section class="bridge">
+    <div class="wrap">
+      <p class="subhead">이 시험을 준비하는 과정은 크게 두 가지로 나뉜다</p>
+    </div>
+  </section>
+
+  <div class="block-wrap">
+    <div class="wrap">
+      <div class="block bg-lime">
+        <div class="col-2">
+          <div>
+            <p class="card-title">스크립트 작성</p>
+            <p class="body">예상 질문에 미리 답을 써보고, 실전에서 자연스럽게 말할 수 있도록 다듬는 과정이다.</p>
+          </div>
+          <div>
+            <p class="card-title">표현 정리</p>
+            <p class="body">그 답변 안에서 반복해서 쓸 수 있는 표현만 따로 뽑아 익히는 과정이다.</p>
+          </div>
+        </div>
+        <p class="body-sm" style="margin-top:var(--sp-xl); opacity:0.75;">스크립트를 몇 개 썼는가보다, 표현을 잘 고르고 복습으로 체화했는가가 더 중요하다.</p>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="page is-visible">
+  <section class="bridge">
+    <div class="wrap">
+      <p class="subhead">요즘은 이 준비 과정에 AI를 함께 쓰는 경우가 많아졌다</p>
+    </div>
+  </section>
+
+  <div class="block-wrap">
+    <div class="wrap">
+      <div class="block bg-lilac">
+        <div class="col-2">
+          <div>
+            <p class="card-title">예전 방식</p>
+            <p class="body">답변을 녹음하고, 직접 채점하고, 복습도 스스로 챙겨야 했다.</p>
+          </div>
+          <div>
+            <span class="tag-now">Now</span>
+            <p class="card-title">AI와 함께하는 지금</p>
+            <p class="body">녹음한 답변을 전사해 보여주면, 채점과 복습 관리까지 함께 해준다.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <section class="plain page is-visible" id="features">
+    <div class="wrap">
+      <div class="eyebrow section-index">이 도구가 하는 일</div>
+      <h2 class="headline">화면은 보여주고, 판단은 Claude가 한다</h2>
+      <p class="body lede-max" style="margin-top:var(--sp-md);">이 도구는 크게 두 부분으로 나뉜다. 오늘 무엇을 할지 보여주는 화면과, 실제 채점과 판단을 맡는 Claude다.</p>
+
+      <div class="arch">
+        <div class="arch-user"><span class="arch-pill">사용자</span></div>
+        <div class="arch-arrows">
+          <div class="arch-arrow"><span class="arrow-glyph">↓</span><span class="caption">오늘 할 일 확인</span></div>
+          <div class="arch-arrow"><span class="arrow-glyph">↓</span><span class="caption">대화로 학습 진행</span></div>
+        </div>
+        <div class="arch-tiles">
+          <div class="tile">
+            <div class="eyebrow">웹 대시보드</div>
+            <p class="body-sm">오늘의 학습과 복습을 보여준다</p>
+            <div class="tile-chips">
+              <span class="tile-chip">프로필</span><span class="tile-chip">설문</span><span class="tile-chip">스케줄</span>
+              <span class="tile-chip">대시보드</span><span class="tile-chip">전체 조회</span>
+            </div>
+          </div>
+          <div class="tile">
+            <div class="eyebrow">Claude</div>
+            <p class="body-sm">채점하고 피드백하고 다음 복습을 챙긴다</p>
+            <div class="tile-chips">
+              <span class="tile-chip">채점 · 피드백</span><span class="tile-chip">체화 계산</span>
+              <span class="tile-chip">표현 채점</span><span class="tile-chip">재학습</span>
+              <span class="tile-chip">집계</span><span class="tile-chip">회고 · 조정</span>
+            </div>
+          </div>
+        </div>
+        <p class="arch-caption body-sm">학습 데이터는 브라우저에 저장되고, 필요할 때 파일로 내보내거나 다시 불러올 수 있다</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="block-wrap page is-visible">
+    <div class="wrap">
+      <div class="block bg-cream">
+        <p class="subhead">구체적으로는 이런 기능들이 자동으로 돌아간다</p>
+        <div class="feature-row">
+          <span class="feature-pill"><span class="feature-dot"></span>자동 스케줄링</span>
+          <span class="feature-pill"><span class="feature-dot"></span>진행보드 4단계</span>
+          <span class="feature-pill"><span class="feature-dot"></span>채점과 피드백</span>
+          <span class="feature-pill"><span class="feature-dot"></span>체화 정도 추적</span>
+          <span class="feature-pill"><span class="feature-dot"></span>에빙하우스 복습</span>
+          <span class="feature-pill"><span class="feature-dot"></span>로컬 저장과 백업</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="page is-visible">
+  <section class="plain tight">
+    <div class="wrap">
+      <p class="body lede-max">복습 타이밍은 에빙하우스 망각곡선을 따른다. 사람은 시간이 지나면 배운 것을 잊기 때문에, 배운 당일과 3일 뒤, 그리고 일주일 뒤 세 번에 나눠 복습하면 오래 남는다.</p>
+    </div>
+  </section>
+
+  <div class="block-wrap">
+    <div class="wrap">
+      <div class="block bg-mint">
+        <p class="body-sm" style="opacity:0.7;">신규 학습과 복습이 겹치면서 하루 학습량은 이렇게 쌓인다</p>
+        <div class="chart">
+          <div class="chart-groups">
+            <div class="chart-group">
+              <div class="chart-bars">
+                <div class="bar-col"><div class="bar" style="height:33%"><span class="bar-val">2</span></div></div>
+                <div class="bar-col"><div class="bar" style="height:33%"><span class="bar-val">2</span></div></div>
+                <div class="bar-col"><div class="bar" style="height:33%"><span class="bar-val">2</span></div></div>
+                <div class="bar-col"><div class="bar" style="height:66%"><span class="bar-val">4</span></div></div>
+                <div class="bar-col"><div class="bar" style="height:66%"><span class="bar-val">4</span></div></div>
+              </div>
+              <div class="chart-glabel">1주차</div>
+            </div>
+            <div class="chart-group">
+              <div class="chart-bars">
+                <div class="bar-col"><div class="bar max" style="height:100%"><span class="bar-val">6</span></div></div>
+                <div class="bar-col"><div class="bar max" style="height:100%"><span class="bar-val">6</span></div></div>
+                <div class="bar-col"><div class="bar max" style="height:100%"><span class="bar-val">6</span></div></div>
+                <div class="bar-col"><div class="bar max" style="height:100%"><span class="bar-val">6</span></div></div>
+                <div class="bar-col"><div class="bar max" style="height:100%"><span class="bar-val">6</span></div></div>
+              </div>
+              <div class="chart-glabel">2주차</div>
+            </div>
+            <div class="chart-group">
+              <div class="chart-bars">
+                <div class="bar-col"><div class="bar" style="height:66%"><span class="bar-val">4</span></div></div>
+                <div class="bar-col"><div class="bar" style="height:66%"><span class="bar-val">4</span></div></div>
+                <div class="bar-col"><div class="bar" style="height:66%"><span class="bar-val">4</span></div></div>
+                <div class="bar-col"><div class="bar" style="height:33%"><span class="bar-val">2</span></div></div>
+                <div class="bar-col"><div class="bar" style="height:33%"><span class="bar-val">2</span></div></div>
+              </div>
+              <div class="chart-glabel">3주차 · 복습과 모의고사</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <div class="page is-visible">
+  <section class="plain" id="story">
+    <div class="wrap">
+      <div class="eyebrow section-index">만들면서 부딪힌 문제</div>
+      <h2 class="headline">생각보다 단순하지 않았던 부분</h2>
+      <p class="body lede-max" style="margin-top:var(--sp-md);">처음 그린 구조는 지금보다 훨씬 단순했다.</p>
+    </div>
+  </section>
+
+  <div class="block-wrap">
+    <div class="wrap">
+      <div class="block bg-coral">
+        <div class="story-flow">
+          <div class="story-box">
+            <p class="caption">처음 설계</p>
+            <p class="body">화면에서 곧바로 Claude를 부르고, 결과까지 자동으로 저장하려 했다</p>
+          </div>
+          <div class="story-arrow">→</div>
+          <div class="story-box">
+            <p class="caption">부딪힌 문제</p>
+            <p class="body">브라우저 코드 안에서는 인증 정보가 그대로 드러난다</p>
+          </div>
+          <div class="story-arrow">→</div>
+          <div class="story-box">
+            <p class="caption">정리한 방향</p>
+            <p class="body">판단은 Claude와의 대화로, 저장은 브라우저와 파일로 나누어 정리했다</p>
+          </div>
+        </div>
+        <p class="story-note body-sm">덕분에 지금은 화면과 판단, 저장을 각자 역할에 맞게 나눠 두었다.</p>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <section class="plain page is-visible" id="flow">
+    <div class="wrap">
+      <div class="eyebrow section-index">실제 흐름</div>
+      <h2 class="headline">화면 흐름과 대화 흐름</h2>
+      <p class="body lede-max" style="margin-top:var(--sp-md);">사용하는 흐름은 두 갈래다. 화면을 넘기는 흐름과, Claude와 대화하는 흐름.</p>
+
+      <div class="flow-block" style="margin-top:var(--sp-xxl);">
+        <p class="flow-heading">화면을 여는 순서</p>
+        <div class="flow-track">
+          <span class="flow-label">처음 사용할 때</span>
+          <span class="flow-divider">|</span>
+          <span class="flow-chip">프로필 설정</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">배경설문</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">스케줄 자동생성</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">시작 문구</span>
+        </div>
+        <div class="flow-track">
+          <span class="flow-label">다음부터는</span>
+          <span class="flow-divider">|</span>
+          <span class="flow-chip">시작 화면</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">대시보드</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">전체 조회</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">내보내기 · 가져오기</span>
+        </div>
+      </div>
+
+      <div class="flow-block">
+        <div class="flow-heading-row">
+          <p class="flow-heading">Claude와 대화하는 순서</p>
+          <p class="flow-sub body-sm">새로 배우는 날과 복습하는 날은 대화가 시작되는 지점이 다르다.</p>
+        </div>
+        <div class="flow-track">
+          <span class="flow-label">새로 배울 때</span>
+          <span class="flow-divider">|</span>
+          <span class="flow-chip">전사 입력</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">채점 · 피드백</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">표현 선택</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">체화 계산</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">주제별 집계</span>
+        </div>
+        <div class="flow-track">
+          <span class="flow-label">복습할 때</span>
+          <span class="flow-divider">|</span>
+          <span class="flow-chip">복습 확인</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">채점 · 피드백</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">체화 재계산</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">표현 채점</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">오답 재학습</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-chip">집계 갱신</span>
+        </div>
+        <p class="flow-converge body-sm">둘 다 끝나면 그날의 회고와 일정 조정으로 마무리되고, 화면에 바로 반영된다.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="block-wrap page is-visible" id="feedback">
+    <div class="wrap">
+      <div class="block bg-navy quote-block">
+        <div class="eyebrow" style="color:var(--navy-ink); opacity:0.6;">함께 나눈 이야기</div>
+        <p class="display-lg">"체크하지 않은 주제로만 문제를 내는 안티 오픽도 만들어보면 좋을 것 같아요"</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <span class="headline" style="font-size:19px;">OPIC 어시스턴트</span>
+        <span class="caption">김수민 · 010-xxxx-xxxx</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="back-to-top" href="#top" aria-label="맨 위로 이동">↑</a>
+
+</div>
+
+<script>
+(function () {
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pages = document.querySelectorAll('.page');
+  if (reduced || !('IntersectionObserver' in window)) {
+    pages.forEach(function (el) { el.classList.add('is-visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  pages.forEach(function (el) { io.observe(el); });
+  // safety net: guarantee content is never stuck invisible if the observer is throttled or never fires
+  setTimeout(function () { pages.forEach(function (el) { el.classList.add('is-visible'); }); }, 1800);
+})();
+</script>
+
+</body></html>
