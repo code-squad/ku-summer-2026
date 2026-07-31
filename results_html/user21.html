@@ -1,0 +1,512 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taste Diary — 사진과 감정으로 매일의 취향을 기록하는 도구</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
+<style>
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: #FFFFFF; color: #141414; font-family: "Toss Product Sans", Pretendard, -apple-system, system-ui, "Apple SD Gothic Neo", sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.6; }
+  * { box-sizing: border-box; }
+  a { color: #141414; text-decoration: none; }
+  a:hover { color: #4B4B4B; }
+  section { scroll-margin-top: 80px; }
+  img { max-width: 100%; }
+
+  .nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.92); backdrop-filter: saturate(180%) blur(12px); -webkit-backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid #E5E7EB; }
+  .nav-inner { max-width: 1080px; margin: 0 auto; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+  .nav-logo { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; letter-spacing: -0.16px; color: #141414; white-space: nowrap; }
+  .nav-logo img { width: 18px; height: auto; display: block; }
+  .nav-links { display: flex; gap: 20px; overflow-x: auto; }
+  .nav-links a { font-size: 12px; line-height: 16px; color: #6B7280; white-space: nowrap; padding: 4px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 96px 24px; }
+  .border-b { border-bottom: 1px solid #E5E7EB; }
+
+  [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal].is-visible { opacity: 1; transform: none; }
+
+  /* Hero — mirrors the original absolute-position layout at desktop widths */
+  #hero { border-bottom: 1px solid #E5E7EB; position: relative; overflow: hidden; }
+  .hero-inner { max-width: 1200px; margin: 0 auto; padding: 100px 24px; position: relative; z-index: 1; min-height: 506px; }
+  .hero-mark { display: flex; flex-direction: column; gap: 32px; padding-left: clamp(24px, 4vw, 64px); border-left: 1px solid #E5E7EB; width: min(604px, 100%); height: 506px; position: relative; }
+  #heroLogo3d { width: 457px; aspect-ratio: 1/1; max-width: 420px; --poster-color: transparent; background: transparent; pointer-events: none; height: 478px; position: absolute; left: -4px; top: 0; }
+  .hero-title { margin: 0; font-size: 64px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; text-wrap: pretty; width: 502px; max-width: calc(100vw - 48px); position: absolute; left: 607px; top: 267px; }
+  .hero-subtitle { font-weight: 400; }
+  .accent-text { color: #FECE1E; font-weight: 700; }
+  .hero-persona { margin: 0; font-size: 14px; line-height: 22px; color: #6B7280; width: 460px; max-width: calc(100vw - 48px); position: absolute; left: 607px; top: 495px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; background: #141414; color: #FFFFFF; border-radius: 6px; font-size: 14px; font-weight: 700; letter-spacing: -0.16px; white-space: nowrap; transition: background .2s; }
+  .btn:hover { background: #4B4B4B; color: #FFFFFF; }
+  .hero-cta { position: absolute; left: 607px; top: 545px; }
+
+  /* Quote */
+  .quote-section { position: relative; background: #141414; padding: 96px 24px; }
+  .quote-frame { position: relative; width: 100%; max-width: 720px; margin: 0 auto; aspect-ratio: 4/3; border-radius: 8px; overflow: hidden; }
+  .quote-bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #141414; z-index: 0; }
+  .quote-scrim { position: absolute; inset: 0; background: rgba(20,20,20,0.55); z-index: 1; }
+  .quote-wrap { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 24px; }
+  .quote-en { margin: 0; font-size: clamp(17px, 2.2vw, 24px); line-height: 1.5; font-weight: 400; letter-spacing: -0.16px; max-width: 26ch; text-wrap: pretty; color: #FECE1E; }
+  .quote-kr { margin: 0; font-size: 13px; line-height: 20px; color: rgba(254,206,30,0.5); }
+
+  /* Too much info */
+  .info-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,320px); gap: 48px; align-items: center; }
+  .info-col { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+  .eyebrow { margin: 0; font-size: 12px; line-height: 16px; letter-spacing: 0.08em; text-transform: uppercase; color: #6B7280; }
+  .stack h2 { margin: 0; font-size: clamp(20px, 3vw, 34px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
+  .mood-frame { border: 1px solid #E5E7EB; border-radius: 8px; aspect-ratio: 4/5; overflow: hidden; }
+  .mood-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Why */
+  .why-lede { margin: 0; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.4; letter-spacing: -0.16px; max-width: 34ch; text-wrap: pretty; }
+  .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: #E5E7EB; border: 1px solid #E5E7EB; }
+  .grid-cards > div { background: #FFFFFF; padding: 32px 24px; display: flex; flex-direction: column; gap: 12px; }
+  .num { font-size: 12px; line-height: 16px; color: #6B7280; font-variant-numeric: tabular-nums; }
+  .card-title { font-size: 19px; line-height: 23px; font-weight: 700; letter-spacing: -0.16px; }
+  .card-sub { font-size: 14px; line-height: 20px; color: #6B7280; }
+
+  /* What */
+  .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .feature-card { border: 1px solid #E5E7EB; border-radius: 8px; padding: 32px; display: flex; flex-direction: column; gap: 16px; }
+  .feature-card h3 { margin: 0; font-size: 23px; line-height: 28px; font-weight: 700; letter-spacing: -0.16px; }
+  .feature-card > p:first-of-type { margin: 0; font-size: 16px; line-height: 24px; color: #141414; }
+  .feature-card > p.body { margin: 0; font-size: 14px; line-height: 24px; color: #6B7280; text-wrap: pretty; }
+  .stat-row { margin-top: auto; padding-top: 24px; border-top: 1px solid #E5E7EB; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .stat { display: flex; flex-direction: column; gap: 6px; }
+  .stat-num { font-size: 32px; line-height: 38px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .stat-label { font-size: 12px; line-height: 16px; color: #6B7280; }
+
+  /* How */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; background: #E5E7EB; border-top: 1px solid #E5E7EB; border-bottom: 1px solid #E5E7EB; }
+  .step { background: #FFFFFF; padding: 28px 20px; display: flex; flex-direction: column; gap: 10px; }
+  .step-title { font-size: 16px; line-height: 24px; font-weight: 700; }
+  .step-sub { font-size: 14px; line-height: 20px; color: #6B7280; }
+  .loop-note { margin: 0; font-size: 14px; line-height: 20px; color: #6B7280; }
+
+  /* Behind */
+  .behind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .behind-card { border: 1px solid #E5E7EB; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 20px; }
+  .behind-block { display: flex; flex-direction: column; gap: 6px; }
+  .behind-label { font-size: 12px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: #6B7280; }
+  .behind-block p { margin: 0; font-size: 14px; line-height: 24px; color: #4B4B4B; }
+  .behind-lesson { margin: 0; padding-top: 16px; border-top: 1px solid #E5E7EB; font-size: 14px; line-height: 22px; font-weight: 700; color: #141414; }
+
+  /* Screens */
+  .screens-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+  .screen-card { border: 1px solid #E5E7EB; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+  .screen-chrome { aspect-ratio: 4/3; background: #FAFAFA; padding: 16px; display: flex; align-items: center; justify-content: center; }
+  .screen-caption { padding: 16px 20px; border-top: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 4px; }
+  .screen-title { font-size: 15px; font-weight: 700; letter-spacing: -0.16px; }
+  .screen-sub { font-size: 12px; line-height: 18px; color: #6B7280; }
+
+  .mini-cal-head { font-size: 10px; color: #6B7280; margin-bottom: 6px; text-align: left; width: 100%; }
+  .mini-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; width: 100%; }
+  .mini-cal span { font-size: 7px; color: #A0A0A0; text-align: center; }
+  .mini-cal i { display: block; aspect-ratio: 1; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 2px; font-style: normal; }
+  .mini-cal i.on { background: #141414; border-color: #141414; }
+  .mini-cal i.today { border-color: #141414; border-width: 2px; }
+
+  .mini-form { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+  .mini-label { font-size: 8px; color: #6B7280; letter-spacing: 0.04em; text-transform: uppercase; }
+  .mini-input { height: 18px; border: 1px solid #E5E7EB; border-radius: 4px; background: #FFFFFF; }
+  .mini-input.short { width: 60%; }
+  .mini-or { font-size: 7px; color: #A0A0A0; text-align: center; }
+  .mini-drop { height: 30px; border: 1px dashed #C4C4C4; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 8px; color: #A0A0A0; }
+  .mini-btn { margin-top: 4px; height: 20px; border-radius: 4px; background: #141414; color: #FFFFFF; font-size: 8px; display: flex; align-items: center; justify-content: center; }
+
+  .mini-list { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .mini-row { display: flex; align-items: center; gap: 8px; }
+  .mini-row i { display: block; width: 24px; height: 24px; background: #E5E7EB; border-radius: 3px; flex: none; font-style: normal; }
+  .mini-lines { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .mini-lines b { display: block; height: 5px; background: #E5E7EB; border-radius: 2px; width: 90%; font-weight: normal; }
+  .mini-lines b.w60 { width: 60%; }
+  .mini-lines b.w40 { width: 40%; }
+  .mini-lines b.w70 { width: 70%; }
+  .mini-lines b.w50 { width: 50%; }
+
+  .mini-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; }
+  .mini-stat { display: flex; flex-direction: column; gap: 2px; }
+  .mini-stat b { font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .mini-stat span { font-size: 7px; color: #6B7280; }
+
+  /* Tech */
+  #tech { border-bottom: 1px solid #E5E7EB; position: relative; overflow: hidden; }
+  #techGear { position: absolute; top: 50%; right: -14%; width: min(64vh, 600px); aspect-ratio: 1; opacity: 0.9; pointer-events: none; transform: translateY(-50%) rotate(0deg); }
+  .tech-inner { max-width: 1080px; margin: 0 auto; padding: 96px 24px; display: flex; flex-direction: column; gap: 40px; position: relative; z-index: 1; }
+  .tech-list { display: flex; flex-direction: column; min-width: 0; max-width: 640px; }
+  .tech-row { display: flex; align-items: baseline; gap: 20px; padding: 20px 0; border-top: 1px solid #E5E7EB; }
+  .tech-row:last-child { border-bottom: 1px solid #E5E7EB; }
+  .tech-name { flex: 0 0 160px; font-size: 18px; line-height: 28px; font-weight: 700; letter-spacing: -0.16px; }
+  .tech-desc { font-size: 14px; line-height: 22px; color: #6B7280; }
+
+  /* Closing */
+  #closing { background: #141414; color: #FFFFFF; position: relative; overflow: hidden; }
+  #closingLogo3d { position: absolute; top: 120px; right: clamp(8px, 3vw, 48px); width: 380px; height: 380px; max-width: 60vw; --poster-color: transparent; background: transparent; pointer-events: none; filter: invert(1) brightness(1.6); }
+  .closing-inner { max-width: 1080px; margin: 0 auto; padding: 120px 24px; display: flex; flex-direction: column; gap: 40px; position: relative; z-index: 1; }
+  .closing-inner h2 { margin: 0; font-size: clamp(32px, 5vw, 56px); font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; color: #FFFFFF; }
+  .closing-copy { display: flex; flex-direction: column; gap: 16px; max-width: 60ch; }
+  .closing-copy p { margin: 0; font-size: 16px; line-height: 26px; text-wrap: pretty; }
+  .contact { display: flex; flex-direction: column; margin-top: 24px; }
+  .contact-row { display: flex; gap: 24px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,0.14); }
+  .contact-row:last-child { border-bottom: 1px solid rgba(255,255,255,0.14); }
+  .contact-label { flex: 0 0 120px; font-size: 12px; line-height: 16px; letter-spacing: 0.06em; text-transform: uppercase; color: #6B7280; }
+  .contact-val { font-size: 14px; line-height: 20px; color: #FFFFFF; }
+  .contact-val a { color: #FFFFFF; border-bottom: 1px solid rgba(255,255,255,0.3); }
+
+  @media (max-width: 1000px) {
+    .hero-inner { display: flex; flex-direction: column; gap: 40px; min-height: 0; text-align: center; align-items: center; }
+    .hero-mark { border-left: none; padding-left: 0; width: 100%; max-width: 360px; height: auto; aspect-ratio: 604/506; }
+    #heroLogo3d { left: 50%; top: 0; transform: translateX(-50%); width: 70%; max-width: 320px; height: auto; aspect-ratio: 1/1; }
+    .hero-title { position: static; width: auto; max-width: 100%; }
+    .hero-persona { position: static; width: auto; max-width: 100%; margin-top: 8px; }
+    .hero-cta { position: static; margin-top: 8px; }
+  }
+
+  @media (max-width: 720px) {
+    .info-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo"><img src="images/logo.svg" alt="Taste Diary logo">Taste Diary</a>
+    <div class="nav-links">
+      <a href="#intro" data-spy="intro" style="color: rgb(107, 114, 128); border-bottom-color: transparent;">Intro</a>
+      <a href="#why" data-spy="why" style="color: rgb(107, 114, 128); border-bottom-color: transparent;">Why</a>
+      <a href="#what" data-spy="what" style="color: rgb(107, 114, 128); border-bottom-color: transparent;">What</a>
+      <a href="#how" data-spy="how" style="color: rgb(107, 114, 128); border-bottom-color: transparent;">How it works</a>
+      <a href="#screens" data-spy="screens" style="color: rgb(107, 114, 128); border-bottom-color: transparent;">Screens</a>
+      <a href="#behind" data-spy="behind" style="color: rgb(107, 114, 128); border-bottom-color: transparent;">Behind</a>
+      <a href="#tech" data-spy="tech" style="color: rgb(107, 114, 128); border-bottom-color: transparent;">Tech</a>
+      <a href="#closing" data-spy="closing" style="color: rgb(107, 114, 128); border-bottom-color: transparent;">Closing</a>
+    </div>
+  </div>
+</nav>
+
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-mark">
+      <model-viewer id="heroLogo3d" src="images/logo-black.glb" loading="eager" reveal="auto" disable-zoom="" camera-controls="false" auto-rotate="false" shadow-intensity="0" exposure="1" camera-orbit="0deg 75deg 160%" field-of-view="25deg" ar-status="not-presenting"></model-viewer>
+    </div>
+    <h1 class="hero-title is-visible" data-reveal="">취향 일기<br><span class="hero-subtitle">Discover Your Aesthetic</span></h1>
+    <p class="hero-persona is-visible" data-reveal="">I am <span class="accent-text">ASPHODEL</span>. 매일의 순간을 기록하고, 그 안에서 당신의 취향을 발견합니다.</p>
+    <a class="btn hero-cta is-visible" data-reveal="" href="https://reference-opal.vercel.app/" target="_blank" rel="noopener">체험하기 →</a>
+  </div>
+</section>
+
+<section class="border-b quote-section">
+  <div class="quote-frame">
+    <video class="quote-bg-video" id="quoteBgVideo" src="videos/demo.mp4" autoplay="" muted="" loop="" playsinline=""></video>
+    <div class="quote-scrim"></div>
+    <div class="quote-wrap">
+      <p class="quote-en" data-reveal="">“Absorb what is useful, discard what is useless, and add what is specifically your own.”</p>
+      <p class="quote-kr" data-reveal="">유용한 것은 받아들이고, 쓸모없는 것은 버리며, 자신만의 것을 더하라.</p>
+    </div>
+  </div>
+</section>
+
+<section class="border-b">
+  <div class="wrap info-grid">
+    <div class="info-col">
+      <p class="eyebrow" data-reveal="">But the point is</p>
+      <div class="stack">
+        <h2 style="color:#E5E7EB;">There are too many information</h2>
+        <h2 style="color:#C4C4C4;">There are too many information</h2>
+        <h2 style="color:#A0A0A0;">There are too many information</h2>
+        <h2 style="color:#4B4B4B;">There are too many information</h2>
+        <h2 style="color:#141414;">There are too many information</h2>
+      </div>
+    </div>
+    <div class="mood-frame" data-reveal="">
+      <img src="data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22&gt;&lt;rect width=%22400%22 height=%22500%22 fill=%22%23F3F4F6%22/&gt;&lt;g fill=%22%23D1D5DB%22&gt;&lt;rect x=%2210%22 y=%2210%22 width=%22180%22 height=%22140%22/&gt;&lt;rect x=%22200%22 y=%2210%22 width=%22190%22 height=%2280%22/&gt;&lt;rect x=%22200%22 y=%22100%22 width=%2290%22 height=%2270%22/&gt;&lt;rect x=%22300%22 y=%22100%22 width=%2290%22 height=%2270%22/&gt;&lt;rect x=%2210%22 y=%22160%22 width=%2290%22 height=%22160%22/&gt;&lt;rect x=%22110%22 y=%22160%22 width=%2280%22 height=%22160%22/&gt;&lt;rect x=%22200%22 y=%22180%22 width=%22190%22 height=%22140%22/&gt;&lt;rect x=%2210%22 y=%22330%22 width=%22190%22 height=%22160%22/&gt;&lt;rect x=%22210%22 y=%22330%22 width=%2290%22 height=%22160%22/&gt;&lt;rect x=%22310%22 y=%22330%22 width=%2280%22 height=%22160%22/&gt;&lt;/g&gt;&lt;/svg&gt;" alt="Reference moodboard grid" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22&gt;&lt;rect width=%22400%22 height=%22500%22 fill=%22%23F3F4F6%22/&gt;&lt;g fill=%22%23D1D5DB%22&gt;&lt;rect x=%2210%22 y=%2210%22 width=%22180%22 height=%22140%22/&gt;&lt;rect x=%22200%22 y=%2210%22 width=%22190%22 height=%2280%22/&gt;&lt;rect x=%22200%22 y=%22100%22 width=%2290%22 height=%2270%22/&gt;&lt;rect x=%22300%22 y=%22100%22 width=%2290%22 height=%2270%22/&gt;&lt;rect x=%2210%22 y=%22160%22 width=%2290%22 height=%22160%22/&gt;&lt;rect x=%22110%22 y=%22160%22 width=%2280%22 height=%22160%22/&gt;&lt;rect x=%22200%22 y=%22180%22 width=%22190%22 height=%22140%22/&gt;&lt;rect x=%2210%22 y=%22330%22 width=%22190%22 height=%22160%22/&gt;&lt;rect x=%22210%22 y=%22330%22 width=%2290%22 height=%22160%22/&gt;&lt;rect x=%22310%22 y=%22330%22 width=%2280%22 height=%22160%22/&gt;&lt;/g&gt;&lt;/svg&gt;'">
+    </div>
+  </div>
+</section>
+
+<section id="intro" class="border-b">
+  <div class="wrap" style="display:flex; flex-direction:column; gap:40px;">
+    <p class="eyebrow" data-reveal="">Intro</p>
+    <div class="grid-cards">
+      <div data-reveal="">
+        <span class="num">WHY</span>
+        <span class="card-title">저장만 하고 다시 안 보니까</span>
+        <span class="card-sub">Pinterest에 수백 장을 저장해도, 왜 좋았는지는 남지 않았습니다. 그 이유를 매일 조금씩 남기는 습관을 만들고 싶었습니다.</span>
+      </div>
+      <div data-reveal="">
+        <span class="num">WHO</span>
+        <span class="card-title">내 취향을 언어화하고 싶은 사람</span>
+        <span class="card-sub">"예쁘다"는 감각을 이유와 감정으로 바꿔보고 싶은 사람, 매일 짧게라도 기록하는 루틴을 원하는 사람에게 맞습니다.</span>
+      </div>
+      <div data-reveal="">
+        <span class="num">WHEN</span>
+        <span class="card-title">마음에 든 순간을 만났을 때</span>
+        <span class="card-sub">SNS를 넘기다 저장 버튼을 누르는 순간, 혹은 하루를 마무리하며 오늘 뭐가 좋았는지 돌아보고 싶을 때 씁니다.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="border-b">
+  <div class="wrap" style="display:flex; flex-direction:column; gap:56px;">
+    <p class="why-lede" data-reveal="">So, I decided to build a routine of recording a photo and a feeling together, every day.</p>
+    <div class="grid-cards">
+      <div data-reveal="">
+        <span class="num">01</span>
+        <span class="card-title">사진과 감정을 함께 기록</span>
+        <span class="card-sub">마음에 든 순간 하나, 그때의 기분 하나</span>
+      </div>
+      <div data-reveal="">
+        <span class="num">02</span>
+        <span class="card-title">AI가 반복되는 패턴을 분석</span>
+        <span class="card-sub">내가 놓치고 있던 취향의 결을 대신 찾아주고</span>
+      </div>
+      <div data-reveal="">
+        <span class="num">03</span>
+        <span class="card-title">주간 리포트로 발견</span>
+        <span class="card-sub">몰랐던 내 취향의 패턴을 찾아냅니다</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="what" class="border-b">
+  <div class="wrap" style="display:flex; flex-direction:column; gap:40px;">
+    <p class="eyebrow" data-reveal="">Main functions</p>
+    <div class="feature-grid">
+      <div class="feature-card" data-reveal="">
+        <h3>Record</h3>
+        <p>마음에 든 사진 한 장을, 그날의 감정과 함께 남긴다</p>
+        <p class="body">Pinterest, 인스타그램, 갤러리 등에서 아름답다고 느낀 사진을 가져옵니다. 이미지 URL을 붙여넣거나 파일을 업로드하고, 태그는 남기고 싶을 때만 남깁니다. 사진 한 장, 감정 하나 — 기록은 그걸로 충분합니다.</p>
+        <div class="stat-row">
+          <div class="stat"><span class="stat-num">2</span><span class="stat-label">가지 등록 방법 (URL·업로드)</span></div>
+          <div class="stat"><span class="stat-num">1</span><span class="stat-label">번의 클릭으로 기록 완료</span></div>
+          <div class="stat"><span class="stat-num">0</span><span class="stat-label">개 필수 태그</span></div>
+        </div>
+      </div>
+      <div class="feature-card" data-reveal="">
+        <h3>Weekly Report</h3>
+        <p>7일치 기록을 모아, 반복되는 감정과 취향을 리포트로</p>
+        <p class="body">완료한 기록 수, 평균 감정 강도, AI가 찾아낸 인사이트, 그리고 가장 많이 느낀 감정까지. ASPHODEL이 최근 7일간의 기록을 모아 내 취향의 흐름을 정리해 보여줍니다.</p>
+        <div class="stat-row">
+          <div class="stat"><span class="stat-num">7</span><span class="stat-label">일 단위 리포트</span></div>
+          <div class="stat"><span class="stat-num">4</span><span class="stat-label">가지 지표로 정리</span></div>
+          <div class="stat"><span class="stat-num">1</span><span class="stat-label">명의 AI, ASPHODEL</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="border-b">
+  <div class="wrap" style="display:flex; flex-direction:column; gap:40px;">
+    <p class="eyebrow" data-reveal="">How Taste Diary works</p>
+    <div class="steps">
+      <div class="step" data-reveal="">
+        <span class="num">01</span>
+        <span class="step-title">사진 가져오기</span>
+        <span class="step-sub">URL을 붙여넣거나 파일을 업로드</span>
+      </div>
+      <div class="step" data-reveal="">
+        <span class="num">02</span>
+        <span class="step-title">태그 남기기</span>
+        <span class="step-sub">선택 사항, 남기고 싶을 때만</span>
+      </div>
+      <div class="step" data-reveal="">
+        <span class="num">03</span>
+        <span class="step-title">기록 완료</span>
+        <span class="step-sub">사진 한 장, 감정 하나로 하루치 완료</span>
+      </div>
+      <div class="step" data-reveal="">
+        <span class="num">04</span>
+        <span class="step-title">7일 쌓기</span>
+        <span class="step-sub">Archive에서 지난 기록을 언제든 확인</span>
+      </div>
+      <div class="step" data-reveal="">
+        <span class="num">05</span>
+        <span class="step-title">주간 리포트</span>
+        <span class="step-sub">ASPHODEL이 감정과 취향의 패턴을 정리</span>
+      </div>
+    </div>
+    <p class="loop-note" data-reveal="">↺ Perfect routine for taste diary — 01로 되돌아갑니다.</p>
+  </div>
+</section>
+
+<section id="screens" class="border-b">
+  <div class="wrap" style="display:flex; flex-direction:column; gap:40px;">
+    <p class="eyebrow" data-reveal="">Screens</p>
+    <div class="screens-grid">
+      <div class="screen-card" data-reveal="">
+        <div class="screen-chrome">
+          <div class="mini-cal-head"><span>2026년 7월</span></div>
+          <div class="mini-cal">
+            <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+            <i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i>
+            <i></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i>
+            <i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="today"></i>
+          </div>
+        </div>
+        <div class="screen-caption"><span class="screen-title">Calendar</span><span class="screen-sub">한 달을 한눈에, 기록한 날과 아닌 날</span></div>
+      </div>
+      <div class="screen-card" data-reveal="">
+        <div class="screen-chrome">
+          <div class="mini-form">
+            <span class="mini-label">이미지 URL</span>
+            <div class="mini-input"></div>
+            <span class="mini-or">또는</span>
+            <div class="mini-drop">파일 업로드</div>
+            <span class="mini-label">태그 (선택)</span>
+            <div class="mini-input short"></div>
+            <div class="mini-btn">기록하기</div>
+          </div>
+        </div>
+        <div class="screen-caption"><span class="screen-title">Record</span><span class="screen-sub">URL 붙여넣기 또는 파일 업로드 + 선택 태그</span></div>
+      </div>
+      <div class="screen-card" data-reveal="">
+        <div class="screen-chrome">
+          <div class="mini-list">
+            <div class="mini-row"><i></i><div class="mini-lines"><b></b><b class="w60"></b></div></div>
+            <div class="mini-row"><i></i><div class="mini-lines"><b></b><b class="w40"></b></div></div>
+            <div class="mini-row"><i></i><div class="mini-lines"><b></b><b class="w70"></b></div></div>
+            <div class="mini-row"><i></i><div class="mini-lines"><b></b><b class="w50"></b></div></div>
+          </div>
+        </div>
+        <div class="screen-caption"><span class="screen-title">Archive</span><span class="screen-sub">지금까지 기록한 순간을 모아보기</span></div>
+      </div>
+      <div class="screen-card" data-reveal="">
+        <div class="screen-chrome">
+          <div class="mini-stats">
+            <div class="mini-stat"><b>12</b><span>완료한 기록</span></div>
+            <div class="mini-stat"><b>3.8</b><span>평균 감정 강도</span></div>
+            <div class="mini-stat"><b>5건</b><span>AI 인사이트</span></div>
+            <div class="mini-stat"><b>설렘</b><span>가장 많이 느낀 감정</span></div>
+          </div>
+        </div>
+        <div class="screen-caption"><span class="screen-title">Weekly Report</span><span class="screen-sub">최근 7일의 감정과 취향을 ASPHODEL이 정리</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="behind" class="border-b">
+  <div class="wrap" style="display:flex; flex-direction:column; gap:40px;">
+    <p class="eyebrow" data-reveal="">1주차 → 2주차, 달라진 것들</p>
+    <p class="why-lede" data-reveal="">1주차는 "6개 기준으로 이미지를 채점하고 AI와 비교하는 훈련 도구"였습니다. 2주차엔 그 틀을 걷어내고, 사진과 감정을 가볍게 남기는 Taste Diary로 방향을 바꿨습니다. 세 번의 시행착오가 그 과정에 있었습니다.</p>
+    <div class="behind-grid">
+      <div class="behind-card" data-reveal="">
+        <span class="behind-label" style="color:#141414; font-weight:700;">1주차 → 2주차</span>
+        <div class="behind-block"><span class="behind-label">Before</span><p>처음엔 레이아웃·계층구조·대비 등 6개 기준으로 점수를 매기고 AI와 비교하는 방식이었습니다.</p></div>
+        <div class="behind-block"><span class="behind-label">문제 발견</span><p>기준이 많아지니 사진을 볼 때마다 채점부터 하게 됐고, 정작 그 사진을 왜 좋아했는지는 잊어버렸습니다.</p></div>
+        <div class="behind-block"><span class="behind-label">After</span><p>점수 대신 그 순간의 감정 하나만 남기는 방식으로 단순화했습니다. 판단은 나중에 AI가, 감정은 지금 나만.</p></div>
+        <p class="behind-lesson">정교한 평가가 항상 솔직한 기록을 만들지는 않는다.</p>
+      </div>
+      <div class="behind-card" data-reveal="">
+        <div class="behind-block"><span class="behind-label">Before</span><p>처음엔 레퍼런스 이미지를 자동으로 추천받는 방식을 먼저 생각했습니다.</p></div>
+        <div class="behind-block"><span class="behind-label">문제 발견</span><p>그건 "내가 무엇을 좋아하는지 스스로 관찰하는 훈련"이라는 목적과 정면으로 어긋났습니다.</p></div>
+        <div class="behind-block"><span class="behind-label">After</span><p>그래서 이미지를 직접 고르는 수동 큐레이션을 기본값으로 바꿨습니다.</p></div>
+        <p class="behind-lesson">편한 방식이 항상 목적에 맞는 방식은 아니다.</p>
+      </div>
+      <div class="behind-card" data-reveal="">
+        <div class="behind-block"><span class="behind-label">Before</span><p>기록을 남기면 곧바로 AI가 감정을 분석하도록 설계했습니다.</p></div>
+        <div class="behind-block"><span class="behind-label">문제 발견</span><p>사진 한 장 남길 때마다 분석 결과를 기다리게 되니, 가볍게 기록하는 흐름이 자꾸 끊겼습니다.</p></div>
+        <div class="behind-block"><span class="behind-label">After</span><p>그래서 분석은 매일이 아니라, 7일치가 쌓였을 때 Weekly Report로 한 번에 처리하도록 바꿨습니다.</p></div>
+        <p class="behind-lesson">즉각적인 피드백이 항상 좋은 경험을 만들지는 않는다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tech">
+  <img id="techGear" src="images/tech-gear-black.png" alt="" aria-hidden="true" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,&lt;svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 200%22&gt;&lt;g fill=%22none%22 stroke=%22%23141414%22 stroke-width=%228%22&gt;&lt;circle cx=%22100%22 cy=%22100%22 r=%2260%22/&gt;&lt;circle cx=%22100%22 cy=%22100%22 r=%2222%22/&gt;&lt;/g&gt;&lt;g fill=%22%23141414%22&gt;&lt;rect x=%2292%22 y=%225%22 width=%2216%22 height=%2228%22/&gt;&lt;rect x=%2292%22 y=%22167%22 width=%2216%22 height=%2228%22/&gt;&lt;rect x=%225%22 y=%2292%22 width=%2228%22 height=%2216%22/&gt;&lt;rect x=%22167%22 y=%2292%22 width=%2228%22 height=%2216%22/&gt;&lt;/g&gt;&lt;/svg&gt;'" style="transform: translateY(-50%) rotate(0deg);">
+  <div class="tech-inner">
+    <p class="eyebrow" data-reveal="">Built with</p>
+    <div class="tech-list">
+      <div class="tech-row" data-reveal="">
+        <span class="tech-name">Next.js</span>
+        <span class="tech-desc">프론트엔드와 백엔드를 하나로, App Router + Server Actions로 가볍게</span>
+      </div>
+      <div class="tech-row" data-reveal="">
+        <span class="tech-name">SQLite + Prisma</span>
+        <span class="tech-desc">로그인도 없는 개인용 도구라, 서버 없이 파일 하나로 충분했다</span>
+      </div>
+      <div class="tech-row" data-reveal="">
+        <span class="tech-name">Ollama + llava:7b</span>
+        <span class="tech-desc">사진과 감정 기록에서 반복되는 패턴을 읽어, 외부 API 없이 로컬에서 직접 분석한다</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="closing">
+  <model-viewer id="closingLogo3d" src="images/logo-black.glb" loading="eager" reveal="auto" disable-zoom="" camera-controls="false" auto-rotate="false" shadow-intensity="0" exposure="1.4" camera-orbit="0deg 75deg 160%" field-of-view="25deg" ar-status="not-presenting"></model-viewer>
+  <div class="closing-inner">
+    <p class="eyebrow" data-reveal="">Closing</p>
+    <h2 data-reveal="">Look closer.<br>Feel honestly.<br>Know your taste.</h2>
+    <div class="closing-copy">
+      <p data-reveal="" style="color:#E5E7EB;">Taste Diary starts with one habit: save a photo you loved, name the feeling that came with it, then let a week of these small moments show you the pattern you couldn't see day to day.</p>
+      <p data-reveal="" style="color:#6B7280;">Nothing here recommends what to look at next. It only keeps an honest, week-by-week record of what moved you — and what you consistently return to.</p>
+      <p data-reveal="" style="color:#6B7280; font-style: italic;">— ASPHODEL</p>
+    </div>
+    <div class="contact">
+      <div class="contact-row"><span class="contact-label">Education</span><span class="contact-val">Korea University School of Art &amp; Design</span></div>
+      <div class="contact-row"><span class="contact-label">Tel</span><span class="contact-val">010-8381-7115</span></div>
+      <div class="contact-row"><span class="contact-label">Email</span><span class="contact-val"><a href="mailto:lewis0330@naver.com">lewis0330@naver.com</a></span></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-visible');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(function (el) { io.observe(el); });
+
+  var bgVideo = document.getElementById('quoteBgVideo');
+  if (bgVideo && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    bgVideo.pause();
+    bgVideo.removeAttribute('autoplay');
+  }
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-spy]'));
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (l) {
+        var on = l.getAttribute('data-spy') === e.target.id;
+        l.style.color = on ? '#141414' : '#6B7280';
+        l.style.borderBottomColor = on ? '#141414' : 'transparent';
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach(function (s) { spy.observe(s); });
+
+  var gearEl = document.getElementById('techGear');
+  var models = [document.getElementById('heroLogo3d'), document.getElementById('closingLogo3d')].filter(Boolean);
+  var ticking = false;
+  function spinOnScroll() {
+    ticking = false;
+    var deg = (window.scrollY * 0.08) % 360;
+    models.forEach(function (m) { m.orientation = '0deg ' + deg + 'deg 0deg'; });
+    if (gearEl) {
+      var rect = gearEl.closest('section').getBoundingClientRect();
+      var progress = Math.min(Math.max(-rect.top / rect.height, 0), 1);
+      gearEl.style.transform = 'translateY(-50%) rotate(' + (progress * 360).toFixed(1) + 'deg)';
+    }
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(spinOnScroll);
+  }, { passive: true });
+  spinOnScroll();
+})();
+</script>
+
+
+</body></html>
