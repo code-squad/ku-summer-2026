@@ -1,0 +1,373 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>올영 리뷰 분석</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Noto+Sans+KR:wght@400;500;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #121212; color: #b3b3b3; font-family: "Manrope","Noto Sans KR","Apple SD Gothic Neo",Helvetica,arial,sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  * { box-sizing: border-box; }
+  a { color: #1ed760; text-decoration: none; }
+  a:hover { color: #ffffff; }
+  ::selection { background: #1ed760; color: #121212; }
+
+  .nav-link:hover { color: #ffffff; }
+  .cta-pill:hover { color: #121212; filter: brightness(1.1); }
+  .outline-pill:hover { border-color: #ffffff; color: #ffffff; }
+  .card-hover:hover { background: #252525; }
+</style>
+</head>
+<body>
+<div id="top" style="font-family: &quot;Manrope&quot;, &quot;Noto Sans KR&quot;, &quot;Apple SD Gothic Neo&quot;, Helvetica, arial, sans-serif; font-size: 100%;">
+<div style="max-width: 1180px; margin: 0 auto; padding: 0 24px;">
+
+  <div style="position: sticky; top: 0; z-index: 20; background: rgba(18,18,18,0.92); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px 0;">
+    <div style="display: flex; align-items: center; gap: 12px;">
+      <span style="width: 26px; height: 26px; border-radius: 50%; background: #1ed760; display: block;"></span>
+      <span style="font-weight: 800; font-size: 16px; color: #ffffff;">올영 리뷰 분석</span>
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: #b3b3b3; letter-spacing: 1.4px; text-transform: uppercase;">2026.07.31 · LIVE</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+      <a href="#changes" class="nav-link" style="font-size: 14px; font-weight: 400; color: #b3b3b3; background: #1f1f1f; padding: 8px 16px; border-radius: 9999px;">변경사항</a>
+      <a href="#problem" class="nav-link" style="font-size: 14px; font-weight: 400; color: #b3b3b3; background: #1f1f1f; padding: 8px 16px; border-radius: 9999px;">문제</a>
+      <a href="#system" class="nav-link" style="font-size: 14px; font-weight: 400; color: #b3b3b3; background: #1f1f1f; padding: 8px 16px; border-radius: 9999px;">계획</a>
+      <a href="#quality" class="nav-link" style="font-size: 14px; font-weight: 400; color: #b3b3b3; background: #1f1f1f; padding: 8px 16px; border-radius: 9999px;">검증</a>
+      <a href="#devlog" class="nav-link" style="font-size: 14px; font-weight: 400; color: #b3b3b3; background: #1f1f1f; padding: 8px 16px; border-radius: 9999px;">회고</a>
+      <a href="/" class="cta-pill" style="font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; color: #121212; background: #1ed760; padding: 10px 22px; border-radius: 500px;">체험하기</a>
+    </div>
+  </div>
+
+  <section style="padding: 88px 0 76px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: start;">
+    <div>
+      <p style="margin: 0 0 20px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #1ed760; text-transform: uppercase;">SUMMERCAMP SOLO PROJECT / WEEK 2 UPDATE</p>
+      <h1 style="margin: 0 0 22px; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.08; font-weight: 800; color: #ffffff; letter-spacing: -0.03em; text-wrap: balance;">리뷰 수백 개를 읽는 대신,<br><span style="color: #1ed760;">한 번 묻다.</span></h1>
+      <p style="margin: 0 0 34px; max-width: 520px; font-size: 16px; font-weight: 400; color: #b3b3b3; text-wrap: pretty;">올리브영에 입점한 브랜드사의 마케터가 리뷰를 하나하나 읽지 않아도, 실시간 랭킹·가격·리뷰를 직접 수집하고 질문에 한국어로 답하는 시장 분석 에이전트를 만들고 있습니다.</p>
+      <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+        <a href="/" class="cta-pill" style="display: flex; align-items: center; gap: 12px; background: #1ed760; color: #121212; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 1.4px; padding: 14px 26px; border-radius: 500px;"><span style="width: 20px; height: 20px; border-radius: 50%; background: #121212; display: block;"></span>지금 체험하기</a>
+        <a href="#changes" class="outline-pill" style="border: 1px solid #7c7c7c; color: #ffffff; font-weight: 700; font-size: 14px; padding: 13px 26px; border-radius: 9999px;">1주차 → 2주차, 뭐가 달라졌나</a>
+      </div>
+    </div>
+
+    <div style="background: #181818; border-radius: 10px; box-shadow: rgba(0,0,0,0.5) 0px 8px 24px; padding: 24px; display: flex; flex-direction: column; gap: 18px;">
+      <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3; text-transform: uppercase;">CONCEPT_PREVIEW / SKINCARE V1 PLANNED</p>
+      <div style="background: #1f1f1f; border-radius: 8px; padding: 18px; box-shadow: rgb(124,124,124) 0px 0px 0px 1px inset;">
+        <p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">ANALYST_QUERY</p>
+        <p style="margin: 0; font-size: 16px; font-weight: 700; color: #ffffff;">상위권 수분 세럼은 왜 인기가 있나요?</p>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">
+        <span>LIVE PAGE</span><span style="color: #1ed760;">→</span><span>DATA</span><span style="color: #1ed760;">→</span><span>한국어 답변</span>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+        <div style="background: #252525; border-radius: 6px; padding: 12px 14px;">
+          <span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #1ed760; letter-spacing: 1.4px;">RANK</span>
+          <span style="font-size: 13px; color: #ffffff; font-weight: 400;">실시간 상품 순위</span>
+        </div>
+        <div style="background: #252525; border-radius: 6px; padding: 12px 14px;">
+          <span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #1ed760; letter-spacing: 1.4px;">PRICE</span>
+          <span style="font-size: 13px; color: #ffffff; font-weight: 400;">정가와 판매가</span>
+        </div>
+        <div style="background: #252525; border-radius: 6px; padding: 12px 14px;">
+          <span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #1ed760; letter-spacing: 1.4px;">REVIEW</span>
+          <span style="font-size: 13px; color: #ffffff; font-weight: 400;">평점과 리뷰 본문</span>
+        </div>
+        <div style="background: #252525; border-radius: 6px; padding: 12px 14px;">
+          <span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #1ed760; letter-spacing: 1.4px;">PROFILE</span>
+          <span style="font-size: 13px; color: #ffffff; font-weight: 400;">피부 타입과 구매 정보</span>
+        </div>
+      </div>
+      <div style="border-top: 1px solid #4d4d4d; padding-top: 18px;">
+        <p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">AGENT_RESPONSE / EXPECTED</p>
+        <h3 style="margin: 0 0 6px; font-size: 18px; font-weight: 700; color: #ffffff; line-height: 1.3;">랭킹, 가격, 리뷰 근거를 한 답변으로.</h3>
+        <p style="margin: 0; font-size: 14px; font-weight: 400; color: #b3b3b3;">제품별 리뷰를 반복해서 읽지 않아도 시장의 공통 반응과 차이를 빠르게 파악할 수 있도록 설계합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="changes" style="padding: 76px 0;">
+    <p style="margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #1ed760; text-transform: uppercase;">WEEK 1 → WEEK 2 / WHAT CHANGED</p>
+    <h2 style="margin: 0 0 16px; font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; color: #ffffff; letter-spacing: -0.03em; line-height: 1.12;">1주차 계획에서 2주차 지금까지, 달라진 것.</h2>
+    <p style="margin: 0 0 44px; max-width: 660px; font-size: 16px; font-weight: 400; color: #b3b3b3; text-wrap: pretty;">1주차엔 방향과 계획만 있었습니다. 2주차인 지금은 실제로 리뷰 10,883건을 수집하고 분석해보면서 타겟, 분석 방식, 데이터에 대한 이해가 달라졌습니다.</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px;">
+
+      <article class="card-hover" style="background: #181818; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">01 / 타겟 사용자</span>
+        <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #ffffff; line-height: 1.3;">올리브영 마케터 → 입점 브랜드 마케터</h3>
+        <p style="margin: 0; font-size: 14px; font-weight: 400; color: #b3b3b3; text-wrap: pretty;">1주차엔 올리브영 마케터를 막연히 타겟으로 잡았습니다. 2주차엔 올리브영에 입점한 브랜드사의 마케터로 좁혔습니다. 리뷰를 하나하나 수동으로 확인하던 이 분들이, 질문 한 번으로 리뷰를 빠르게 분석할 수 있게 만드는 것이 목표입니다.</p>
+      </article>
+
+      <article class="card-hover" style="background: #181818; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">02 / 분석 엔진</span>
+        <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #ffffff; line-height: 1.3;">키워드 매칭 → 키워드 매칭 + LLM</h3>
+        <p style="margin: 0; font-size: 14px; font-weight: 400; color: #b3b3b3; text-wrap: pretty;">1주차엔 키워드 매칭만으로 리뷰를 분석했습니다. 2주차엔 LLM을 연결해, 매칭되는 키워드가 없을 때는 LLM이 리뷰 원문을 직접 읽고 답하도록 바꿨습니다. 키워드가 맞으면 빠르게, 안 맞아도 LLM이 답을 채워주는 구조입니다.</p>
+      </article>
+
+      <article class="card-hover" style="background: #181818; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">03 / 평점 신뢰도</span>
+        <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #ffffff; line-height: 1.3;">평점만 믿을 수 없다는 것 확인</h3>
+        <p style="margin: 0; font-size: 14px; font-weight: 400; color: #b3b3b3; text-wrap: pretty;">평점과 실제 리뷰 내용이 반대로 읽히는 사례를 462건 직접 확인했습니다. 분석에 혼동을 주는 요소라 판단해, 답변을 만들 때 평점보다 원문을 우선하도록 반영했습니다.</p>
+        <a href="#quality" style="font-size: 12px; font-weight: 700; color: #1ed760;">자세한 사례는 "검증" 섹션에서 →</a>
+      </article>
+
+      <article class="card-hover" style="background: #181818; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">04 / 복붙 리뷰</span>
+        <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #ffffff; line-height: 1.3;">복붙 리뷰가 실제로 많다는 것 확인</h3>
+        <p style="margin: 0; font-size: 14px; font-weight: 400; color: #b3b3b3; text-wrap: pretty;">같은 문장을 여러 상품에 그대로 복사해 붙인 리뷰를 1,174건 발견했습니다. 이런 리뷰는 분석에서 걸러낼 수 있다는 걸 확인했습니다.</p>
+        <a href="#quality" style="font-size: 12px; font-weight: 700; color: #1ed760;">자세한 사례는 "검증" 섹션에서 →</a>
+      </article>
+
+      <article class="card-hover" style="background: #181818; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">05 / 검증 범위</span>
+        <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #ffffff; line-height: 1.3;">리뷰 10,883건 전수 검사</h3>
+        <p style="margin: 0; font-size: 14px; font-weight: 400; color: #b3b3b3; text-wrap: pretty;">지금까지 10,883건의 리뷰를 SQLite에 적재한 뒤, SQL로 null 값과 형식 이상을 전수 검사했습니다. 평점 범위, 빈 값, 날짜 형식, 중복 행 모두 이상 없음을 확인했습니다.</p>
+      </article>
+
+      <article class="card-hover" style="background: #181818; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; gap: 10px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">06 / 새로운 분석 축</span>
+        <h3 style="margin: 0; font-size: 18px; font-weight: 700; color: #ffffff; line-height: 1.3;">"리뉴얼" 키워드로 감성 변화 추적</h3>
+        <p style="margin: 0; font-size: 14px; font-weight: 400; color: #b3b3b3; text-wrap: pretty;">"리뉴얼"이 들어간 리뷰만 따로 모아 보면 전체 평균과 완전히 다른 평점·감성 분포가 나온다는 걸 확인했습니다. 재출시 이후 반응 변화를 리뷰 키워드만으로 잡아낼 수 있는 사례입니다.</p>
+        <a href="#quality" style="font-size: 12px; font-weight: 700; color: #1ed760;">자세한 사례는 "검증" 섹션에서 →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="problem" style="padding: 76px 0;">
+    <p style="margin: 0 0 22px; font-size: 18px; font-weight: 700; color: #ffffff;">지금의 시장 조사는</p>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px;">
+      <div style="background: #1f1f1f; border-radius: 8px; padding: 26px;">
+        <span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 24px; font-weight: 500; color: #1ed760; letter-spacing: 1.4px; margin-bottom: 10px;">NO API</span>
+        <span style="font-size: 14px; color: #b3b3b3;">공개 API 없이 렌더링 페이지 확인</span>
+      </div>
+      <div style="background: #1f1f1f; border-radius: 8px; padding: 26px;">
+        <span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 24px; font-weight: 500; color: #1ed760; letter-spacing: 1.4px; margin-bottom: 10px;">1 BY 1</span>
+        <span style="font-size: 14px; color: #b3b3b3;">상품마다 반복하는 수작업 조사</span>
+      </div>
+      <div style="background: #1f1f1f; border-radius: 8px; padding: 26px;">
+        <span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 24px; font-weight: 500; color: #1ed760; letter-spacing: 1.4px; margin-bottom: 10px;">100s</span>
+        <span style="font-size: 14px; color: #b3b3b3;">직접 읽어야 하는 한국어 리뷰</span>
+      </div>
+      <div style="background: #1f1f1f; border-radius: 8px; padding: 26px;">
+        <span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 24px; font-weight: 500; color: #1ed760; letter-spacing: 1.4px; margin-bottom: 10px;">SLOW</span>
+        <span style="font-size: 14px; color: #b3b3b3;">질문 하나에도 오래 걸리는 분석</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="system" style="padding: 76px 0;">
+    <p style="margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #1ed760; text-transform: uppercase;">THE PLAN / WHAT I WILL BUILD</p>
+    <h2 style="margin: 0 0 44px; font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; color: #ffffff; letter-spacing: -0.03em;">수작업 조사를 질문 하나로.</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px;">
+      <article class="card-hover" style="background: #181818; border-radius: 8px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">01 / 실시간 수집</span>
+        <h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #ffffff; line-height: 1.3;">랭킹과 리뷰를 가져옵니다.</h3>
+        <p style="margin: 0; font-size: 14px; color: #b3b3b3; text-wrap: pretty;">브라우저에 렌더링되는 올리브영 스킨케어 랭킹, 가격, 상품 정보와 고객 리뷰를 필요할 때 수집합니다.</p>
+        <span style="margin-top: auto; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #1ed760; letter-spacing: 1.4px;">CRAWL ON DEMAND</span>
+      </article>
+      <article class="card-hover" style="background: #181818; border-radius: 8px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">02 / 분석 가능한 데이터</span>
+        <h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #ffffff; line-height: 1.3;">흩어진 정보를 구조화합니다.</h3>
+        <p style="margin: 0; font-size: 14px; color: #b3b3b3; text-wrap: pretty;">작성자, 피부 타입, 평점, 구매 방식, 사용 기간, 옵션과 리뷰 본문을 비교 가능한 형태로 정리합니다.</p>
+        <span style="margin-top: auto; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #1ed760; letter-spacing: 1.4px;">PAGE → STRUCTURED DATA</span>
+      </article>
+      <article class="card-hover" style="background: #181818; border-radius: 8px; padding: 28px; display: flex; flex-direction: column; gap: 12px;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">03 / 자연어 인사이트</span>
+        <h3 style="margin: 0; font-size: 19px; font-weight: 700; color: #ffffff; line-height: 1.3;">한국어 질문에 답합니다.</h3>
+        <p style="margin: 0; font-size: 14px; color: #b3b3b3; text-wrap: pretty;">마케터가 평소 쓰는 질문을 입력하면 상품·가격·리뷰 근거를 종합해 명확한 한국어 답변을 제시합니다.</p>
+        <span style="margin-top: auto; padding-top: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #1ed760; letter-spacing: 1.4px;">QUESTION → INSIGHT</span>
+      </article>
+    </div>
+  </section>
+
+  <section style="padding: 76px 0; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;">
+    <div>
+      <p style="margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #1ed760; text-transform: uppercase;">TARGET USER / USE CASE</p>
+      <h2 style="margin: 0 0 18px; font-size: clamp(26px, 3vw, 38px); font-weight: 800; color: #ffffff; letter-spacing: -0.03em;">누구를 위한 도구인가요?</h2>
+      <p style="margin: 0 0 22px; font-size: 16px; color: #b3b3b3; text-wrap: pretty;">올리브영 스킨케어 시장을 빠르게 이해해야 하지만, 매번 랭킹을 확인하고 리뷰를 모두 읽을 시간이 없는 마케터와 데이터 분석가를 위한 도구입니다.</p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <span style="background: #1f1f1f; color: #ffffff; border-radius: 9999px; padding: 8px 16px; font-size: 14px; font-weight: 700;">브랜드 마케터</span>
+        <span style="background: #1f1f1f; color: #ffffff; border-radius: 9999px; padding: 8px 16px; font-size: 14px; font-weight: 700;">시장 조사 담당자</span>
+        <span style="background: #1f1f1f; color: #ffffff; border-radius: 9999px; padding: 8px 16px; font-size: 14px; font-weight: 700;">데이터 분석가</span>
+      </div>
+    </div>
+    <div>
+      <p style="margin: 0 0 16px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">ASK_THE_MARKET / EXAMPLES PLANNED</p>
+      <div style="display: flex; flex-direction: column; gap: 8px;">
+        <div class="card-hover" style="display: flex; align-items: center; gap: 16px; background: #181818; border-radius: 8px; padding: 16px 18px;">
+          <span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: #1f1f1f; color: #1ed760; font-family: 'IBM Plex Mono', monospace; font-size: 11px; display: flex; align-items: center; justify-content: center;">01</span>
+          <span style="flex: 1; font-size: 15px; color: #ffffff;">이번 주 스킨케어 랭킹에서 가장 많이 오른 브랜드는?</span>
+        </div>
+        <div class="card-hover" style="display: flex; align-items: center; gap: 16px; background: #181818; border-radius: 8px; padding: 16px 18px;">
+          <span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: #1f1f1f; color: #1ed760; font-family: 'IBM Plex Mono', monospace; font-size: 11px; display: flex; align-items: center; justify-content: center;">02</span>
+          <span style="flex: 1; font-size: 15px; color: #ffffff;">상위 세럼 리뷰에서 반복되는 긍정·부정 키워드는?</span>
+        </div>
+        <div class="card-hover" style="display: flex; align-items: center; gap: 16px; background: #181818; border-radius: 8px; padding: 16px 18px;">
+          <span style="width: 32px; height: 32px; flex: none; border-radius: 50%; background: #1f1f1f; color: #1ed760; font-family: 'IBM Plex Mono', monospace; font-size: 11px; display: flex; align-items: center; justify-content: center;">03</span>
+          <span style="flex: 1; font-size: 15px; color: #ffffff;">민감성 피부 고객이 선호하는 제품과 이유는?</span>
+        </div>
+      </div>
+      <p style="margin: 14px 0 0; font-size: 12px; color: #b3b3b3;">최종 에이전트에서 질문할 수 있는 분석 예시입니다.</p>
+    </div>
+  </section>
+
+  <section id="scope" style="padding: 76px 0;">
+    <p style="margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #1ed760; text-transform: uppercase;">V1 SCOPE / JULY 2026</p>
+    <h2 style="margin: 0 0 44px; font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; color: #ffffff; letter-spacing: -0.03em;">작게 시작해, 확장 가능하게.</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px;">
+      <article style="background: #181818; border-radius: 8px; padding: 28px;">
+        <span style="display: block; margin-bottom: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #1ed760;">V1 / 포함</span>
+        <h3 style="margin: 0 0 16px; font-size: 18px; font-weight: 700; color: #ffffff; line-height: 1.3;">스킨케어 시장에 집중합니다.</h3>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #b3b3b3;">
+          <span>스킨케어 랭킹 상품 수집</span>
+          <span>상품 가격과 상세 정보</span>
+          <span>상품별 고객 리뷰 구조화</span>
+          <span>한국어 자연어 질문과 답변</span>
+        </div>
+      </article>
+      <article style="background: #181818; border-radius: 8px; padding: 28px;">
+        <span style="display: block; margin-bottom: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">LATER / 확장</span>
+        <h3 style="margin: 0 0 16px; font-size: 18px; font-weight: 700; color: #ffffff; line-height: 1.3;">다른 카테고리로 넓혀갑니다.</h3>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #b3b3b3;">
+          <span>메이크업·헤어·바디 카테고리</span>
+          <span>기간별 랭킹 변화 비교</span>
+          <span>고도화된 시각화와 리포트</span>
+          <span>운영·상업용 서비스화</span>
+        </div>
+      </article>
+      <article style="background: #1ed760; border-radius: 8px; padding: 28px; display: flex; flex-direction: column; justify-content: center;">
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: rgba(18,18,18,0.65);">TARGET</span>
+        <span style="font-family: 'IBM Plex Mono', monospace; font-size: 44px; font-weight: 500; color: #121212; margin: 6px 0 10px;">07.31</span>
+        <span style="font-size: 14px; font-weight: 700; color: #121212;">2026년 7월 31일<br>작동하는 데모 완성 목표</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="quality" style="padding: 76px 0;">
+    <p style="margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #1ed760; text-transform: uppercase;">DATA QUALITY / FOUND WHILE BUILDING V1</p>
+    <h2 style="margin: 0 0 16px; font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; color: #ffffff; letter-spacing: -0.03em;">실제로 돌려보니, 이런 것들이 나왔습니다.</h2>
+    <p style="margin: 0 0 44px; max-width: 680px; font-size: 16px; color: #b3b3b3; text-wrap: pretty;">스킨케어 랭킹 100개 상품, 리뷰 10,883건을 실제로 수집하고 SQL·파이썬으로 정리하는 과정에서 나온 검증 결과입니다. 아래는 계획이 아니라, 지금 있는 데이터로 직접 확인한 내용입니다.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(370px, 1fr)); gap: 16px;">
+      <article style="background: #181818; border-radius: 8px; padding: 28px;">
+        <span style="display: block; margin-bottom: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">01 / 평점 ≠ 리뷰 내용</span>
+        <h3 style="margin: 0 0 12px; font-size: 19px; font-weight: 700; color: #ffffff; line-height: 1.3;">평점만 보면 속습니다.</h3>
+        <p style="margin: 0 0 18px; font-size: 14px; color: #b3b3b3; text-wrap: pretty;">평점 1~2점 또는 4~5점인데 본문 감성이 반대로 읽히는 후보가 <strong style="color: #1ed760;">462건</strong> 발견됐습니다. 둘 다 실제 원문입니다.</p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <div style="background: #1f1f1f; border-radius: 6px; padding: 16px;">
+            <span style="display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: #ffa42b;">★5 · 더마팩토리 나이아신아마이드 세럼</span>
+            <span style="font-size: 14px; color: #cbcbcb;">"트러블폭탄맞았습니다..ㅋㅋㅋ ㅜㅜ … 꼭 더 낮은 함량으로 적응하고 씁시다!! 제품은 문제없어서 별점은 5점 줍니당"</span>
+          </div>
+          <div style="background: #1f1f1f; border-radius: 6px; padding: 16px;">
+            <span style="display: block; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: #f3727f;">★1 · 에스트라 아토베리어365 수딩크림</span>
+            <span style="font-size: 14px; color: #cbcbcb;">"좋네요.. 수분크림답게 수분보충 역할을 잘해줘요 … (뒤에서) 유분기가 엄청 많고 각종 좁쌀이랑 여드름 많이 올라오고 피부가 따가워요"</span>
+          </div>
+        </div>
+        <p style="margin: 18px 0 0; font-size: 12px; font-weight: 700; color: #1ed760;">→ 그래서 v1은 키워드/평점 요약만 보여주지 않고 항상 원문 전체를 같이 보여줍니다.</p>
+      </article>
+
+      <article style="background: #181818; border-radius: 8px; padding: 28px;">
+        <span style="display: block; margin-bottom: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">02 / 복붙·도배 리뷰</span>
+        <h3 style="margin: 0 0 12px; font-size: 19px; font-weight: 700; color: #ffffff; line-height: 1.3;">1,174건의 복붙 리뷰</h3>
+        <p style="margin: 0 0 14px; font-size: 14px; color: #b3b3b3; text-wrap: pretty;">같은 문장이 여러 리뷰에 그대로 반복되는 사례를 1차로 탐지했습니다. 한 계정은 완전히 다른 브랜드 7개 상품에 같은 문구("단종 절대 금지!")를 복사해 붙였습니다(평점은 1점부터 5점까지 오갔습니다).</p>
+        <p style="margin: 0; font-size: 14px; color: #b3b3b3; text-wrap: pretty;">지금은 내용 중복 탐지(규칙 기반)로 잡아내고, 실제 서비스에서는 LLM으로 협찬·도배 의심 리뷰를 더 정교하게 걸러낼 계획입니다.</p>
+      </article>
+
+      <article style="background: #181818; border-radius: 8px; padding: 28px;">
+        <span style="display: block; margin-bottom: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">03 / SQL 무결성 검증</span>
+        <h3 style="margin: 0 0 12px; font-size: 19px; font-weight: 700; color: #ffffff; line-height: 1.3;">10,883건 전수 검사</h3>
+        <p style="margin: 0 0 16px; font-size: 14px; color: #b3b3b3;">SQLite에 적재한 뒤 SQL로 null 값과 형식 이상을 전수 검사했습니다.</p>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-family: 'IBM Plex Mono', monospace; font-size: 13px;">
+          <span style="display: flex; justify-content: space-between; color: #cbcbcb;">평점 NULL / 1~5 범위 밖<span style="color: #1ed760;">0건</span></span>
+          <span style="display: flex; justify-content: space-between; color: #cbcbcb;">본문·작성자 빈 값<span style="color: #1ed760;">0건</span></span>
+          <span style="display: flex; justify-content: space-between; color: #cbcbcb;">날짜 형식(YYYY.MM.DD) 이상<span style="color: #1ed760;">0건</span></span>
+          <span style="display: flex; justify-content: space-between; color: #cbcbcb;">중복 행<span style="color: #1ed760;">0건</span></span>
+        </div>
+      </article>
+
+      <article style="background: #181818; border-radius: 8px; padding: 28px;">
+        <span style="display: block; margin-bottom: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">04 / 리뉴얼 언급 리뷰 감성 변화</span>
+        <h3 style="margin: 0 0 16px; font-size: 19px; font-weight: 700; color: #ffffff; line-height: 1.3;">"리뉴얼" 키워드가 있는 리뷰만 따로 보면</h3>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+          <div style="background: #1f1f1f; border-radius: 6px; padding: 16px;">
+            <span style="display: block; font-size: 12px; color: #b3b3b3;">전체 리뷰</span>
+            <span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 26px; color: #ffffff;">4.41</span>
+            <span style="font-size: 13px; color: #b3b3b3;">부정 비율 11.1%</span>
+          </div>
+          <div style="background: #1f1f1f; border-radius: 6px; padding: 16px;">
+            <span style="display: block; font-size: 12px; color: #b3b3b3;">"리뉴얼" 23건</span>
+            <span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 26px; color: #f3727f;">3.48</span>
+            <span style="font-size: 13px; color: #f3727f;">부정 비율 34.8%</span>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #b3b3b3; text-wrap: pretty;">에스트라 아토베리어365 수딩크림(9위) 사례. 재출시 이후 호불호가 갈리고 있다는 신호를 리뷰 키워드만으로 잡아냈고, 체험 페이지의 "리뉴얼 전후 비교" 기능으로 바로 확인할 수 있습니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="devlog" style="padding: 76px 0;">
+    <p style="margin: 0 0 14px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 2px; color: #1ed760; text-transform: uppercase;">BUILD LOG / TRIAL &amp; ERROR</p>
+    <h2 style="margin: 0 0 44px; font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; color: #ffffff; letter-spacing: -0.03em;">만들면서 부딪힌 것들.</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px;">
+      <article style="grid-column: 1 / -1; background: #181818; border-radius: 8px; padding: 30px;">
+        <span style="display: inline-block; margin-bottom: 12px; background: #1f1f1f; color: #ffa42b; border-radius: 2px; padding: 4px 10px; font-size: 10.5px; font-weight: 600; letter-spacing: 1.4px;">ISSUE</span>
+        <h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #ffffff; line-height: 1.3;">LLM 응답 속도</h3>
+        <p style="margin: 0 0 20px; font-size: 14px; color: #b3b3b3;">처음엔 질문 하나에 평균 60초가 걸렸습니다. 지금은 20초대까지 줄였고, 계속 줄이는 중입니다.</p>
+
+        <div style="border-radius: 6px; overflow: hidden; margin-bottom: 18px;">
+          <div style="display: grid; grid-template-columns: 1.6fr 1.2fr 0.9fr; gap: 12px; background: #252525; padding: 14px 18px; font-size: 13px; font-weight: 700; color: #ffffff;">
+            <span>시점</span><span>평균 응답시간</span><span>비고</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1.6fr 1.2fr 0.9fr; gap: 12px; background: #1f1f1f; padding: 14px 18px; font-size: 14px; color: #cbcbcb; border-top: 1px solid #252525;">
+            <span>최초 (reasoning_effort=high, 앞 40건 고정)</span><span style="font-weight: 700; color: #ffffff;">~60.6초</span><span style="color: #b3b3b3;">시작점</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1.6fr 1.2fr 0.9fr; gap: 12px; background: #1f1f1f; padding: 14px 18px; font-size: 14px; color: #cbcbcb; border-top: 1px solid #252525;">
+            <span>reasoning_effort → low 변경 후</span><span style="font-weight: 700; color: #ffffff;">~45.0초</span><span style="color: #b3b3b3;">1차 개선</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1.6fr 1.2fr 0.9fr; gap: 12px; background: #1f1f1f; padding: 14px 18px; font-size: 14px; color: #cbcbcb; border-top: 1px solid #252525;">
+            <span>+ 질문 관련도 기반 리뷰 선택 적용 후</span><span style="font-weight: 700; color: #1ed760;">~21.4초 (동시 부하 테스트 기준)</span><span style="color: #b3b3b3;">2차 개선</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1.6fr 1.2fr 0.9fr; gap: 12px; background: #1f1f1f; padding: 14px 18px; font-size: 14px; color: #cbcbcb; border-top: 1px solid #252525;">
+            <span>위 상태에서 단독으로(동시성 없이) 재확인</span><span style="font-weight: 700; color: #1ed760;">~14~32초</span><span style="color: #b3b3b3;">실사용에 가장 가까운 수치</span>
+          </div>
+        </div>
+
+        <p style="margin: 0 0 18px; background: #1f1f1f; border-left: 3px solid #1ed760; border-radius: 0 6px 6px 0; padding: 16px 18px; font-size: 14px; font-weight: 700; color: #ffffff;">결론: 처음 대비 평균 약 1/3 수준(60초 → 20초대)으로 줄었습니다.</p>
+
+        <p style="margin: 0 0 12px; font-size: 14px; color: #b3b3b3; text-wrap: pretty;">다만 "LLM이 꼭 필요한 자연어 질문"은 여전히 순간적으로 답이 나오지 않고, 대략 15~30초 정도는 기다려야 합니다. 이건 근본적으로:</p>
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px;">
+          <p style="margin: 0; font-size: 14px; color: #b3b3b3; text-wrap: pretty;">· 규칙 기반 질문(랭킹/비교/키워드 분석 등)은 네트워크 호출 자체가 없어서 <strong style="color: #1ed760;">0초에 즉답</strong></p>
+          <p style="margin: 0; font-size: 14px; color: #b3b3b3; text-wrap: pretty;">· 반면 진짜 LLM 종합 추론이 필요한 질문은 Upstage 서버에 요청을 보내고 응답을 기다려야 하는 구조라, 아무리 최적화해도 "즉시"는 어렵고 <strong style="color: #ffffff;">10초 후반~30초대</strong>가 현재 구조에서의 현실적인 하한선입니다. 가끔 답변이 길게 생성되면 30초를 넘기는 경우도 있습니다.</p>
+        </div>
+
+        <p style="margin: 0 0 12px; font-size: 14px; color: #b3b3b3;">더 줄이려면 다음 단계를 검토하고 있습니다:</p>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <p style="margin: 0; font-size: 14px; color: #b3b3b3; text-wrap: pretty;">1. 리뷰 컨텍스트를 더 줄이기 (지금 40건 → 20건, 지난번엔 보류했던 옵션)</p>
+          <p style="margin: 0; font-size: 14px; color: #b3b3b3; text-wrap: pretty;">2. 스트리밍 응답으로 바꿔서 체감 대기시간 줄이기 (완료까지 걸리는 시간은 비슷해도 텍스트가 실시간으로 나오기 시작)</p>
+        </div>
+      </article>
+      <article style="background: #181818; border-radius: 8px; padding: 26px;">
+        <span style="display: inline-block; margin-bottom: 12px; background: #1f1f1f; color: #ffa42b; border-radius: 2px; padding: 4px 10px; font-size: 10.5px; font-weight: 600; letter-spacing: 1.4px;">ISSUE</span>
+        <h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700; color: #ffffff; line-height: 1.3;">크롤링 안정성</h3>
+        <p style="margin: 0; font-size: 14px; color: #b3b3b3; text-wrap: pretty;">크롤링 자체가 시간이 정말 오래 걸리고, 종종 실패합니다. 다른 제품군으로 확장하고 싶은데 이 부분 때문에 쉽지 않습니다.</p>
+      </article>
+      <article style="background: #181818; border-radius: 8px; padding: 26px;">
+        <span style="display: inline-block; margin-bottom: 12px; background: #1f1f1f; color: #ffa42b; border-radius: 2px; padding: 4px 10px; font-size: 10.5px; font-weight: 600; letter-spacing: 1.4px;">ISSUE</span>
+        <h3 style="margin: 0 0 8px; font-size: 18px; font-weight: 700; color: #ffffff; line-height: 1.3;">가끔 나는 오류</h3>
+        <p style="margin: 0; font-size: 14px; color: #b3b3b3; text-wrap: pretty;">가끔 답변이 아예 나오지 않고 오류가 나는 경우가 있습니다. 원인을 파악하려고 하는 중입니다.</p>
+      </article>
+    </div>
+  </section>
+
+  <footer style="padding: 44px 0 72px; border-top: 1px solid #4d4d4d; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap;">
+    <div>
+      <p style="margin: 0 0 8px; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 1.4px; color: #b3b3b3;">UNOFFICIAL RESEARCH PROJECT</p>
+      <p style="margin: 0 0 14px; font-size: 13px; color: #b3b3b3; max-width: 520px;">개인·비상업적 연구를 위한 비공식 프로젝트이며, 올리브영과 제휴·후원·협업 관계가 없습니다.</p>
+      <p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7c7c7c; letter-spacing: 1.4px;">SUMMERCAMP · SOLO PROJECT · 2026</p>
+    </div>
+    <a href="#top" class="outline-pill" style="border: 1px solid #7c7c7c; border-radius: 9999px; padding: 10px 20px; font-size: 14px; font-weight: 700; color: #ffffff;">맨 위로 ↑</a>
+  </footer>
+</div>
+</div>
+
+
+
+</body></html>

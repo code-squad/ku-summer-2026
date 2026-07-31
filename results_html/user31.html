@@ -1,0 +1,998 @@
+<html><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SNS UGC Auto-Curation Platform — Overview</title>
+<style>
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --border: #dbdbdb;
+  --text: #1c1c1c;
+  --text-soft: #737373;
+  --text-softer: #a3a3a3;
+  --accent: #3d5afe;
+  --accent-strong: #2a3eb1;
+  --accent-soft: #eaedff;
+  --on-accent: #ffffff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0a0a;
+    --surface: #161616;
+    --border: #2a2a2a;
+    --text: #f2f2f2;
+    --text-soft: #a3a3a3;
+    --text-softer: #737373;
+    --accent: #6d80ff;
+    --accent-strong: #b7c2ff;
+    --accent-soft: #1c2250;
+    --on-accent: #ffffff;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0a0a; --surface: #161616; --border: #2a2a2a; --text: #f2f2f2;
+  --text-soft: #a3a3a3; --text-softer: #737373; --accent: #6d80ff;
+  --accent-strong: #b7c2ff; --accent-soft: #1c2250; --on-accent: #ffffff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+:root[data-theme="light"] {
+  --bg: #fafafa; --surface: #ffffff; --border: #dbdbdb; --text: #1c1c1c;
+  --text-soft: #737373; --text-softer: #a3a3a3; --accent: #3d5afe;
+  --accent-strong: #2a3eb1; --accent-soft: #eaedff; --on-accent: #ffffff;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+html, body { margin: 0; overflow-x: clip; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+a:focus-visible, .post-close:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.wide { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.prose { max-width: 900px; }
+
+/* ---------- top nav ---------- */
+
+.topnav {
+  position: sticky; top: 0; z-index: 40;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.topnav-inner {
+  max-width: 1080px; margin: 0 auto; padding: 0 24px;
+  display: flex; align-items: center; gap: 28px; min-height: 76px;
+}
+.topnav-brand { flex-shrink: 0; display: flex; align-items: center; }
+.topnav-brand img { height: 24px; width: auto; display: block; }
+.topnav-links {
+  display: flex; justify-content: center; gap: 18px; overflow-x: auto; scrollbar-width: none;
+  flex: 1; min-width: 0; padding: 8px 2px;
+}
+.topnav-links::-webkit-scrollbar { display: none; }
+.topnav-links a {
+  display: flex; flex-direction: column; align-items: center; gap: 4px;
+  text-decoration: none; flex-shrink: 0; width: 52px;
+}
+.topnav-links .hl-circle {
+  width: 40px; height: 40px; border-radius: 50%;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4) border-box;
+  border: 2px solid transparent;
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.topnav-links a:hover .hl-circle { transform: translateY(-2px); filter: saturate(1.3); }
+.topnav-links a span:last-child { font-size: 10px; font-weight: 600; color: var(--text-soft); text-align: center; white-space: nowrap; }
+.topnav-social { display: flex; align-items: center; gap: 14px; flex-shrink: 0; color: var(--text-soft); }
+.topnav-social svg { width: 20px; height: 20px; display: block; }
+
+/* ---------- hero ---------- */
+
+.hero { padding-top: 72px; padding-bottom: 48px; }
+.hero-top { display: flex; justify-content: flex-start; align-items: center; gap: 40px; flex-wrap: wrap; }
+.hero-text { min-width: 0; }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent-strong); margin-bottom: 12px;
+}
+.hero h1 {
+  font-size: clamp(30px, 5vw, 46px); font-weight: 800; letter-spacing: -0.02em;
+  line-height: 1.15; margin: 0 0 18px; max-width: 620px;
+}
+.hero-sub {
+  font-size: 16.5px; color: var(--text-soft); max-width: 560px; margin: 0; line-height: 1.6;
+}
+.hero-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; flex-shrink: 0; }
+.btn-primary {
+  display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+  padding: 18px 36px; background: var(--accent); color: var(--on-accent);
+  border-radius: 100px; text-decoration: none; text-align: center;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 35%, transparent);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+.btn-primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.btn-primary:active { filter: brightness(0.95); transform: translateY(0); }
+.btn-primary .cta-main { font-size: 16px; font-weight: 700; letter-spacing: 0.03em; }
+.btn-primary .cta-sub { font-size: 13px; font-weight: 500; opacity: 0.9; }
+
+.results-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+.results-text { flex: 1 1 auto; min-width: 0; }
+.results-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--border); border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden; flex-shrink: 0;
+}
+.stat-mini { background: var(--surface); padding: 16px 26px; text-align: center; }
+.stat-mini b { display: block; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.stat-mini span { font-size: 11.5px; color: var(--text-soft); white-space: nowrap; }
+
+/* ---------- sections (PRD narrative) ---------- */
+
+section.block { padding: 56px 0; border-top: 1px solid var(--border); scroll-margin-top: 72px; }
+section.block:first-of-type { border-top: 1px solid var(--border); }
+.info-eyebrow {
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent-strong); margin-bottom: 10px;
+}
+.block h2 { font-size: 26px; font-weight: 800; margin: 0 0 14px; letter-spacing: -0.01em; max-width: 900px; }
+.block .body-text { font-size: 15px; line-height: 1.7; color: var(--text-soft); margin: 0; }
+
+.filter-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.filter-col {
+  padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+}
+.filter-col .filter-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-strong); margin-bottom: 8px; }
+.filter-col h3 { font-size: 16px; margin: 0 0 8px; font-weight: 700; }
+.filter-col p { font-size: 13.5px; line-height: 1.6; margin: 0 0 12px; color: var(--text-soft); }
+.pill { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 100px; }
+.pill-outline { border: 1px solid var(--accent); color: var(--accent-strong); }
+.pill-solid { background: var(--accent); color: var(--on-accent); }
+
+.approach-note {
+  margin: 20px 0 0; padding: 14px 18px; background: var(--accent-soft); border-radius: 12px;
+  font-size: 13.5px; line-height: 1.6; color: var(--text); max-width: 720px;
+}
+
+.principle-block {
+  margin-top: 20px; padding: 20px 24px; background: var(--accent); color: var(--on-accent);
+  border-radius: 14px;
+}
+.principle-block .title { font-size: 15.5px; font-weight: 700; margin-bottom: 8px; }
+.principle-block p { margin: 0; font-size: 13.5px; line-height: 1.6; }
+
+.scope-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.scope-col { padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.scope-col .label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; color: var(--accent-strong); }
+.scope-col.out .label { color: var(--text-softer); }
+.scope-col ul { list-style: none; margin: 0; padding: 0; }
+.scope-col li { padding: 8px 0; font-size: 13.5px; border-top: 1px solid var(--border); }
+.scope-col li:first-child { border-top: none; }
+.scope-col.out li { color: var(--text-soft); }
+
+.table-wrap { overflow-x: auto; margin-top: 24px; }
+.table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.table th {
+  text-align: left; font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--text-softer); padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.table td { padding: 11px 12px; border-bottom: 1px solid var(--border); }
+.table td.strong { font-weight: 600; }
+.table td.choice { color: var(--accent-strong); font-weight: 600; white-space: nowrap; }
+
+.timeline { margin-top: 24px; max-width: 640px; }
+.day { display: grid; grid-template-columns: 68px 1fr; gap: 14px; padding: 10px 0; font-size: 13.5px; align-items: baseline; border-top: 1px solid var(--border); }
+.day:first-child { border-top: none; }
+.day .num { color: var(--accent-strong); font-weight: 700; font-size: 11.5px; letter-spacing: 0.06em; }
+
+.dod { list-style: none; margin: 24px 0 0; padding: 0; max-width: 720px; }
+.dod li {
+  display: flex; gap: 12px; align-items: flex-start; padding: 12px 0;
+  border-top: 1px solid var(--border); font-size: 13.5px; line-height: 1.55;
+}
+.dod li:first-child { border-top: none; }
+.dod .mark { flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; margin-top: 1px; }
+.dod li.done .mark { background: var(--accent); color: var(--on-accent); }
+.dod li.pending .mark { border: 1.5px solid var(--border); color: var(--text-softer); }
+.dod li.pending { color: var(--text-soft); }
+
+/* ---------- results grid ---------- */
+
+.results-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 24px; }
+.feed-item {
+  position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden;
+  background: var(--border); text-decoration: none; border-radius: 6px;
+}
+.feed-item img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 0.35s ease;
+}
+.feed-item:hover img { transform: scale(1.06); }
+.feed-theme {
+  position: absolute; left: 8px; bottom: 8px;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em;
+  color: #fff; background: rgba(0, 0, 0, 0.55); backdrop-filter: blur(2px);
+  padding: 3px 8px; border-radius: 100px;
+}
+.feed-overlay {
+  position: absolute; inset: 0; opacity: 0; transition: opacity 0.15s ease;
+  background: rgba(0, 0, 0, 0.32);
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 13px; font-weight: 700;
+}
+.feed-item:hover .feed-overlay { opacity: 1; }
+
+.feed-caption { margin: 18px 0 0; font-size: 13px; color: var(--text-softer); max-width: 640px; }
+
+@media (max-width: 720px) {
+  .filter-pair, .scope-pair { grid-template-columns: 1fr; }
+  .results-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- post detail modal (css-only, :target) ---------- */
+
+.post-modal {
+  display: none; position: fixed; inset: 0; z-index: 50;
+  align-items: center; justify-content: center; padding: 24px;
+}
+.post-modal:target { display: flex; }
+.post-modal-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.78); }
+.post-card {
+  position: relative; z-index: 1; width: min(520px, 100%);
+  background: var(--surface); border-radius: 16px; overflow: hidden;
+  box-shadow: var(--shadow); display: flex; flex-direction: column;
+  max-height: min(88vh, 720px);
+}
+.post-card img { width: 100%; display: block; object-fit: cover; max-height: 60vh; }
+.post-close {
+  position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.5); color: #fff; text-decoration: none;
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.post-close:hover { background: rgba(0, 0, 0, 0.7); }
+.post-meta { padding: 16px 18px 18px; overflow-y: auto; }
+.post-meta-top { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.post-theme-tag {
+  font-size: 12.5px; font-weight: 700; color: var(--accent-strong);
+  background: var(--accent-soft); padding: 4px 11px; border-radius: 100px;
+}
+.post-confidence { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+.post-reason { margin: 0; font-size: 14.5px; line-height: 1.55; }
+.post-reason::before { content: "\201C"; }
+.post-reason::after { content: "\201D"; }
+
+footer { padding: 32px 0 64px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 11.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-softer); }
+
+/* ---------- mobile (pre-redesign) layout ---------- */
+
+.mobile-only { display: none; }
+
+@media (max-width: 680px) {
+  .desktop-only { display: none; }
+  .mobile-only { display: block; }
+}
+
+.mobile-shell { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+
+.mobile-only .profile { display: flex; gap: 20px; align-items: center; padding-bottom: 24px; }
+.mobile-only .avatar-ring {
+  flex-shrink: 0; width: 84px; height: 84px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 0%, #b3c1ff 50%, var(--accent-strong) 100%);
+  padding: 3px;
+}
+.mobile-only .avatar {
+  width: 100%; height: 100%; border-radius: 50%;
+  background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 15px; letter-spacing: 0.02em; color: var(--accent-strong);
+  border: 3px solid var(--bg);
+}
+.mobile-only .profile-main { min-width: 0; flex: 1; }
+.mobile-only .handle-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.mobile-only .handle { font-size: 18px; font-weight: 600; }
+.mobile-only .badge-done {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+  color: var(--accent-strong); background: var(--accent-soft);
+  padding: 3px 10px; border-radius: 100px;
+}
+.mobile-only .stats-row { display: flex; gap: 22px; margin-bottom: 4px; }
+.mobile-only .stat { display: flex; flex-direction: column; }
+.mobile-only .stat b { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.mobile-only .stat span { font-size: 12.5px; color: var(--text-soft); }
+.mobile-only .bio { margin-top: 14px; }
+.mobile-only .bio-title { margin: 0 0 4px; font-size: 14px; font-weight: 600; }
+.mobile-only .bio-cta {
+  display: inline-flex; flex-direction: column; align-items: center;
+  gap: 2px; margin-top: 6px; padding: 10px 24px;
+  background: var(--accent); color: var(--on-accent);
+  border-radius: 100px; text-decoration: none; text-align: center;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.mobile-only .bio-cta .cta-main { font-size: 12.5px; font-weight: 700; letter-spacing: 0.05em; }
+.mobile-only .bio-cta .cta-sub { font-size: 11px; font-weight: 500; opacity: 0.9; }
+
+@media (max-width: 480px) {
+  .mobile-only .profile { flex-direction: column; align-items: flex-start; gap: 14px; }
+}
+
+.mobile-only .highlights {
+  display: flex; gap: 18px; overflow-x: auto; padding: 4px 2px 20px;
+  border-bottom: 1px solid var(--border); margin-bottom: 20px;
+  scrollbar-width: none;
+}
+.mobile-only .highlights::-webkit-scrollbar { display: none; }
+.mobile-only .highlight {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  text-decoration: none; flex-shrink: 0; width: 60px;
+}
+.mobile-only .highlight .hl-circle {
+  width: 56px; height: 56px; border-radius: 50%;
+  background:
+    linear-gradient(var(--surface), var(--surface)) padding-box,
+    linear-gradient(135deg, #f58529, #dd2a7b, #8134af, #515bd4) border-box;
+  border: 2.5px solid transparent;
+  display: flex; align-items: center; justify-content: center; font-size: 22px;
+  transition: transform 0.15s ease;
+}
+.mobile-only .highlight:hover .hl-circle { transform: translateY(-2px); }
+.mobile-only .highlight span:last-child { font-size: 11.5px; color: var(--text-soft); text-align: center; }
+
+.mobile-only .tabs input[type="radio"] { position: absolute; opacity: 0; width: 0; height: 0; pointer-events: none; }
+.mobile-only .tab-labels { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.mobile-only .tab-labels label {
+  flex: 1; text-align: center; padding: 12px 0 11px; cursor: pointer;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--text-softer); border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+#mtab-feed:checked ~ .tab-labels label[for="mtab-feed"],
+#mtab-info:checked ~ .tab-labels label[for="mtab-info"] {
+  color: var(--text); border-bottom-color: var(--accent);
+}
+.mobile-only .mpanel { display: none; }
+#mtab-feed:checked ~ .mpanel-feed { display: block; }
+#mtab-info:checked ~ .mpanel-info { display: block; }
+
+.mobile-only .feed-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.mobile-only .feed-caption { margin: 14px 2px 0; font-size: 12.5px; color: var(--text-softer); text-align: center; }
+
+.mobile-only .info-card { padding: 22px 0; border-bottom: 1px solid var(--border); scroll-margin-top: 16px; }
+.mobile-only .info-card:last-child { border-bottom: none; }
+.mobile-only .info-card h2 { font-size: 20px; font-weight: 700; margin: 0 0 10px; letter-spacing: -0.01em; }
+.mobile-only .info-card .body-text { font-size: 14.5px; line-height: 1.65; color: var(--text-soft); margin: 0; }
+</style>
+
+</head><body><div class="desktop-only">
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="topnav-brand" href="#"><img src="logo.png" alt="UGCuration"></a>
+    <div class="topnav-links">
+      <a href="#problem"><span class="hl-circle">🤔</span><span>Problem</span></a>
+      <a href="#approach"><span class="hl-circle">🔍</span><span>Approach</span></a>
+      <a href="#results"><span class="hl-circle">📸</span><span>Results</span></a>
+      <a href="#principle"><span class="hl-circle">🧩</span><span>Principle</span></a>
+      <a href="#scope"><span class="hl-circle">📐</span><span>Scope</span></a>
+      <a href="#stack"><span class="hl-circle">🛠</span><span>Stack</span></a>
+      <a href="#timeline"><span class="hl-circle">🗓</span><span>Timeline</span></a>
+      <a href="#done"><span class="hl-circle">✅</span><span>Status</span></a>
+    </div>
+    <div class="topnav-social" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.75 2h2.63a4.83 4.83 0 0 0 4.6 4.72v2.66a7.5 7.5 0 0 1-4.6-1.57v6.6a5.62 5.62 0 1 1-4.85-5.57v2.7a2.94 2.94 0 1 0 2.22 2.85V2z"></path></svg>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wide">
+  <div class="hero-top">
+    <div class="hero-text">
+      <span class="hero-eyebrow">✓ Demo Complete</span>
+      <h1>SNS UGC Auto-Curation Platform</h1>
+      <p class="hero-sub">Collects UGC via Instagram hashtags and uses Claude Vision to judge theme match, confidence, and reasoning.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn-primary" href="ucgcuration.html">
+        <span class="cta-main">TRY YOUR CURATION →</span>
+        <span class="cta-sub">나만의 큐레이션을 시작해보세요!</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wide">
+
+  <section class="block" id="problem">
+    <div class="prose">
+      <div class="info-eyebrow">Problem</div>
+      <h2>Finding the right customer photos shouldn't take a person all day</h2>
+      <p class="body-text">
+        Brand mentions show up everywhere — a moody night shot, a photo zoomed in 100x, even someone's pet.
+        Right now, finding the good ones means scrolling through hashtags and eyeballing every single photo by hand.
+        It's slow, and worse, no two people judge a photo the same way — so the results never feel consistent.
+      </p>
+    </div>
+  </section>
+
+  <section class="block" id="approach">
+    <div class="info-eyebrow">Approach</div>
+    <h2>Two simple steps do the work</h2>
+    <div class="filter-pair">
+      <div class="filter-col">
+        <div class="filter-label">Step 1 · Collect</div>
+        <h3>Cast a wide net first</h3>
+        <p>Every post under the brand's hashtags gets pulled in through Instagram's API. No judgment yet — just gathering candidates.</p>
+        <span class="pill pill-outline">hashtag search → top_media</span>
+      </div>
+      <div class="filter-col">
+        <div class="filter-label">Step 2 · Judge</div>
+        <h3>Then let Vision decide</h3>
+        <p>Each photo goes to Claude alongside the theme it's supposed to match. It comes back with a verdict, a confidence score, and a plain-language reason why.</p>
+        <span class="pill pill-solid">claude-haiku-4-5 · structured output</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="results">
+    <div class="results-head">
+      <div class="results-text">
+        <div class="info-eyebrow">Results</div>
+        <h2>9 real results, straight from the pipeline</h2>
+        <p class="body-text prose">This isn't a mockup — it's actual output. Click any photo to see exactly why it matched.</p>
+      </div>
+      <div class="results-stats">
+        <div class="stat-mini"><b>22</b><span>Collected</span></div>
+        <div class="stat-mini"><b>4</b><span>Themes</span></div>
+        <div class="stat-mini"><b>88%</b><span>Avg. Confidence</span></div>
+      </div>
+    </div>
+    <div class="results-grid">
+      <a class="feed-item" href="#post-ugc12">
+        <img src="data/sample_images/ugc-12.jpg" alt="A full English breakfast plate with baked beans, bacon, and eggs">
+        <span class="feed-theme">Food</span>
+        <span class="feed-overlay">98% confidence</span>
+      </a>
+      <a class="feed-item" href="#post-ugc05">
+        <img src="data/sample_images/ugc-05.jpg" alt="A dramatic natural landscape of snow-capped peaks lit pink by sunset">
+        <span class="feed-theme">Nature</span>
+        <span class="feed-overlay">95% confidence</span>
+      </a>
+      <a class="feed-item" href="#post-dah">
+        <img src="data/sample_images/Dah_gqUE6xc.jpg" alt="A minimal, sculptural composition of a spiral concrete staircase">
+        <span class="feed-theme">Modern</span>
+        <span class="feed-overlay">93% confidence</span>
+      </a>
+      <a class="feed-item" href="#post-ugc13">
+        <img src="data/sample_images/ugc-13.jpg" alt="A night shot contrasting a lit-up city and bell tower under a deep dark sky">
+        <span class="feed-theme">Nightography</span>
+        <span class="feed-overlay">93% confidence</span>
+      </a>
+      <a class="feed-item" href="#post-ugc10">
+        <img src="data/sample_images/ugc-10.jpg" alt="A cafe table shot with latte art coffee and pastries">
+        <span class="feed-theme">Food</span>
+        <span class="feed-overlay">98% confidence</span>
+      </a>
+      <a class="feed-item" href="#post-dz98">
+        <img src="data/sample_images/DZ98W9bE8Nk.jpg" alt="A natural landscape blending a sunset sky with palm tree silhouettes">
+        <span class="feed-theme">Nature</span>
+        <span class="feed-overlay">90% confidence</span>
+      </a>
+      <a class="feed-item" href="#post-dac1">
+        <img src="data/sample_images/Dac17GCkzk_.jpg" alt="A minimal, geometric upward view of a glass-and-steel high-rise">
+        <span class="feed-theme">Modern</span>
+        <span class="feed-overlay">88% confidence</span>
+      </a>
+      <a class="feed-item" href="#post-ugc04">
+        <img src="data/sample_images/ugc-04.jpg" alt="A vivid food shot of colorful macarons filling a display case">
+        <span class="feed-theme">Food</span>
+        <span class="feed-overlay">97% confidence</span>
+      </a>
+      <a class="feed-item" href="#post-ugc08">
+        <img src="data/sample_images/ugc-08.jpg" alt="A natural landscape of a cloud sea and deep sky seen through a plane window">
+        <span class="feed-theme">Nature</span>
+        <span class="feed-overlay">88% confidence</span>
+      </a>
+    </div>
+    <p class="feed-caption">9 of 22 real results classified by Claude Vision — see the full set on the dashboard, sorted by theme and confidence.</p>
+  </section>
+
+  <section class="block" id="principle">
+    <div class="prose">
+      <div class="info-eyebrow">Principle</div>
+      <h2>One blocked API shouldn't stall the whole demo</h2>
+      <p class="body-text">
+        Instagram's App Review can take weeks to clear. So collecting and judging were built to run
+        independently — even when the real API integration is delayed, the AI classification and
+        dashboard still work end to end with a fallback set of photos.
+      </p>
+    </div>
+    <div class="principle-block">
+      <div class="title">What actually happened</div>
+      <p>
+        Rather than wait on Instagram's approval, this version proved out the classification pipeline
+        and dashboard first, using 22 photos collected by hand — not a nice idea left on paper,
+        but the actual path taken once the schedule got tight.
+      </p>
+    </div>
+  </section>
+
+  <section class="block" id="scope">
+    <div class="info-eyebrow">Scope</div>
+    <h2>What this demo covers — and what it doesn't</h2>
+    <div class="scope-pair">
+      <div class="scope-col in">
+        <div class="label">In scope</div>
+        <ul>
+          <li>Automatic collection of public hashtag posts (within the 30/week limit)</li>
+          <li>Automatic theme match, confidence score, and reasoning</li>
+          <li>Dashboard with theme filters and confidence sorting</li>
+          <li>Weekly automated scheduler run</li>
+          <li>Live demo deployment</li>
+        </ul>
+      </div>
+      <div class="scope-col out">
+        <div class="label">Out of scope</div>
+        <ul>
+          <li>Large-scale real-time collection or monitoring</li>
+          <li>Sign-up, login, multi-user support</li>
+          <li>Monetization or real brand contract integration</li>
+          <li>Native mobile app</li>
+          <li>Aesthetic quality scoring (composition, resolution, etc.)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="risk">
+    <div class="info-eyebrow">Risk</div>
+    <h2>The risks, thought through ahead of time</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th style="width: 34%;">Risk</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td class="strong">App Review approval delay</td><td>Proceed in development mode without review first → fall back to self-collected sample images if still blocked</td></tr>
+          <tr><td class="strong">30 hashtags/week limit</td><td>Not an issue at demo scope — explicitly declared out of scope from the start</td></tr>
+          <tr><td class="strong">Scope broader than the 1-week timeline</td><td>Loosely couple collection and classification — a partial demo still works if one side is blocked</td></tr>
+          <tr><td class="strong">Vision classification accuracy shortfall</td><td>Reserve time for prompt tuning; switch Haiku → Sonnet if needed</td></tr>
+          <tr><td class="strong">Free deployment tier limits</td><td>Keep the frontend a minimal static deploy; measure and react after launch</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="stack">
+    <div class="info-eyebrow">Stack</div>
+    <h2>Simple tools, sized to the problem</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th style="width: 20%;">Area</th><th style="width: 28%;">Choice</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>Data collection</td><td class="choice">Instagram Graph API</td><td>Access public posts via Business Discovery</td></tr>
+          <tr><td>AI classification</td><td class="choice">claude-haiku-4-5</td><td>Image + theme prompt → structured JSON, switch to Sonnet if needed</td></tr>
+          <tr><td>Storage</td><td class="choice">JSON file</td><td>At this scale, a database costs more than it's worth</td></tr>
+          <tr><td>Backend</td><td class="choice">Python</td><td>Script-scale — no framework overhead needed</td></tr>
+          <tr><td>Frontend</td><td class="choice">Static HTML/CSS/JS</td><td>Deployable immediately, no build tooling</td></tr>
+          <tr><td>Scheduler</td><td class="choice">GitHub Actions cron</td><td>Free tier, runs automatically once a week</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="timeline">
+    <div class="info-eyebrow">Timeline</div>
+    <h2>Built in a week, one day at a time</h2>
+    <div class="timeline">
+      <div class="day"><span class="num">DAY 1</span><span class="desc">Test Instagram API auth, finalize theme config structure</span></div>
+      <div class="day"><span class="num">DAY 2</span><span class="desc">Hashtag collection script (with skip logic on API failure)</span></div>
+      <div class="day"><span class="num">DAY 3</span><span class="desc">Build the Claude Vision classification pipeline</span></div>
+      <div class="day"><span class="num">DAY 4</span><span class="desc">Wire up result storage and scheduler automation</span></div>
+      <div class="day"><span class="num">DAY 5</span><span class="desc">Dashboard UI (filters, grid view)</span></div>
+      <div class="day"><span class="num">DAY 6</span><span class="desc">Integration testing between dashboard and pipeline</span></div>
+      <div class="day"><span class="num">DAY 7</span><span class="desc">Deploy, fix bugs, write up README and portfolio</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="done">
+    <div class="info-eyebrow">Status</div>
+    <h2>Where things stand right now</h2>
+    <ul class="dod">
+      <li class="done"><span class="mark">✓</span><span>Finalized theme config and classified 22 sample images with Claude Vision (4 themes, 88% avg. confidence)</span></li>
+      <li class="done"><span class="mark">✓</span><span>Wrote the Instagram Graph API client and hashtag collection script (real token integration still pending)</span></li>
+      <li class="done"><span class="mark">✓</span><span>Result storage logic (curated_posts.json) plus a GitHub Actions weekly scheduler workflow</span></li>
+      <li class="done"><span class="mark">✓</span><span>Dashboard UI — theme filters, confidence sorting, grid layout, reasoning display</span></li>
+      <li class="pending"><span class="mark">–</span><span>Real Instagram Business account integration (needs personal verification, not started)</span></li>
+      <li class="pending"><span class="mark">–</span><span>Static deploy on Vercel/Netlify with a live URL</span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="wide">
+  <span>SNS UGC Curation</span>
+  <span>Built solo · real data from curated_posts.json</span>
+</footer>
+</div>
+
+<div class="mobile-only">
+<div class="mobile-shell">
+
+  <header class="profile">
+    <div class="avatar-ring"><div class="avatar">UGC</div></div>
+    <div class="profile-main">
+      <div class="handle-row">
+        <span class="handle">sns_ugc_curation</span>
+        <span class="badge-done">✓ Demo Complete</span>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><b>22</b><span>Collected</span></div>
+        <div class="stat"><b>4</b><span>Themes</span></div>
+        <div class="stat"><b>88%</b><span>Avg. Confidence</span></div>
+      </div>
+      <div class="bio">
+        <p class="bio-title">SNS UGC Auto-Curation Platform</p>
+        <a class="bio-cta" href="ucgcuration.html">
+          <span class="cta-main">TRY YOUR CURATION →</span>
+          <span class="cta-sub">나만의 큐레이션을 시작해보세요!</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="highlights" aria-label="Highlights">
+    <a class="highlight" href="#m-problem"><span class="hl-circle">🤔</span><span>Problem</span></a>
+    <a class="highlight" href="#m-approach"><span class="hl-circle">🔍</span><span>Approach</span></a>
+    <a class="highlight" href="#m-principle"><span class="hl-circle">🧩</span><span>Principle</span></a>
+    <a class="highlight" href="#m-scope"><span class="hl-circle">📐</span><span>Scope</span></a>
+    <a class="highlight" href="#m-stack"><span class="hl-circle">🛠</span><span>Stack</span></a>
+    <a class="highlight" href="#m-timeline"><span class="hl-circle">🗓</span><span>Timeline</span></a>
+    <a class="highlight" href="#m-done"><span class="hl-circle">✅</span><span>Status</span></a>
+  </nav>
+
+  <div class="tabs">
+    <input type="radio" name="mtab" id="mtab-feed" checked="" style="">
+    <input type="radio" name="mtab" id="mtab-info" style="">
+    <div class="tab-labels">
+      <label for="mtab-feed">⚏ Posts</label>
+      <label for="mtab-info">☰ Info</label>
+    </div>
+
+    <section class="mpanel mpanel-feed">
+      <div class="feed-grid">
+        <a class="feed-item" href="#post-ugc12">
+          <img src="data/sample_images/ugc-12.jpg" alt="A full English breakfast plate with baked beans, bacon, and eggs">
+          <span class="feed-theme">Food</span>
+          <span class="feed-overlay">98% confidence</span>
+        </a>
+        <a class="feed-item" href="#post-ugc05">
+          <img src="data/sample_images/ugc-05.jpg" alt="A dramatic natural landscape of snow-capped peaks lit pink by sunset">
+          <span class="feed-theme">Nature</span>
+          <span class="feed-overlay">95% confidence</span>
+        </a>
+        <a class="feed-item" href="#post-dah">
+          <img src="data/sample_images/Dah_gqUE6xc.jpg" alt="A minimal, sculptural composition of a spiral concrete staircase">
+          <span class="feed-theme">Modern</span>
+          <span class="feed-overlay">93% confidence</span>
+        </a>
+        <a class="feed-item" href="#post-ugc13">
+          <img src="data/sample_images/ugc-13.jpg" alt="A night shot contrasting a lit-up city and bell tower under a deep dark sky">
+          <span class="feed-theme">Nightography</span>
+          <span class="feed-overlay">93% confidence</span>
+        </a>
+        <a class="feed-item" href="#post-ugc10">
+          <img src="data/sample_images/ugc-10.jpg" alt="A cafe table shot with latte art coffee and pastries">
+          <span class="feed-theme">Food</span>
+          <span class="feed-overlay">98% confidence</span>
+        </a>
+        <a class="feed-item" href="#post-dz98">
+          <img src="data/sample_images/DZ98W9bE8Nk.jpg" alt="A natural landscape blending a sunset sky with palm tree silhouettes">
+          <span class="feed-theme">Nature</span>
+          <span class="feed-overlay">90% confidence</span>
+        </a>
+        <a class="feed-item" href="#post-dac1">
+          <img src="data/sample_images/Dac17GCkzk_.jpg" alt="A minimal, geometric upward view of a glass-and-steel high-rise">
+          <span class="feed-theme">Modern</span>
+          <span class="feed-overlay">88% confidence</span>
+        </a>
+        <a class="feed-item" href="#post-ugc04">
+          <img src="data/sample_images/ugc-04.jpg" alt="A vivid food shot of colorful macarons filling a display case">
+          <span class="feed-theme">Food</span>
+          <span class="feed-overlay">97% confidence</span>
+        </a>
+        <a class="feed-item" href="#post-ugc08">
+          <img src="data/sample_images/ugc-08.jpg" alt="A natural landscape of a cloud sea and deep sky seen through a plane window">
+          <span class="feed-theme">Nature</span>
+          <span class="feed-overlay">88% confidence</span>
+        </a>
+      </div>
+      <p class="feed-caption">9 of 22 real results classified by Claude Vision — see the full set on the dashboard, sorted by theme and confidence.</p>
+    </section>
+
+    <section class="mpanel mpanel-info">
+
+      <div class="info-card" id="m-problem">
+        <div class="info-eyebrow">Problem</div>
+        <h2>Why does a human have to pick these one by one?</h2>
+        <p class="body-text">
+          Finding brand UGC — night-mode shots taken on a Galaxy, 100x zoom photos, pet photos —
+          currently means someone has to search hashtags and eyeball every single photo.
+          It's slow, and worse, everyone judges differently, so the results aren't consistent.
+        </p>
+      </div>
+
+      <div class="info-card" id="m-approach">
+        <div class="info-eyebrow">Approach</div>
+        <h2>Run it through two filters</h2>
+        <div class="filter-pair">
+          <div class="filter-col">
+            <div class="filter-label">Filter 1 · Collect</div>
+            <h3>Gather candidates by hashtag</h3>
+            <p>Pull posts for configured hashtags via the Instagram Graph API. No judgment yet here — just cast a wide net for candidates.</p>
+            <span class="pill pill-outline">hashtag search → top_media</span>
+          </div>
+          <div class="filter-col">
+            <div class="filter-label">Filter 2 · Judge</div>
+            <h3>Vision judges the theme</h3>
+            <p>Pass the photo and theme description together, and it returns a structured verdict: match or not, a confidence score, and a one-line reason.</p>
+            <span class="pill pill-solid">claude-haiku-4-5 · structured output</span>
+          </div>
+        </div>
+        <p class="approach-note">
+          Across the real 22-photo result set, average confidence is 88% — by theme: Nightography 93%, Food 93%, Nature 81%, Modern 91%.
+          See it yourself on the dashboard, filterable by theme and sortable by confidence.
+        </p>
+      </div>
+
+      <div class="info-card" id="m-principle">
+        <div class="info-eyebrow">Principle</div>
+        <h2>Keep the demo alive even if the API is blocked</h2>
+        <p class="body-text">
+          Instagram App Review can take weeks to get approved. So collection (filter 1) and
+          judgment (filter 2) are loosely coupled — even if the API integration is delayed,
+          a fallback image set still lets the AI classification and dashboard run end to end.
+        </p>
+        <div class="principle-block">
+          <div class="title">The principle actually used</div>
+          <p>
+            Instead of waiting on the real Instagram integration, this version validated the
+            classification pipeline and dashboard with 22 self-collected sample images first —
+            not a principle left on paper, but the path actually taken when the schedule slipped.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-card" id="m-scope">
+        <div class="info-eyebrow">Scope</div>
+        <h2>What's in, what's out</h2>
+        <div class="scope-pair">
+          <div class="scope-col in">
+            <div class="label">In scope</div>
+            <ul>
+              <li>Automatic collection of public hashtag posts (within the 30/week limit)</li>
+              <li>Automatic theme match, confidence score, and reasoning</li>
+              <li>Dashboard with theme filters and confidence sorting</li>
+              <li>Weekly automated scheduler run</li>
+              <li>Live demo deployment</li>
+            </ul>
+          </div>
+          <div class="scope-col out">
+            <div class="label">Out of scope</div>
+            <ul>
+              <li>Large-scale real-time collection or monitoring</li>
+              <li>Sign-up, login, multi-user support</li>
+              <li>Monetization or real brand contract integration</li>
+              <li>Native mobile app</li>
+              <li>Aesthetic quality scoring (composition, resolution, etc.)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-card" id="m-risk">
+        <div class="info-eyebrow">Risk</div>
+        <h2>The blockers, written down in advance</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th style="width: 34%;">Risk</th><th>Mitigation</th></tr></thead>
+            <tbody>
+              <tr><td class="strong">App Review approval delay</td><td>Proceed in development mode without review first → fall back to self-collected sample images if still blocked</td></tr>
+              <tr><td class="strong">30 hashtags/week limit</td><td>Not an issue at demo scope — explicitly declared out of scope from the start</td></tr>
+              <tr><td class="strong">Scope broader than the 1-week timeline</td><td>Loosely couple collection and classification — a partial demo still works if one side is blocked</td></tr>
+              <tr><td class="strong">Vision classification accuracy shortfall</td><td>Reserve time for prompt tuning; switch Haiku → Sonnet if needed</td></tr>
+              <tr><td class="strong">Free deployment tier limits</td><td>Keep the frontend a minimal static deploy; measure and react after launch</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-card" id="m-stack">
+        <div class="info-eyebrow">Stack</div>
+        <h2>Small tools for a small problem</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th style="width: 20%;">Area</th><th style="width: 28%;">Choice</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Data collection</td><td class="choice">Instagram Graph API</td><td>Access public posts via Business Discovery</td></tr>
+              <tr><td>AI classification</td><td class="choice">claude-haiku-4-5</td><td>Image + theme prompt → structured JSON, switch to Sonnet if needed</td></tr>
+              <tr><td>Storage</td><td class="choice">JSON file</td><td>At this scale, a database costs more than it's worth</td></tr>
+              <tr><td>Backend</td><td class="choice">Python</td><td>Script-scale — no framework overhead needed</td></tr>
+              <tr><td>Frontend</td><td class="choice">Static HTML/CSS/JS</td><td>Deployable immediately, no build tooling</td></tr>
+              <tr><td>Scheduler</td><td class="choice">GitHub Actions cron</td><td>Free tier, runs automatically once a week</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="info-card" id="m-timeline">
+        <div class="info-eyebrow">Timeline</div>
+        <h2>7-day timeline</h2>
+        <div class="timeline">
+          <div class="day"><span class="num">DAY 1</span><span class="desc">Test Instagram API auth, finalize theme config structure</span></div>
+          <div class="day"><span class="num">DAY 2</span><span class="desc">Hashtag collection script (with skip logic on API failure)</span></div>
+          <div class="day"><span class="num">DAY 3</span><span class="desc">Build the Claude Vision classification pipeline</span></div>
+          <div class="day"><span class="num">DAY 4</span><span class="desc">Wire up result storage and scheduler automation</span></div>
+          <div class="day"><span class="num">DAY 5</span><span class="desc">Dashboard UI (filters, grid view)</span></div>
+          <div class="day"><span class="num">DAY 6</span><span class="desc">Integration testing between dashboard and pipeline</span></div>
+          <div class="day"><span class="num">DAY 7</span><span class="desc">Deploy, fix bugs, write up README and portfolio</span></div>
+        </div>
+      </div>
+
+      <div class="info-card" id="m-done">
+        <div class="info-eyebrow">Status</div>
+        <h2>What's done so far</h2>
+        <ul class="dod">
+          <li class="done"><span class="mark">✓</span><span>Finalized theme config and classified 22 sample images with Claude Vision (4 themes, 88% avg. confidence)</span></li>
+          <li class="done"><span class="mark">✓</span><span>Wrote the Instagram Graph API client and hashtag collection script (real token integration still pending)</span></li>
+          <li class="done"><span class="mark">✓</span><span>Result storage logic (curated_posts.json) plus a GitHub Actions weekly scheduler workflow</span></li>
+          <li class="done"><span class="mark">✓</span><span>Dashboard UI — theme filters, confidence sorting, grid layout, reasoning display</span></li>
+          <li class="pending"><span class="mark">–</span><span>Real Instagram Business account integration (needs personal verification, not started)</span></li>
+          <li class="pending"><span class="mark">–</span><span>Static deploy on Vercel/Netlify with a live URL</span></li>
+        </ul>
+      </div>
+
+    </section>
+  </div>
+
+  <footer>
+    <span>SNS UGC Curation</span>
+    <span>PRD-based overview · real data from curated_posts.json</span>
+  </footer>
+
+</div>
+</div>
+
+<script>
+  document.querySelectorAll('.mobile-only .highlight').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var id = link.getAttribute('href').slice(1);
+      var target = document.getElementById(id);
+      if (!target) return;
+      e.preventDefault();
+      document.getElementById('mtab-info').checked = true;
+      requestAnimationFrame(function () {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      history.replaceState(null, '', '#' + id);
+    });
+  });
+</script>
+
+<div class="post-modal" id="post-ugc12">
+  <a href="#" class="post-modal-backdrop" aria-label="Close"></a>
+  <div class="post-card">
+    <a href="#" class="post-close" aria-label="Close">✕</a>
+    <img src="data/sample_images/ugc-12.jpg" alt="">
+    <div class="post-meta">
+      <div class="post-meta-top"><span class="post-theme-tag">#Food</span><span class="post-confidence">98% confidence</span></div>
+      <p class="post-reason">A full English breakfast plate with baked beans, bacon, and eggs</p>
+    </div>
+  </div>
+</div>
+
+<div class="post-modal" id="post-ugc05">
+  <a href="#" class="post-modal-backdrop" aria-label="Close"></a>
+  <div class="post-card">
+    <a href="#" class="post-close" aria-label="Close">✕</a>
+    <img src="data/sample_images/ugc-05.jpg" alt="">
+    <div class="post-meta">
+      <div class="post-meta-top"><span class="post-theme-tag">#Nature</span><span class="post-confidence">95% confidence</span></div>
+      <p class="post-reason">A dramatic natural landscape of snow-capped peaks lit pink by sunset</p>
+    </div>
+  </div>
+</div>
+
+<div class="post-modal" id="post-dah">
+  <a href="#" class="post-modal-backdrop" aria-label="Close"></a>
+  <div class="post-card">
+    <a href="#" class="post-close" aria-label="Close">✕</a>
+    <img src="data/sample_images/Dah_gqUE6xc.jpg" alt="">
+    <div class="post-meta">
+      <div class="post-meta-top"><span class="post-theme-tag">#Modern</span><span class="post-confidence">93% confidence</span></div>
+      <p class="post-reason">A minimal, sculptural composition of a spiral concrete staircase</p>
+    </div>
+  </div>
+</div>
+
+<div class="post-modal" id="post-ugc13">
+  <a href="#" class="post-modal-backdrop" aria-label="Close"></a>
+  <div class="post-card">
+    <a href="#" class="post-close" aria-label="Close">✕</a>
+    <img src="data/sample_images/ugc-13.jpg" alt="">
+    <div class="post-meta">
+      <div class="post-meta-top"><span class="post-theme-tag">#Nightography</span><span class="post-confidence">93% confidence</span></div>
+      <p class="post-reason">A night shot contrasting a lit-up city and bell tower under a deep dark sky</p>
+    </div>
+  </div>
+</div>
+
+<div class="post-modal" id="post-ugc10">
+  <a href="#" class="post-modal-backdrop" aria-label="Close"></a>
+  <div class="post-card">
+    <a href="#" class="post-close" aria-label="Close">✕</a>
+    <img src="data/sample_images/ugc-10.jpg" alt="">
+    <div class="post-meta">
+      <div class="post-meta-top"><span class="post-theme-tag">#Food</span><span class="post-confidence">98% confidence</span></div>
+      <p class="post-reason">A cafe table shot with latte art coffee and pastries</p>
+    </div>
+  </div>
+</div>
+
+<div class="post-modal" id="post-dz98">
+  <a href="#" class="post-modal-backdrop" aria-label="Close"></a>
+  <div class="post-card">
+    <a href="#" class="post-close" aria-label="Close">✕</a>
+    <img src="data/sample_images/DZ98W9bE8Nk.jpg" alt="">
+    <div class="post-meta">
+      <div class="post-meta-top"><span class="post-theme-tag">#Nature</span><span class="post-confidence">90% confidence</span></div>
+      <p class="post-reason">A natural landscape blending a sunset sky with palm tree silhouettes</p>
+    </div>
+  </div>
+</div>
+
+<div class="post-modal" id="post-dac1">
+  <a href="#" class="post-modal-backdrop" aria-label="Close"></a>
+  <div class="post-card">
+    <a href="#" class="post-close" aria-label="Close">✕</a>
+    <img src="data/sample_images/Dac17GCkzk_.jpg" alt="">
+    <div class="post-meta">
+      <div class="post-meta-top"><span class="post-theme-tag">#Modern</span><span class="post-confidence">88% confidence</span></div>
+      <p class="post-reason">A minimal, geometric upward view of a glass-and-steel high-rise</p>
+    </div>
+  </div>
+</div>
+
+<div class="post-modal" id="post-ugc04">
+  <a href="#" class="post-modal-backdrop" aria-label="Close"></a>
+  <div class="post-card">
+    <a href="#" class="post-close" aria-label="Close">✕</a>
+    <img src="data/sample_images/ugc-04.jpg" alt="">
+    <div class="post-meta">
+      <div class="post-meta-top"><span class="post-theme-tag">#Food</span><span class="post-confidence">97% confidence</span></div>
+      <p class="post-reason">A vivid food shot of colorful macarons filling a display case</p>
+    </div>
+  </div>
+</div>
+
+<div class="post-modal" id="post-ugc08">
+  <a href="#" class="post-modal-backdrop" aria-label="Close"></a>
+  <div class="post-card">
+    <a href="#" class="post-close" aria-label="Close">✕</a>
+    <img src="data/sample_images/ugc-08.jpg" alt="">
+    <div class="post-meta">
+      <div class="post-meta-top"><span class="post-theme-tag">#Nature</span><span class="post-confidence">88% confidence</span></div>
+      <p class="post-reason">A natural landscape of a cloud sea and deep sky seen through a plane window</p>
+    </div>
+  </div>
+</div>
+</body></html>
