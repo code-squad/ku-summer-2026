@@ -1,0 +1,1870 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>영업달인 강실장 — 도구 소개 &amp; 개발 기록</title>
+<meta name="description" content="영업 자료를 올리면 상대에게 통할 설득으로 다시 짜주는 도구. 도구 소개, 1주차→2주차 방향 전환, 개발 시행착오와 배운 점.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2212%22%20fill%3D%22%2321242e%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20font-size%3D%2238%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f68d1f%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22bold%22%3E%EA%B0%95%3C%2Ftext%3E%3C%2Fsvg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="영업달인 강실장 — 도구 소개 &amp; 개발 기록">
+<meta property="og:description" content="영업 자료를 올리면 상대에게 통할 설득으로 다시 짜주는 도구. 도구 소개, 1주차→2주차 방향 전환, 개발 시행착오와 배운 점.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="영업달인 강실장 — 도구 소개 &amp; 개발 기록">
+<meta name="twitter:description" content="영업 자료를 올리면 상대에게 통할 설득으로 다시 짜주는 도구. 도구 소개, 1주차→2주차 방향 전환, 개발 시행착오와 배운 점.">
+
+<link rel="preload" href="./fonts/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preconnect" href="https://sales-persona-ai-ruddy.vercel.app">
+<style>*,*::before,*::after{box-sizing:border-box}html,body{margin:0;padding:0}</style>
+</head>
+<body>
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   영업달인 강실장 — SHOWCASE
+   디자인 레퍼런스: Nintendo.com (2001) "브러시드 페리윙클 콘솔 크롬"
+   - 모든 영역은 베벨 처리된 금속판(plate): 밝은 윗변 + chrome-indigo 아랫변
+   - 커맨드 레이어(내비/레일/푸터)는 halftone 텍스처를 입힌 carbon 슬랩
+   - warm 컬러는 오직 길안내(wayfinding)에만 배급: nav-gold / amber / signal
+   - 기본 코너는 샤프·챔퍼. 라운드는 로고 필·라디오 점·원형 화살표에만.
+   ══════════════════════════════════════════════════════════════════ */
+
+
+/* Pretendard Variable — self-contained (Artifact CSP blocks font CDNs), embedded as a
+   base64 data URI so the page never depends on an external request. Single variable
+   file covers the full weight range (45–920) used across --font-ui/--font-display. */
+@font-face {
+  font-family: 'Pretendard Variable';
+  font-weight: 45 920;
+  font-style: normal;
+  font-display: swap;
+  src: url('./fonts/PretendardVariable.woff2') format('woff2-variations');
+}
+
+:root {
+  color-scheme: light;
+
+  /* ── Brand & Accent ── */
+  --primary:        #e60012;  /* Nintendo Red — 로고, 경고 */
+  --signal:         #f68d1f;  /* Signal Orange — 전진/제출 */
+  --amber:          #ecab37;  /* Amber — 유틸리티 칩, 배지 */
+  --nav-gold:       #e48600;  /* Nav Gold — 주 내비 메뉴어 */
+
+  /* ── Surface ── */
+  --canvas:         #7a8aba;  /* 페리윙클 메탈릭 — 인터페이스 본체 */
+  --canvas-soft:    #9fbee7;  /* Pale Sky — 보조 내비, 옅은 인셋 */
+  --periwinkle:     #8ba1d4;  /* 밝은 페리윙클 — 융기 패널 */
+  --lavender:       #acace7;  /* Pale Lavender — 히어로 필드 */
+  --ice:            #c0d5e6;  /* Pale Ice */
+  --chrome-indigo:  #3d4f97;  /* 베벨 그림자선, 탭 엣지 */
+  --muted-indigo:   #60619c;  /* 비활성 탭, 점선 구분선 */
+  --platinum:       #dedede;  /* 리스트 행 / 인셋 콘텐츠면 */
+  --surface:        #ffffff;
+  --hairline:       #5a5f8c;
+
+  /* ── Ink ── */
+  --carbon:         #21242e;  /* 커맨드 슬랩 + 본문 잉크 */
+  --ink:            #21242e;
+  --ink-soft:       #3d4f97;
+  --on-dark:        #ffffff;
+
+  /* ── Page-tint (히어로 필드용 액센트) ── */
+  --systems-teal:   #206479;
+  --games-red:      #a7282b;
+
+  /* ── Type ── */
+  --font-ui: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+             "Apple SD Gothic Neo", "Malgun Gothic", system-ui, Roboto, sans-serif;
+  --font-display: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+                  "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+  /* ── Spacing (레퍼런스 8px 기조) ── */
+  --xxs: 2px;  --xs: 4px;  --sm: 8px;  --md: 12px;
+  --lg: 16px;  --xl: 24px; --xxl: 32px; --section: 48px;
+
+  --canvas-w: 1000px;
+}
+
+/* 이 페이지는 2001년 콘솔 페이스플레이트라는 하나의 시각 세계에 의도적으로
+   고정한다 — 반전 다크 테마는 크롬 금속 은유 자체를 파괴한다. 뷰어가 테마를
+   토글해도 팔레트가 반쯤 뒤집혀 깨지지 않도록 양쪽 모두 같은 값으로 고정한다. */
+@media (prefers-color-scheme: dark) { :root { color-scheme: light; } }
+:root[data-theme="dark"], :root[data-theme="light"] { color-scheme: light; }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0 0 var(--section);
+  background-color: #6c7cae;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(0,0,0,.10) 100%),
+    repeating-linear-gradient(90deg,
+      rgba(255,255,255,.035) 0 1px, transparent 1px 3px);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  /* 한국어는 어절 단위로 줄바꿈해야 한다 — 없으면 "아니라"가 "아니/라"로 쪼개진다.
+     긴 URL·영문 토큰은 break-word가 받아준다. */
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* ─────────────────────────────────────────
+   1. 크롬 프리미티브 — 베벨 플레이트 / 챔퍼 / 하프톤
+   ───────────────────────────────────────── */
+
+/* 융기 플레이트: 밝은 윗변 + 인디고 아랫변 (블러 섀도 아님) */
+.plate {
+  background: var(--surface);
+  border: 1px solid var(--chrome-indigo);
+  border-top-color: #b9c6e8;
+  border-left-color: #93a3cd;
+  border-bottom-width: 2px;
+}
+
+/* 인셋(함몰): 어두운 윗변 + 밝은 아랫변 — 플레이트의 반대 */
+.inset {
+  background: var(--platinum);
+  border: 1px solid #ffffff;
+  border-top-color: var(--muted-indigo);
+  border-left-color: var(--muted-indigo);
+}
+
+/* 카본 커맨드 슬랩 — 하프톤 도트매트릭스(스피커 그릴) */
+.carbon-slab {
+  background-color: var(--carbon);
+  background-image: radial-gradient(circle,
+    rgba(255,255,255,.075) 1px, transparent 1px);
+  background-size: 5px 5px;
+  color: var(--canvas-soft);
+}
+
+/* 챔퍼(45° 컷) — 큰 패널 전용. clip-path가 border를 잘라먹으므로
+   인디고 래퍼 위에 안쪽 면을 얹어 엣지를 만든다. */
+.chamfer-frame {
+  clip-path: polygon(20px 0, 100% 0, 100% calc(100% - 20px),
+                     calc(100% - 20px) 100%, 0 100%, 0 20px);
+  background: var(--chrome-indigo);
+  padding: 2px;
+}
+.chamfer-face {
+  clip-path: polygon(19px 0, 100% 0, 100% calc(100% - 19px),
+                     calc(100% - 19px) 100%, 0 100%, 0 19px);
+}
+
+/* 점선 헤어라인 — Y2K 크롬의 반복 디테일(실선이 아니라 점선) */
+.dotted-rule {
+  height: 0;
+  border: 0;
+  border-top: 1px dotted var(--muted-indigo);
+  margin: var(--md) 0;
+}
+
+/* ─────────────────────────────────────────
+   2. 타이포 보이스
+   ───────────────────────────────────────── */
+
+/* 실크스크린 레전드 보이스 — 모든 구조 라벨 */
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* 박스아트 워드마크 — 아웃라인 + 하드 오프셋 섀도, 절대 플랫하게 쓰지 않는다 */
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -.01em;
+  color: var(--surface);
+  -webkit-text-stroke: 3px var(--carbon);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 rgba(33,36,46,.55);
+  text-wrap: balance;
+}
+.wordmark--sm { font-size: 26px; -webkit-text-stroke-width: 2px; text-shadow: 2px 2px 0 rgba(33,36,46,.5); }
+
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--ink-soft); }
+
+:where(a, button, summary, input):focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────
+   3. 머신 셸 — 고정 캔버스
+   ───────────────────────────────────────── */
+
+.machine {
+  position: relative;
+  width: 100%;
+  max-width: var(--canvas-w);
+  margin: 0 auto;
+  padding: var(--lg) 0 0;
+}
+
+/* 마스트헤드 — 크롬 위에 떠 있는 마스코트 말풍선 + 유틸 모듈 */
+.masthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--md);
+  padding: 0 var(--sm) var(--sm);
+  flex-wrap: wrap;
+}
+.mascot {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+}
+.mascot-chip {
+  width: 42px; height: 42px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--signal);
+  border: 2px solid var(--carbon);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.55);
+  font-family: var(--font-display);
+  font-size: 19px;
+  color: var(--carbon);
+}
+.bubble {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--chrome-indigo);
+  border-radius: 10px;
+  padding: var(--sm) var(--md);
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--carbon);
+}
+.bubble::before {
+  content: "";
+  position: absolute;
+  left: -6px; top: 50%;
+  width: 10px; height: 10px;
+  transform: translateY(-50%) rotate(45deg);
+  background: var(--surface);
+  border-left: 1px solid var(--chrome-indigo);
+  border-bottom: 1px solid var(--chrome-indigo);
+}
+.masthead-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--xs);
+}
+.meta-field {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  padding: 3px var(--sm);
+  font-size: 11px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── 주 내비바 (카본 슬랩) ── */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: var(--md);
+  padding: var(--xs) var(--sm);
+  min-height: 34px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid #000;
+}
+.logo-pill {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  color: var(--primary);
+  border: 2px solid var(--carbon);
+  border-radius: 9999px;
+  padding: 2px 14px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--md);
+  flex-wrap: wrap;
+  margin-right: auto;
+}
+.nav-links a {
+  color: var(--nav-gold);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: var(--amber); border-bottom-color: var(--amber); }
+
+/* 앰버 유틸리티 칩 — 도구·마크용 (전진 신호와 구분) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--amber);
+  color: var(--carbon);
+  border: 1px solid #8a6412;
+  border-top-color: #f7d78d;
+  border-left-color: #f4c96b;
+  border-radius: 2px;
+  padding: 7px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chip:hover { background: var(--nav-gold); }
+.chip:active { transform: translateY(1px); border-top-color: #8a6412; }
+
+/* ── 보조 내비 스트립 (Pale Sky) ── */
+.subnav {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+  flex-wrap: wrap;
+  background: var(--canvas-soft);
+  border-bottom: 2px solid var(--chrome-indigo);
+  padding: var(--xs) var(--sm);
+  color: var(--ink);
+}
+.subnav span, .subnav a {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--carbon);
+  text-decoration: none;
+}
+.subnav a:hover { color: var(--primary); }
+.subnav .sep { color: var(--muted-indigo); font-weight: 400; }
+
+/* ─────────────────────────────────────────
+   4. 히어로 필드
+   ───────────────────────────────────────── */
+
+.hero-wrap { margin-top: var(--lg); }
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: var(--xxl) var(--xl);
+  background-color: var(--lavender);
+  background-image:
+    radial-gradient(120% 90% at 88% 12%, rgba(255,255,255,.55), transparent 58%),
+    linear-gradient(150deg, #b9b9ef 0%, #9a9ade 46%, #7d86cc 100%);
+}
+/* 회로기판 필드 — 히어로의 사진 대체 텍스처 */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: .3;
+  background-image:
+    linear-gradient(0deg, rgba(255,255,255,.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px),
+    radial-gradient(circle, rgba(33,36,46,.35) 2px, transparent 2px);
+  background-size: 28px 28px, 28px 28px, 56px 56px;
+  background-position: 0 0, 0 0, 14px 14px;
+  mask-image: linear-gradient(115deg, transparent 34%, #000 100%);
+  -webkit-mask-image: linear-gradient(115deg, transparent 34%, #000 100%);
+}
+.hero > * { position: relative; z-index: 1; }
+
+.hero-eyebrow {
+  display: inline-block;
+  background: var(--carbon);
+  color: var(--amber);
+  padding: 5px 10px;
+  border-radius: 2px;
+  margin-bottom: var(--lg);
+}
+.hero h1 {
+  font-size: clamp(28px, 4.3vw, 46px);
+}
+.hero-tagline {
+  margin-top: var(--lg);
+  max-width: 46ch;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--carbon);
+  text-shadow: 0 1px 0 rgba(255,255,255,.5);
+}
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--md);
+  flex-wrap: wrap;
+  margin-top: var(--xl);
+}
+
+/* 시그널 오렌지 = "여기서 실행" — 커밋 액션 전용 */
+.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sm);
+  min-height: 44px;
+  background: var(--signal);
+  color: var(--on-dark);
+  text-decoration: none;
+  border: 1px solid #a85c07;
+  border-top-color: #fdc078;
+  border-left-color: #fbae53;
+  border-radius: 2px;
+  padding: var(--md) var(--xl);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.btn-submit:hover { background: #ff9c2e; }
+.btn-submit:active { transform: translateY(1px); border-top-color: #a85c07; }
+
+/* 원형 전진 화살표 배지 */
+.arrow-disc {
+  width: 22px; height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--signal);
+  color: var(--on-dark);
+  border: 1px solid #a85c07;
+  font-size: 11px;
+  line-height: 1;
+}
+.btn-submit .arrow-disc {
+  background: var(--surface);
+  color: var(--signal);
+  border-color: rgba(0,0,0,.25);
+  font-weight: 900;
+}
+.hero-note {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--carbon);
+  opacity: .8;
+}
+
+/* ── 히어로 2단: 카피 + 만화 컷 패널 ──
+   레퍼런스의 "character-led" 성격(마스코트 말풍선이 크롬을 감싼다)을 히어로까지
+   확장한 것. 프레임은 페이지의 플레이트 베벨을, 안쪽 그늘은 카본 계열을 그대로 쓴다. */
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 292px);
+  gap: var(--xl);
+  align-items: center;
+}
+.hero-copy { min-width: 0; }
+.meme { margin: 0; min-width: 0; }
+.meme-panel {
+  position: relative;
+  overflow: hidden;
+  background: #171a24;
+  border: 1px solid var(--chrome-indigo);
+  border-top-color: #b9c6e8;
+  border-left-color: #93a3cd;
+  border-bottom-width: 2px;
+}
+.meme-panel svg { display: block; width: 100%; height: auto; }
+.meme-bubble-text {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  fill: #0d0f14;
+  text-anchor: middle;
+}
+.meme-cap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--carbon);
+  background-image: radial-gradient(circle, rgba(255,255,255,.075) 1px, transparent 1px);
+  background-size: 5px 5px;
+  color: var(--canvas-soft);
+  padding: 6px var(--sm);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  border: 1px solid var(--chrome-indigo);
+  border-top: 0;
+}
+.meme-cap .dot {
+  width: 6px; height: 6px;
+  flex: none;
+  border-radius: 9999px;
+  background: var(--signal);
+}
+
+/* ─────────────────────────────────────────
+   5. 본문 그리드 — 2/3 콘텐츠 + 1/3 액션 레일
+   ───────────────────────────────────────── */
+
+.body-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 258px;
+  gap: var(--lg);
+  align-items: start;
+  margin-top: var(--lg);
+}
+.col-main { display: flex; flex-direction: column; gap: var(--lg); min-width: 0; }
+.rail     { display: flex; flex-direction: column; gap: var(--md); min-width: 0; }
+
+/* 섹션 라벨 바 — 모든 콘텐츠 모듈의 머리 */
+.section-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+  background: var(--canvas);
+  border-bottom: 1px solid var(--chrome-indigo);
+  padding: var(--sm) var(--md);
+  color: var(--carbon);
+}
+.section-bar .glyph {
+  width: 12px; height: 12px;
+  flex: none;
+  background:
+    linear-gradient(var(--carbon) 2px, transparent 2px) 0 0 / 12px 5px repeat-y;
+  opacity: .75;
+}
+.section-bar .num {
+  margin-left: auto;
+  font-size: 10px;
+  color: #2a3352;
+  font-variant-numeric: tabular-nums;
+}
+.panel-body { padding: var(--lg); }
+
+.lead {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.lead strong { background: linear-gradient(transparent 62%, #ffe0b8 62%); }
+.muted { color: var(--ink-soft); }
+h3.blockhead {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--carbon);
+  margin-bottom: var(--sm);
+}
+
+/* ── 정보 카드 그리드 ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: var(--md);
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--chrome-indigo);
+  border-top-color: #c3cfec;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: var(--md);
+}
+.card h4 {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--carbon);
+  margin-bottom: 6px;
+}
+.card p { font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+.card-tab {
+  display: inline-block;
+  background: var(--amber);
+  color: var(--carbon);
+  border-radius: 2px;
+  padding: 2px 7px;
+  margin-bottom: var(--sm);
+}
+
+/* ── 리스트 행 (뉴스 로우) ── */
+.rows { display: flex; flex-direction: column; gap: 6px; }
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--md);
+  background: var(--platinum);
+  border: 1px solid #fff;
+  border-top-color: var(--muted-indigo);
+  border-left-color: var(--muted-indigo);
+  border-radius: 4px;
+  padding: var(--sm) var(--md);
+}
+.row-body { flex: 1; min-width: 0; }
+.row-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+.row-desc { font-size: 13px; color: var(--carbon); margin-top: 3px; }
+/* 헤드라인 셰브론 칩 — 전진 신호 */
+.chev {
+  width: 18px; height: 18px;
+  flex: none;
+  margin-top: 2px;
+  display: grid;
+  place-items: center;
+  background: var(--signal);
+  color: var(--on-dark);
+  border-radius: 2px;
+  font-size: 10px;
+  line-height: 1;
+}
+.step-no {
+  width: 22px; height: 22px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--carbon);
+  color: var(--amber);
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.timing {
+  flex: none;
+  align-self: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--carbon);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  padding: 2px 7px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── 1주차 → 2주차 다이프티크 ── */
+.diptych {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: var(--md);
+  align-items: stretch;
+}
+.week {
+  border-radius: 4px;
+  padding: var(--md);
+  border: 1px solid var(--chrome-indigo);
+  border-bottom-width: 2px;
+}
+.week--before {
+  background: var(--platinum);
+  border-top-color: var(--muted-indigo);
+}
+.week--after {
+  background: var(--periwinkle);
+  border-top-color: #b3c3e6;
+}
+.week-tag {
+  display: inline-block;
+  border-radius: 2px;
+  padding: 2px 7px;
+  margin-bottom: var(--sm);
+}
+.week--before .week-tag { background: var(--muted-indigo); color: #fff; }
+.week--after  .week-tag { background: var(--signal);       color: #fff; }
+.week h3 { font-size: 15px; font-weight: 700; color: var(--carbon); line-height: 1.35; }
+.week ul { margin: var(--sm) 0 0; padding-left: 16px; }
+.week li { font-size: 13px; line-height: 1.5; color: var(--carbon); margin-top: 4px; }
+.week--before li { color: #4a4f5c; }
+.pivot {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 34px; height: 34px;
+  border-radius: 9999px;
+  background: var(--signal);
+  color: #fff;
+  border: 2px solid var(--carbon);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.5);
+  font-size: 15px;
+  font-weight: 900;
+}
+
+/* ── 데이터 테이블 (인터뷰 판정) ── */
+.table-scroll { overflow-x: auto; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 460px;
+}
+thead th {
+  background: var(--canvas-soft);
+  color: var(--carbon);
+  text-align: left;
+  padding: var(--xs) var(--sm);
+  border-bottom: 1px solid var(--chrome-indigo);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+tbody td {
+  padding: 7px var(--sm);
+  border-bottom: 1px solid var(--hairline);
+  color: var(--carbon);
+  vertical-align: middle;
+}
+tbody tr:nth-child(odd) td { background: rgba(255,255,255,.55); }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.verdict {
+  display: inline-block;
+  border-radius: 2px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.v-hold  { background: #1f7a4d; color: #fff; }
+.v-weak  { background: var(--amber); color: var(--carbon); }
+.v-break { background: var(--primary); color: #fff; }
+
+/* ── 인용 ── */
+.quote {
+  background: var(--surface);
+  border: 1px solid var(--chrome-indigo);
+  border-left: 4px solid var(--signal);
+  border-radius: 4px;
+  padding: var(--md);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--carbon);
+}
+.quote cite {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  color: var(--ink-soft);
+}
+
+/* ── 배운 점 (details 아코디언) ── */
+.lessons { display: flex; flex-direction: column; gap: 6px; }
+.lesson {
+  background: var(--surface);
+  border: 1px solid var(--chrome-indigo);
+  border-top-color: #c3cfec;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+}
+.lesson > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+  list-style: none;
+  cursor: pointer;
+  padding: var(--sm) var(--md);
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--carbon);
+}
+.lesson > summary::-webkit-details-marker { display: none; }
+.lesson > summary:hover { background: #f2f5fc; }
+.lesson[open] > summary {
+  background: var(--canvas-soft);
+  border-bottom: 1px solid var(--chrome-indigo);
+}
+.lesson .toggle {
+  margin-left: auto;
+  flex: none;
+  width: 18px; height: 18px;
+  display: grid; place-items: center;
+  background: var(--signal);
+  color: #fff;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 900;
+  line-height: 1;
+}
+.lesson .toggle::before { content: "+"; }
+.lesson[open] .toggle { background: var(--carbon); color: var(--amber); }
+.lesson[open] .toggle::before { content: "\2212"; }
+.lesson-body { padding: var(--md); font-size: 13px; line-height: 1.6; color: var(--carbon); }
+.lesson-body p + p { margin-top: var(--sm); }
+.lesson-body .takeaway {
+  margin-top: var(--md);
+  background: #fff6e6;
+  border: 1px dashed var(--nav-gold);
+  border-radius: 2px;
+  padding: var(--sm) var(--md);
+  font-size: 13px;
+}
+.lesson-body .takeaway b { color: #8a5300; }
+code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  background: var(--platinum);
+  border: 1px solid #c4c4c4;
+  border-radius: 2px;
+  padding: 0 4px;
+}
+
+/* ── 자기 평가(솔직 회고) 패널 ── */
+.assess {
+  background: var(--carbon);
+  background-image: radial-gradient(circle, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 5px 5px;
+  color: var(--canvas-soft);
+  border-radius: 4px;
+  padding: var(--lg);
+}
+.assess h3 { color: var(--amber); font-size: 14px; letter-spacing: .04em; }
+.assess p { font-size: 13px; line-height: 1.65; margin-top: var(--sm); color: #d7e2f4; }
+.assess strong { color: #fff; }
+
+/* 완성도 미터 — 만족 구간과 미흡 구간을 형태로 구분 */
+.meter { margin-top: var(--md); display: flex; flex-direction: column; gap: 7px; }
+.meter-row { display: grid; grid-template-columns: 116px 1fr 40px; align-items: center; gap: var(--sm); }
+.meter-row .m-label { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #c3d2ea; }
+.meter-track {
+  height: 12px;
+  background: #171a22;
+  border: 1px solid #454b60;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.meter-fill { height: 100%; }
+.meter-fill.good { background: repeating-linear-gradient(90deg, #3fae7a 0 6px, #349468 6px 8px); }
+.meter-fill.mid  { background: repeating-linear-gradient(90deg, var(--amber) 0 6px, #c98f22 6px 8px); }
+.meter-fill.low  { background: repeating-linear-gradient(90deg, var(--signal) 0 6px, #cf7213 6px 8px); }
+.meter-row .m-val { font-size: 11px; font-weight: 700; color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ─────────────────────────────────────────
+   6. 우측 액션 레일 (카본 커맨드 레이어)
+   ───────────────────────────────────────── */
+
+.rail-cta { display: flex; flex-direction: column; gap: 0; }
+.rail-btn {
+  display: flex;
+  align-items: center;
+  gap: var(--sm);
+  min-height: 44px;
+  padding: var(--md);
+  background: var(--carbon);
+  color: var(--on-dark);
+  text-decoration: none;
+  border: 1px solid #000;
+  border-top: 1px solid #4a5064;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .05em;
+}
+.rail-btn + .rail-btn { border-top: 1px solid #4a5064; }
+.rail-btn:hover { background: #2f3346; }
+.rail-btn--live { background: var(--signal); border-color: #a85c07; border-top-color: #fdc078; }
+.rail-btn--live:hover { background: #ff9c2e; }
+.rail-btn .ico {
+  width: 18px; height: 18px;
+  flex: none;
+  display: grid; place-items: center;
+  border-radius: 2px;
+  background: rgba(255,255,255,.16);
+  font-size: 10px;
+}
+
+/* 스펙 인셋 — 숫자는 tabular */
+.spec-box { background: var(--surface); border-radius: 4px; overflow: hidden; }
+.spec-list { display: flex; flex-direction: column; }
+.spec-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sm);
+  padding: 7px var(--md);
+  border-bottom: 1px dotted var(--muted-indigo);
+  font-size: 12px;
+}
+.spec-item:last-child { border-bottom: 0; }
+.spec-item .k { color: var(--ink-soft); font-weight: 700; }
+.spec-item .v {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--carbon);
+  font-variant-numeric: tabular-nums;
+}
+.spec-item .v small { font-family: var(--font-ui); font-size: 11px; font-weight: 700; }
+
+/* 인포박스 — 앰버 헤더 탭 */
+.infobox { background: var(--surface); border-radius: 4px; overflow: hidden; }
+.infobox-tab {
+  background: var(--amber);
+  color: var(--carbon);
+  padding: 5px var(--md);
+}
+.infobox-body { padding: var(--md); font-size: 12px; line-height: 1.55; color: var(--carbon); }
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 4px; margin-top: var(--sm); }
+.tag {
+  background: var(--platinum);
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  padding: 2px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--carbon);
+  white-space: nowrap;
+}
+
+/* 사이드 프로모 카드 */
+.promo {
+  background: var(--lavender);
+  background-image: linear-gradient(160deg, #bdbdf2, #9a9ade);
+  border-radius: 4px;
+  padding: var(--md);
+  text-align: center;
+}
+.promo p { font-size: 11px; font-weight: 700; color: var(--carbon); margin-top: var(--sm); line-height: 1.4; }
+
+/* ─────────────────────────────────────────
+   7. 좌측 회전 탭 스트립 (장식 — 크롬 엣지에 끼워짐)
+   ───────────────────────────────────────── */
+.left-rail {
+  position: absolute;
+  top: 210px;
+  left: -30px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.left-rail a {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  background: var(--carbon);
+  color: var(--canvas-soft);
+  text-decoration: none;
+  padding: var(--sm) 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  border: 1px solid #000;
+  border-right: 0;
+}
+.left-rail a:hover { color: var(--amber); }
+
+/* ─────────────────────────────────────────
+   8. 푸터
+   ───────────────────────────────────────── */
+.footer { margin-top: var(--lg); }
+.footer-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--md);
+  flex-wrap: wrap;
+  padding: var(--lg);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.footer-inner p { color: var(--canvas-soft); }
+.badge-esrb {
+  background: var(--amber);
+  color: var(--carbon);
+  border-radius: 2px;
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.footer-inner a { color: var(--amber); }
+
+/* ─────────────────────────────────────────
+   9. 반응형 — 고정 캔버스의 현대 포팅
+   ───────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .left-rail { display: none; }
+}
+@media (max-width: 860px) {
+  .body-grid { grid-template-columns: minmax(0, 1fr); }
+  .rail { flex-direction: row; flex-wrap: wrap; }
+  .rail > * { flex: 1 1 240px; }
+  .diptych { grid-template-columns: minmax(0, 1fr); }
+  .pivot { transform: rotate(90deg); justify-self: center; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); }
+  .meme { max-width: 300px; }
+}
+@media (max-width: 560px) {
+  body { padding-bottom: var(--xl); }
+  .machine { padding-top: var(--sm); }
+  .hero { padding: var(--xl) var(--md); }
+  .panel-body { padding: var(--md); }
+  .meter-row { grid-template-columns: 96px 1fr 36px; }
+  .rail > * { flex: 1 1 100%; }
+  /* 작은 크기에서 3px 아웃라인은 한글 글리프를 뭉갠다 — 비율에 맞춰 줄인다 */
+  .wordmark { -webkit-text-stroke-width: 2px; text-shadow: 3px 3px 0 rgba(33,36,46,.55); }
+  .wordmark--sm { -webkit-text-stroke-width: 1.5px; }
+  .chamfer-frame { clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+  .chamfer-face  { clip-path: polygon(11px 0, 100% 0, 100% calc(100% - 11px), calc(100% - 11px) 100%, 0 100%, 0 11px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip, .btn-submit, .rail-btn, .nav-links a, .lesson > summary {
+    transition: background-color 140ms ease-out, color 140ms ease-out,
+                border-color 140ms ease-out, transform 90ms ease-out;
+  }
+}
+</style>
+
+<div class="machine">
+
+  <!-- ── 좌측 회전 탭 (장식적 내비게이션) ── -->
+  <nav class="left-rail" aria-label="빠른 이동">
+    <a href="#pipeline">파이프라인</a>
+    <a href="#pivot">방향 전환</a>
+    <a href="#lessons">배운 점</a>
+  </nav>
+
+  <!-- ── 마스트헤드 ── -->
+  <div class="masthead">
+    <div class="mascot">
+      <div class="mascot-chip" aria-hidden="true">강</div>
+      <div class="bubble">
+        <b>영업달인 강실장</b>에 오신 걸 환영합니다!<br>
+        영업 자료를 올리면, 이 사람에게 통할 설득으로 다시 짜드립니다.
+      </div>
+    </div>
+    <div class="masthead-meta">
+      <span class="meta-field">SUMMER CAMP SW · 2026</span>
+      <span class="meta-field">v2 · Phase 8</span>
+    </div>
+  </div>
+
+  <!-- ── 주 내비 (카본 커맨드 슬랩) ── -->
+  <nav class="navbar carbon-slab" aria-label="주 메뉴">
+    <span class="logo-pill">강실장</span>
+    <div class="nav-links">
+      <a href="#about">소개</a>
+      <a href="#pipeline">사용 흐름</a>
+      <a href="#pivot">1→2주차</a>
+      <a href="#lessons">배운 점</a>
+      <a href="#next">다음</a>
+    </div>
+    <a class="chip" href="https://sales-persona-ai-ruddy.vercel.app" target="_blank" rel="noopener noreferrer">체험하기</a>
+  </nav>
+
+  <!-- ── 보조 내비 스트립 ── -->
+  <div class="subnav">
+    <span>고객 완전 분석</span><span class="sep">·</span>
+    <span>페르소나 기반 설득 설계</span><span class="sep">·</span>
+    <span>원클릭 PPT 생성</span><span class="sep">·</span>
+    <span>판단 자산화</span><span class="sep">·</span>
+    <span>한 · 영 · 일 · 중</span>
+  </div>
+
+  <!-- ── 히어로 ── -->
+  <div class="hero-wrap chamfer-frame">
+    <header class="hero chamfer-face">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <span class="hero-eyebrow label">Sales Persona AI</span>
+          <h1 class="wordmark">예쁜 자료가 아니라, 설득되는 자료</h1>
+          <p class="hero-tagline">
+            영업 자료 파일 하나와 “상대가 누구인지”만 알려주면 — 페르소나를 먼저 세우고,
+            그 사람에게 통할 설득 흐름을 에이전트가 스스로 설계한 뒤,
+            바로 들고 나갈 수 있는 완성본 PPT와 영업 대본까지 만들어 냅니다.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-submit" href="https://sales-persona-ai-ruddy.vercel.app" target="_blank" rel="noopener noreferrer">
+              지금 체험하기 <span class="arrow-disc" aria-hidden="true">▶</span>
+            </a>
+            <span class="hero-note">회원가입 없이 파일 하나로 시작 · 배포판 상시 가동 중</span>
+          </div>
+        </div>
+
+        <!-- 만화 컷 패러디 — 명암 대비만 빌려온 오리지널 작화(원작 패널을 복제하지 않음) -->
+        <figure class="meme">
+          <div class="meme-panel">
+            <svg viewBox="0 0 440 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="만화 컷 패러디 — 어둠 속의 인물이 말한다. “대체 언제부터 영업달인 강실장을 안 쓰고 있다고 착각한 거지?”">
+              <defs>
+                <pattern id="mTone" width="5" height="5" patternUnits="userSpaceOnUse">
+                  <circle cx="1.5" cy="1.5" r="1.3" fill="#ffffff" fill-opacity=".30"></circle>
+                </pattern>
+                <pattern id="mToneFine" width="4" height="4" patternUnits="userSpaceOnUse">
+                  <circle cx="1.2" cy="1.2" r="1" fill="#ffffff" fill-opacity=".18"></circle>
+                </pattern>
+              </defs>
+
+              <!-- 지면 -->
+              <rect width="440" height="420" fill="#12151f"></rect>
+
+              <!-- 스크린톤 배경: 위쪽을 밝게 깔아 검은 두상 실루엣이 또렷이 읽히게 한다.
+                   경계는 부드러운 그라데이션이 아니라 각지게 자른다(원작 컷의 붙인 톤 느낌). -->
+              <path d="M0 0 L440 0 L440 150 L392 196 L286 168 L150 200 L58 176 L0 214 Z" fill="#4b5169"></path>
+              <path d="M0 0 L440 0 L440 150 L392 196 L286 168 L150 200 L58 176 L0 214 Z" fill="url(#mTone)"></path>
+              <path d="M0 0 L150 0 L128 92 L142 178 L60 172 L0 206 Z" fill="#5b6079" fill-opacity=".85"></path>
+              <path d="M0 0 L150 0 L128 92 L142 178 L60 172 L0 206 Z" fill="url(#mTone)"></path>
+              <rect width="440" height="420" fill="url(#mToneFine)" opacity=".45"></rect>
+
+              <!-- 어깨 · 목 -->
+              <path d="M94 420 C102 362, 144 330, 194 320 L198 342 L228 362 L258 338 L262 320
+                       C314 332, 352 364, 360 420 Z" fill="#000000"></path>
+              <path d="M192 292 L194 338 L262 338 L260 288 Z" fill="#000000"></path>
+
+              <!-- 두상 실루엣 -->
+              <path d="M146 208 C138 172, 138 112, 166 84 C186 58, 214 42, 244 40
+                       C278 38, 304 62, 311 104 C316 140, 310 176, 304 208
+                       C299 250, 288 284, 264 308 C250 324, 238 334, 226 334
+                       C210 334, 190 316, 178 292 C164 268, 152 238, 146 208 Z" fill="#000000"></path>
+
+              <!-- 왼쪽 윤곽 림라이트 (끝으로 갈수록 가늘게) -->
+              <path d="M146 206 C140 168, 142 114, 167 85 L177 94 C156 122, 150 168, 155 206 Z" fill="#ffffff"></path>
+
+              <!-- 빛을 받는 면 -->
+              <path d="M170 144 C190 130, 218 128, 240 142
+                       C250 170, 254 202, 250 234
+                       C246 266, 233 294, 216 308
+                       C203 318, 188 314, 180 300
+                       C167 276, 160 238, 161 200
+                       C162 172, 164 154, 170 144 Z" fill="#ffffff"></path>
+
+              <!-- 명암 경계: 얼굴 오른쪽에 붙는 좁은 각진 톤 띠 -->
+              <path d="M240 142 L252 158 L258 196 L256 238 L246 274 L216 308
+                       C233 294, 246 266, 250 234 C254 202, 250 170, 240 142 Z" fill="#8d95ac"></path>
+              <path d="M240 142 L252 158 L258 196 L256 238 L246 274 L216 308
+                       C233 294, 246 266, 250 234 C254 202, 250 170, 240 142 Z" fill="url(#mTone)"></path>
+
+              <!-- 이마로 흘러내린 머리카락 — 헤어라인에서 시작해 끝이 뾰족하게 빠진다
+                   (허공에서 시작하면 얼굴에 난 상처처럼 보인다) -->
+              <path d="M199 129 C205 146, 204 163, 197 178 L191 174
+                       C197 160, 198 145, 193 130 Z" fill="#000000"></path>
+              <path d="M226 135 C230 147, 229 157, 225 166 L220 163
+                       C224 155, 225 146, 222 136 Z" fill="#000000"></path>
+
+              <!-- 눈썹 — 바깥쪽으로 갈수록 가늘어지는 획(평평한 막대가 아니라) -->
+              <path d="M167 178 C180 168, 197 161, 213 158 L214 171
+                       C199 174, 183 180, 171 184 Z" fill="#000000"></path>
+              <!-- 그늘 쪽 눈썹은 검정 위에 검정이라 안 보이므로 톤으로 얹는다 -->
+              <path d="M252 178 C266 168, 283 162, 299 160 L300 170
+                       C285 173, 268 179, 256 184 Z" fill="#3f4459"></path>
+
+              <!-- 눈 (빛 쪽) -->
+              <path d="M168 198 C181 188, 202 189, 211 200 C200 210, 178 210, 168 198 Z" fill="#000000"></path>
+              <path d="M175 196 C185 192, 198 193, 204 198 C195 200, 182 200, 175 196 Z" fill="#ffffff"></path>
+
+              <!-- 눈 (그늘 쪽에서 번뜩임) -->
+              <path d="M258 201 C269 189, 289 188, 298 199 C289 213, 268 215, 258 201 Z" fill="#ffffff"></path>
+              <ellipse cx="278" cy="200" rx="5.8" ry="6.8" fill="#000000"></ellipse>
+              <circle cx="275.4" cy="197.2" r="1.9" fill="#ffffff"></circle>
+              <path d="M256 199 C267 186, 290 185, 300 197 L297 201 C288 192, 269 193, 260 203 Z" fill="#000000"></path>
+
+              <!-- 광대 아래 그림자 — 얼굴에 뼈대를 준다 -->
+              <path d="M186 226 C200 236, 218 238, 234 232 C220 246, 200 246, 186 236 Z" fill="#8d95ac" fill-opacity=".55"></path>
+
+              <!-- 코 — 콧대는 짧은 그림자, 끝만 선으로. (긴 선 하나면 허공에 뜬 J로 보인다) -->
+              <path d="M229 202 C234 220, 239 236, 236 246 L230 244
+                       C232 234, 229 218, 224 204 Z" fill="#8d95ac"></path>
+              <path d="M236 246 C233 252, 226 252, 222 248" stroke="#000000" stroke-width="4" fill="none" stroke-linecap="round"></path>
+              <path d="M224 240 C229 239, 233 242, 232 247 C227 247, 224 244, 224 240 Z" fill="#000000"></path>
+
+              <!-- 입 -->
+              <path d="M186 279 C199 273, 214 275, 224 283" stroke="#000000" stroke-width="4.5" fill="none" stroke-linecap="round"></path>
+
+              <!-- 머리카락 하이라이트 — 양끝이 뾰족하게 빠지는 획 -->
+              <path d="M156 130 C168 100, 192 72, 226 54 C204 78, 184 104, 174 136 Z" fill="#ffffff"></path>
+              <path d="M190 112 C204 84, 228 62, 258 52 C240 74, 220 96, 208 120 Z" fill="#ffffff"></path>
+              <path d="M250 48 C274 48, 294 62, 304 86 C290 70, 270 60, 248 58 Z" fill="#ffffff"></path>
+              <path d="M296 104 C304 124, 306 152, 301 178 C297 152, 294 126, 289 106 Z" fill="#ffffff"></path>
+              <path d="M214 60 C232 50, 250 46, 264 47 C246 52, 230 58, 218 66 Z" fill="#8d95ac"></path>
+              <!-- 획을 가르는 얇은 먹선 (머리카락 결) -->
+              <path d="M182 96 C192 82, 202 72, 210 66 L213 70 C204 78, 194 90, 186 102 Z" fill="#000000"></path>
+              <path d="M218 84 C228 70, 238 62, 246 57 L249 61 C240 68, 230 78, 222 90 Z" fill="#000000"></path>
+
+              <!-- 깃 · 어깨 림라이트 -->
+              <path d="M194 324 L218 356 L198 382 L176 344 Z" fill="#ffffff"></path>
+              <path d="M262 324 L242 358 L262 384 L284 344 Z" fill="#ffffff"></path>
+              <path d="M228 360 L238 375 L228 393 L218 375 Z" fill="#8d95ac"></path>
+              <path d="M114 420 C120 384, 144 356, 176 342 L182 358 C154 372, 132 396, 128 420 Z" fill="#ffffff"></path>
+              <path d="M342 420 C336 386, 314 360, 284 346 L278 362 C304 376, 324 398, 328 420 Z" fill="#ffffff"></path>
+
+              <!-- 말풍선: 오른쪽(먼저 읽음) → 왼쪽. 자를 대지 않은 손그림 타원. -->
+              <g stroke="#000000" stroke-width="3" stroke-linejoin="round">
+                <path d="M312 156 L272 180 L316 186 Z" fill="#ffffff"></path>
+                <path d="M430 110 C429 134, 422 156, 408 170 C396 183, 380 189, 366 188
+                         C344 186, 324 176, 313 158 C304 143, 301 124, 304 107
+                         C307 85, 316 63, 333 51 C345 42, 358 37, 372 39
+                         C393 41, 411 54, 421 74 C427 85, 430 97, 430 110 Z" fill="#ffffff"></path>
+              </g>
+              <text class="meme-bubble-text" font-size="20">
+                <tspan x="367" y="105">대체</tspan>
+                <tspan x="367" y="133">언제부터—</tspan>
+              </text>
+
+              <g stroke="#000000" stroke-width="3" stroke-linejoin="round">
+                <path d="M128 188 L172 206 L126 215 Z" fill="#ffffff"></path>
+                <path d="M166 134 C164 164, 158 185, 144 198 C128 214, 106 229, 84 228
+                         C58 227, 32 214, 18 192 C6 174, 2 150, 5 129
+                         C8 103, 17 78, 37 61 C53 47, 74 41, 94 44
+                         C120 48, 144 60, 156 82 C163 95, 166 116, 166 134 Z" fill="#ffffff"></path>
+              </g>
+              <text class="meme-bubble-text" font-size="16">
+                <tspan x="84" y="115">영업달인 강실장을</tspan>
+                <tspan x="84" y="141">안 쓰고 있다고</tspan>
+                <tspan x="84" y="167">착각한 거지?</tspan>
+              </text>
+            </svg>
+          </div>
+          <figcaption class="meme-cap">
+            <span class="dot" aria-hidden="true"></span>
+            영업 현장 목격담 · 재현 컷
+          </figcaption>
+        </figure>
+      </div>
+    </header>
+  </div>
+
+  <!-- ══════════════ 본문 ══════════════ -->
+  <div class="body-grid">
+
+    <main class="col-main">
+
+      <!-- ─── 도구 소개 ─── -->
+      <section class="plate" id="about">
+        <div class="section-bar">
+          <span class="glyph" aria-hidden="true"></span>
+          <h2 class="label">왜 만들었나</h2>
+          <span class="num">01</span>
+        </div>
+        <div class="panel-body">
+          <p class="lead">
+            영업 자료에는 숫자가 다 들어 있습니다. 투자비도, 매출도, 회수기간도.
+            그런데 <strong>그 숫자를 “이 사람에게” 어떤 순서로 보여줄지에 대한 판단</strong>은
+            어디에도 남아 있지 않습니다. 매번 감으로 다시 짜고, 자료를 다 만들고 나면
+            왜 그 순서였는지는 만든 사람 머릿속에만 남습니다.
+          </p>
+
+          <hr class="dotted-rule">
+
+          <h3 class="blockhead">지금의 영업 자료가 놓치는 것</h3>
+          <div class="cards">
+            <div class="card">
+              <span class="card-tab label">문제 1</span>
+              <h4>숫자만 나열된 자료</h4>
+              <p>수치는 다 있는데, 마음이 움직이는 구조가 없습니다. 정보는 담기지만 설득은 못 합니다.</p>
+            </div>
+            <div class="card">
+              <span class="card-tab label">문제 2</span>
+              <h4>생략된 심리적 다리</h4>
+              <p>상대는 숫자를 믿기 전에 “나에게 어떤 의미인지”부터 궁금해합니다. 그 다리가 비어 있습니다.</p>
+            </div>
+            <div class="card">
+              <span class="card-tab label">문제 3</span>
+              <h4>매번 처음부터</h4>
+              <p>상대가 누구인지 감으로 추정하고, 구조와 디자인을 새로 짭니다. 지난번 판단은 재사용되지 않습니다.</p>
+            </div>
+          </div>
+
+          <hr class="dotted-rule">
+
+          <h3 class="blockhead">누구에게 쓸모 있나</h3>
+          <div class="rows">
+            <div class="row">
+              <span class="chev" aria-hidden="true">▶</span>
+              <div class="row-body">
+                <p class="row-title">제안서·견적서를 실제로 만들어 들고 가는 “문서형” 영업</p>
+                <p class="row-desc">프랜차이즈 본사, B2B 솔루션 영업, 대리점·가맹 상담처럼 자료가 상담의 중심에 놓이는 직군.</p>
+              </div>
+            </div>
+            <div class="row">
+              <span class="chev" aria-hidden="true">▶</span>
+              <div class="row-body">
+                <p class="row-title">혼자 판단하고 혼자 잊어버리는 1인·소규모 영업</p>
+                <p class="row-desc">후배에게 전수할 수단도, 다음 상담에서 다시 꺼내볼 기록도 없는 상태를 메웁니다.</p>
+              </div>
+            </div>
+            <div class="row">
+              <span class="chev" aria-hidden="true">▶</span>
+              <div class="row-body">
+                <p class="row-title">같은 자료를 상대에 따라 다시 짜야 하는 사람</p>
+                <p class="row-desc">리스크 회피형 예비 창업자와 성장 지향형 다점포 사업자에게, 같은 수치로 완전히 다른 자료가 나옵니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <hr class="dotted-rule">
+
+          <h3 class="blockhead">이럴 때 씁니다</h3>
+          <div class="cards">
+            <div class="card">
+              <h4>처음 만나는 상대일 때</h4>
+              <p>기존 표준 자료를 그대로 쓸 수 없고, 상대에 대해 아는 정보가 조각뿐일 때.</p>
+            </div>
+            <div class="card">
+              <h4>상담 전날 밤</h4>
+              <p>업로드부터 완성본 PPT 다운로드까지 10분. 발표용 대본(.docx)까지 함께 나옵니다.</p>
+            </div>
+            <div class="card">
+              <h4>“왜 이 순서였지?”를 설명해야 할 때</h4>
+              <p>판단 카드와 전수 공유 링크로 설계 근거를 그대로 열어 보여줍니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── 사용 흐름 ─── -->
+      <section class="plate" id="pipeline">
+        <div class="section-bar">
+          <span class="glyph" aria-hidden="true"></span>
+          <h2 class="label">어떻게 동작하나</h2>
+          <span class="num">02</span>
+        </div>
+        <div class="panel-body">
+          <p class="lead">
+            네 번의 LLM 호출이 순서대로 이어집니다. 각 단계는 앞 단계의 결과를 <em>재료</em>가 아니라
+            <strong>판단의 근거</strong>로 받아 씁니다. 아래 시간은 실제 영업 자료(4.5MB, 추출 fact 45개)로
+            측정한 값입니다.
+          </p>
+
+          <div class="rows" style="margin-top:var(--lg)">
+            <div class="row">
+              <span class="step-no" aria-hidden="true">A</span>
+              <div class="row-body">
+                <p class="row-title">자료 파싱 · 사실(fact) 추출</p>
+                <p class="row-desc">.pptx / .pdf / .docx에서 투자비·매출·회수기간 같은 수치를 <b>원문 표기 그대로</b> 45개 구조화. 핵심/비핵심을 구분합니다.</p>
+              </div>
+              <span class="timing">11.3초</span>
+            </div>
+            <div class="row">
+              <span class="step-no" aria-hidden="true">B</span>
+              <div class="row-body">
+                <p class="row-title">페르소나 구축</p>
+                <p class="row-desc">상대의 니즈·불안·인지된 리스크를 세웁니다. <b>사용자가 알려준 것(given)과 추론한 것(inferred)을 표시로 구분</b>하고, 항목마다 직접 고치거나 재분석할 수 있습니다.</p>
+              </div>
+              <span class="timing">10.2초</span>
+            </div>
+            <div class="row">
+              <span class="step-no" aria-hidden="true">C</span>
+              <div class="row-body">
+                <p class="row-title">설득 전략 설계 — 3단 에이전트</p>
+                <p class="row-desc">① 도구를 써서 자료를 조사하고 → ② 슬라이드 구성으로 구조화하고 → ③ <b>자기 설계를 스스로 비평해 고칩니다.</b> 치알디니 6원칙 중 이 상대에게 통할 것만 선별하며, 원칙 이름은 결과물에 한 번도 등장하지 않습니다.</p>
+              </div>
+              <span class="timing">61.7초</span>
+            </div>
+            <div class="row">
+              <span class="step-no" aria-hidden="true">D</span>
+              <div class="row-body">
+                <p class="row-title">슬라이드 카피 작성 — 장별 스트리밍</p>
+                <p class="row-desc">12종 레이아웃 중에서 골라 장을 채웁니다. 한 장씩 도착하는 즉시 미리보기에 나타나고, 텍스트는 그 자리에서 직접 수정할 수 있습니다.</p>
+              </div>
+              <span class="timing">36.0초</span>
+            </div>
+            <div class="row">
+              <span class="step-no" aria-hidden="true">↓</span>
+              <div class="row-body">
+                <p class="row-title">내보내기 — 완성본 .pptx + 영업 대본 .docx</p>
+                <p class="row-desc">최종 13장. <b>화면에서 본 것과 받는 파일이 정확히 같습니다</b>(장수·색·표 분할까지 동일). 발표자 노트를 엮은 대본은 새 LLM 호출 없이 만들어집니다.</p>
+              </div>
+              <span class="timing">즉시</span>
+            </div>
+          </div>
+
+          <hr class="dotted-rule">
+
+          <h3 class="blockhead">자료를 지키는 두 개의 기계적 검사</h3>
+          <div class="cards">
+            <div class="card">
+              <span class="card-tab label">사실 무결성</span>
+              <h4>수치는 버려지지도, 바뀌지도 않습니다</h4>
+              <p>설득 서사에 안 맞는다고 수치를 빠뜨리면 시스템이 잡아내 부록 표로 자동 구제합니다. 마지막 실측에서 <b>fact 45개 중 누락 0개</b>.</p>
+            </div>
+            <div class="card">
+              <span class="card-tab label">금칙어</span>
+              <h4>설득의 뼈대는 보이지 않아야 합니다</h4>
+              <p>“희소성”, “사회적 증거” 같은 원칙 이름이 산출물에 새어 나오지 않는지 전 슬라이드를 검사합니다. 실측 <b>적발 0건</b>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── 1주차 → 2주차 ─── -->
+      <section class="plate" id="pivot">
+        <div class="section-bar">
+          <span class="glyph" aria-hidden="true"></span>
+          <h2 class="label">1주차 → 2주차 · 무엇이 달라졌나</h2>
+          <span class="num">03</span>
+        </div>
+        <div class="panel-body">
+          <p class="lead">
+            1주차에 만든 것은 <strong>자료를 빨리 만들어주는 도구</strong>였습니다.
+            2주차에 바뀐 것은 기능이 아니라 <strong>무엇을 남길 것인가</strong>였습니다.
+          </p>
+
+          <div class="diptych" style="margin-top:var(--lg)">
+            <div class="week week--before">
+              <span class="week-tag label">Week 1 — Phase 0~6</span>
+              <h3>만들어주는 도구</h3>
+              <ul>
+                <li>산출물 = <b>.pptx 파일 하나</b></li>
+                <li>세션이 끝나면 <b>전부 파기</b>(당시 설계 원칙이었음)</li>
+                <li>로그인 없음 · 저장 없음 · 이력 없음</li>
+                <li>페르소나와 설득 설계는 PPT를 뽑기 위한 <b>중간 산물</b></li>
+                <li>가치 제안: “빠르게, 예쁘게, 자동으로”</li>
+              </ul>
+            </div>
+            <div class="pivot" aria-hidden="true">→</div>
+            <div class="week week--after">
+              <span class="week-tag label">Week 2 — Phase 7~8</span>
+              <h3>판단을 자산으로 남기는 도구</h3>
+              <ul>
+                <li>자산 = <b>페르소나 + 설득 설계(Blueprint)</b>, .pptx는 그 출력물</li>
+                <li>계정에 <b>영속 저장</b> · 다른 기기에서 이어서 열람</li>
+                <li><b>판단 카드</b> — 전제·조건·전략·결과를 한 장으로</li>
+                <li><b>유사 대상 추천</b> · <b>근거 전수 공유 링크</b></li>
+                <li>가치 제안: “다음 사람에게 물려줄 수 있게”</li>
+              </ul>
+            </div>
+          </div>
+
+          <hr class="dotted-rule">
+
+          <h3 class="blockhead">왜 바꿨나 — 만들다 말고 검증부터 했습니다</h3>
+          <p style="font-size:13px;line-height:1.6;color:var(--carbon)">
+            1주차가 끝날 무렵, 문제 정의가 <b>제 주장일 뿐 근거가 없다</b>는 걸 인정했습니다.
+            근본원인 분석(Fish-bone · 5 Whys)으로 가설 7개를 세우고, 영업직 페르소나 100인 중
+            무작위 10인을 인터뷰했습니다. 결과는 거의 만장일치 지지 — <b>그래서 오히려 의심스러웠습니다.</b>
+            질문자를 만족시키려는 순응 편향이 의심돼, 남은 90인 중 20인을 다시 뽑아
+            <b>“나에게 안 맞으면 반증하라”</b>는 지침을 넣고 재인터뷰했습니다. 절반이 뒤집혔습니다.
+          </p>
+
+          <div class="table-scroll" style="margin-top:var(--md)">
+            <table>
+              <caption class="label" style="text-align:left;padding:0 0 6px;color:var(--ink-soft)">가정별 판정 — 1차 10인 vs 2차 20인(편향 방지)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">핵심 가정</th>
+                  <th scope="col">1차</th>
+                  <th scope="col">2차</th>
+                  <th scope="col">판정</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>판단 근거가 남지 않아 매번 다시 고민한다</td>
+                  <td class="num">10 / 10</td>
+                  <td class="num">확인 13 · 반증 0</td>
+                  <td><span class="verdict v-hold">유지</span></td>
+                </tr>
+                <tr>
+                  <td>과거 판단을 다른 기회에 재사용하고 싶다</td>
+                  <td class="num">10 / 10</td>
+                  <td class="num">확인 14 · 반증 3</td>
+                  <td><span class="verdict v-hold">유지</span></td>
+                </tr>
+                <tr>
+                  <td>맞춤화를 안 하는 이유는 재작업 비용이다</td>
+                  <td class="num">10 / 10</td>
+                  <td class="num">확인 0 · 반증 18</td>
+                  <td><span class="verdict v-break">붕괴</span></td>
+                </tr>
+                <tr>
+                  <td>이 문제가 우선순위 높은 고민이다</td>
+                  <td class="num">확인 1</td>
+                  <td class="num">확인 0 · 반증 16</td>
+                  <td><span class="verdict v-break">붕괴</span></td>
+                </tr>
+                <tr>
+                  <td>심리적으로 구조화된 자료가 더 설득력 있다</td>
+                  <td class="num">10 / 10</td>
+                  <td class="num">확인 2 · 반증 9</td>
+                  <td><span class="verdict v-weak">역전</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p style="font-size:13px;line-height:1.6;color:var(--carbon);margin-top:var(--md)">
+            “시간을 아껴준다”는 가치 제안은 무너졌습니다 — <b>“시간이 남으면 자료가 아니라 방문을 한 건 더 간다”</b>는
+            답이 압도적이었습니다. 반면 <b>판단이 사라진다</b>는 문제만은 서로 다른 편향 조건의 두 라운드에서
+            모두 살아남았고, 2차에서는 더 구체적인 형태(“조건은 사라지고 단가만 남아 협상력을 잃었다”)로
+            확인됐습니다. 그래서 2주차는 그 한 가지에만 걸었습니다.
+          </p>
+
+          <div class="quote" style="margin-top:var(--md)">
+            “결과물인 슬라이드만 남아있으니까 그 논리를 역으로 추적해야 되는 거예요.”
+            <cite>— 인터뷰 검증 중, 영업관리 9년차 페르소나</cite>
+          </div>
+
+          <hr class="dotted-rule">
+
+          <h3 class="blockhead">2주차에 실제로 붙인 것</h3>
+          <div class="rows">
+            <div class="row">
+              <span class="chev" aria-hidden="true">▶</span>
+              <div class="row-body">
+                <p class="row-title">판단 카드 — 사용자 추가 입력 0으로 만들어집니다</p>
+                <p class="row-desc">카드에 들어갈 내용을 이미 만들고 있었다는 게 핵심이었습니다. 상황 진단 → <b>전제·조건</b>, 전략 근거 → <b>배제한 접근과 채택한 전략</b>으로 그대로 옮겼습니다. 새 LLM 호출은 한 번도 늘지 않았습니다. 사용자가 직접 적는 건 <b>결과(성사·실패·보류) 한 줄</b>뿐입니다.</p>
+              </div>
+            </div>
+            <div class="row">
+              <span class="chev" aria-hidden="true">▶</span>
+              <div class="row-body">
+                <p class="row-title">영속 저장 + 매직링크 로그인</p>
+                <p class="row-desc">비밀번호 없이 이메일 링크로 로그인합니다. <b>로그인은 선택</b> — 로그인 없이도 업로드부터 PPT 생성까지 전부 됩니다. 저장은 개인 소유·비공개가 기본값이고, 데이터베이스 정책으로 <b>본인 외에는 조회 자체가 불가능</b>하게 강제했습니다.</p>
+              </div>
+            </div>
+            <div class="row">
+              <span class="chev" aria-hidden="true">▶</span>
+              <div class="row-body">
+                <p class="row-title">유사 대상 추천 — 결과가 적힌 카드를 먼저 보여줍니다</p>
+                <p class="row-desc">새 상대의 유형·특성을 입력하면 비슷했던 과거 판단을 꺼내옵니다. “결과가 없는 판단은 옛날 추측이라 안 본다”는 인터뷰 답변을 그대로 반영해, <b>결과가 기록된 카드를 항상 위로</b> 올립니다.</p>
+              </div>
+            </div>
+            <div class="row">
+              <span class="chev" aria-hidden="true">▶</span>
+              <div class="row-body">
+                <p class="row-title">근거 전수 공유 링크 — 후배에게 “왜 이 순서인지”를 넘기는 화면</p>
+                <p class="row-desc">슬라이드와 그 장의 설계 이유를 나란히 놓고 보여줍니다. 여기서는 <b>설득 원칙 이름을 일부러 드러냅니다</b> — 고객용 PPT에서는 숨겨야 하지만, 가르치는 화면에서는 그게 내용이기 때문입니다.</p>
+              </div>
+            </div>
+            <div class="row">
+              <span class="chev" aria-hidden="true">▶</span>
+              <div class="row-body">
+                <p class="row-title">개인정보 가드 — 저장을 시작하기 전에 먼저</p>
+                <p class="row-desc">“이거 서버에 남습니까?”가 도구를 보는 첫 질문이었습니다. 연락처·이메일·주민번호는 <b>자동 마스킹</b>, 이름+직함처럼 오탐 가능성이 있는 표현은 지우지 않고 <b>사용자 확인을 받아야 다음 단계로 진행</b>됩니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <hr class="dotted-rule">
+
+          <h3 class="blockhead">그리고 산출물 자체도 다시 손봤습니다 (Phase 8)</h3>
+          <p style="font-size:13px;line-height:1.6;color:var(--carbon)">
+            실제로 뽑은 PPT를 열어본 사용자 피드백 — “디자인이 다 똑같아서 무성의한 AI 자료 같다”,
+            “중요 수치만 보이고 나머지는 아예 사라진다” — 에 대응했습니다.
+            중요한 수치는 <b>강조</b>하되 나머지는 <b>버리지 않고 전부</b> 싣고,
+            자료 성격과 상대 성향에 맞춰 <b>디자인 테마 4종 중 하나를 AI가 직접 고르게</b> 했습니다.
+            실측에서 리스크 회피형 상대에게는 “신뢰·안정형(남색)”을 고르며
+            <em>“과장보다 안정감과 숫자 신뢰가 중요하다”</em>고 이유를 댔습니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- ─── 시행착오 ─── -->
+      <section class="plate" id="lessons">
+        <div class="section-bar">
+          <span class="glyph" aria-hidden="true"></span>
+          <h2 class="label">시행착오와 배운 점</h2>
+          <span class="num">04</span>
+        </div>
+        <div class="panel-body">
+          <p class="lead">
+            기록으로 남은 것 중 <strong>실제로 사고방식을 바꾼</strong> 여섯 가지입니다. 눌러서 펼쳐 보세요.
+          </p>
+
+          <div class="lessons" style="margin-top:var(--lg)">
+
+            <details class="lesson">
+              <summary>① 로컬 빌드가 깨끗해도, 배포판은 죽어 있을 수 있다 <span class="toggle" aria-hidden="true"></span></summary>
+              <div class="lesson-body">
+                <p>발표 전날, 배포된 사이트에서 <b>파일을 무엇을 올리든 업로드가 100% 실패</b>하는 상태를 발견했습니다.
+                로컬에서는 완벽히 동작했고 빌드도 계속 깨끗했습니다. 원인이 <b>하나가 아니라 셋이 겹쳐</b> 있었습니다 —
+                PDF 라이브러리가 서버 환경에 브라우저용 코드를 끌고 들어왔고, 폴리필을 넣었더니 <code>import</code>가
+                항상 먼저 평가된다는 규칙 때문에 <b>내가 넣은 폴리필이 이미 죽은 뒤에 실행</b>됐고, 그걸 고쳤더니
+                이번엔 필요한 파일이 배포 번들에 아예 포함되지 않았습니다.</p>
+                <p>세 번 다 “고쳤다”고 믿었고 세 번 다 틀렸습니다. 매번 실제 배포 URL에 요청을 다시 보내
+                로그를 받아본 것만이 진짜 원인을 알려줬습니다.</p>
+                <div class="takeaway"><b>배운 것:</b> 로컬 통과는 검증이 아니라 최소 조건이다. 서버 전용 의존성을 추가했으면,
+                내가 고쳤다고 믿는 그 지점을 <b>실제 배포 환경에서 한 번 두드려 보기 전까지는 안 고쳐진 것</b>이다.</div>
+              </div>
+            </details>
+
+            <details class="lesson">
+              <summary>② 60초 벽 — 에러 메시지를 고치는 것과 문제를 고치는 것은 다르다 <span class="toggle" aria-hidden="true"></span></summary>
+              <div class="lesson-body">
+                <p>리허설 도중 설득 설계 단계에서 <code>Unexpected token 'A'... is not valid JSON</code>이라는 정체불명의
+                에러가 떴습니다. 원인은 배포 플랫폼 무료 요금제의 <b>함수 1개당 60초 하드 상한</b>이었습니다.
+                시간을 넘기면 플랫폼이 함수를 강제 종료하고 JSON이 아닌 에러 페이지를 대신 돌려주는데,
+                코드가 그걸 그대로 파싱하다 터진 것이었습니다.</p>
+                <p>1차 대응으로 <b>친절한 한국어 에러 메시지</b>를 붙였습니다. 그리고 리허설에서 같은 자리에 또 막혔습니다.
+                친절해졌을 뿐 여전히 못 쓰는 상태였던 겁니다. 그래서 3단계 체인을 <b>API 라우트 3개로 쪼개</b>
+                브라우저가 순서대로 부르게 바꿨습니다. 실측 합계는 <b>61.7초</b> — 옛 구조였다면 그대로 터졌을
+                시간인데, 개별 단계는 최대 26.5초라 어디에도 걸리지 않고 완주했습니다.</p>
+                <div class="takeaway"><b>배운 것:</b> 증상을 읽기 좋게 만드는 것은 대응이지 해결이 아니다.
+                제약을 못 없앨 때는 <b>제약에 걸리는 구조 자체를 바꾼다</b>.</div>
+              </div>
+            </details>
+
+            <details class="lesson">
+              <summary>③ 느린 이유는 “생각”이 아니라 “출력량”이었다 <span class="toggle" aria-hidden="true"></span></summary>
+              <div class="lesson-body">
+                <p>설득 설계가 105초쯤 걸려서, 당연히 추론(사고)이 오래 걸리는 거라 보고 추론 깊이를 낮췄습니다.
+                <b>효과가 전혀 없었습니다.</b> 단계별로 계측해 보니 가장 느린 단계의 추론 토큰은 <b>0개</b>였고,
+                42초 전부가 4,400 토큰짜리 산문을 <em>쓰는</em> 시간이었습니다.</p>
+                <p>진짜 낭비는 마지막 자기비평 단계가 <b>전체 설계를 통째로 다시 타이핑</b>하고 있던 것이었습니다.
+                “고칠 부분만 내놔라, 병합은 코드가 한다”로 바꾸자 105초 → <b>59~60초</b>로 줄었습니다.
+                지적 건수는 그대로였고(4~6건), 출력이 줄어든 만큼 <b>비용도 절반 아래로</b> 떨어졌습니다.</p>
+                <div class="takeaway"><b>배운 것:</b> 성능은 추측하지 말고 <b>먼저 재라</b>. 내 첫 가설은 그럴듯했고 틀렸다.</div>
+              </div>
+            </details>
+
+            <details class="lesson">
+              <summary>④ 프롬프트로 부탁한 규칙은, 코드로 보정해야 지켜진다 <span class="toggle" aria-hidden="true"></span></summary>
+              <div class="lesson-body">
+                <p>슬라이드에 “문제 진단 → 해결 제안 → 근거 → 다음 단계”라는 서사 단계를 붙이게 했습니다.
+                프롬프트에 규칙을 명확히 썼는데도, 실측에서 모델은 <b>투자비 표를 도입부로 분류</b>하고
+                <b>마무리 슬라이드를 두 장</b> 만들었습니다.</p>
+                <p>그래서 결과를 받아 코드로 보정하는 층을 넣었습니다 — 표지는 첫 장에만, 마무리는 마지막 장에만,
+                단계가 뒤로 되돌아가면 앞 단계로 끌어올림. 다만 <b>슬라이드 순서 자체는 절대 건드리지 않습니다</b>.
+                순서는 전략가의 판단이고, 코드가 고치는 건 라벨의 정합성뿐입니다.</p>
+                <div class="takeaway"><b>배운 것:</b> LLM에게 맡길 것(판단)과 코드가 보장할 것(구조·무결성)의 경계를 먼저 긋는다.
+                “프롬프트에 썼으니 지켜지겠지”는 설계가 아니다.</div>
+              </div>
+            </details>
+
+            <details class="lesson">
+              <summary>⑤ 레퍼런스 하나로만 검증하면, 그 업종에 과적합된다 <span class="toggle" aria-hidden="true"></span></summary>
+              <div class="lesson-body">
+                <p>모든 테스트를 프랜차이즈 자료 하나로만 해오다가, 성격이 완전히 다른 B2B 자료로 한 번 돌려봤습니다.
+                원문이 <b>“연간 인건비 절감 1억 2,000만원”</b>인데 추출 결과는 <b>“예상 매출 1억 2,000만원”</b>이었습니다.</p>
+                <p>추출 규칙에 “예상 투자비용 / 예상 매출 / 회수기간을 반드시 뽑아라”라고 <b>프랜차이즈 자료의 어휘를
+                그대로 박아뒀던</b> 게 원인이었습니다. 값은 원문 그대로라 무결성 검사는 통과하는데 <b>의미가 뒤집힙니다</b> —
+                절감액이 매출로 둔갑한 영업 자료가 나갈 뻔했습니다. 라벨은 “문서가 그 항목을 부르는 표현을 그대로”
+                쓰도록 고치고, 분류 기준을 리터럴 단어가 아니라 <b>역할</b>(무엇이 들고 / 무엇을 얻고 / 얼마 만에 회수되는가)로
+                일반화했습니다.</p>
+                <div class="takeaway"><b>배운 것:</b> 프롬프트에 적은 예시는 그대로 <b>모델의 편향</b>이 된다.
+                그리고 회귀는 반드시 <b>양쪽</b>(새 자료 + 원래 자료)에서 확인한다.</div>
+              </div>
+            </details>
+
+            <details class="lesson">
+              <summary>⑥ 나를 지지해주는 인터뷰는 인터뷰가 아니다 <span class="toggle" aria-hidden="true"></span></summary>
+              <div class="lesson-body">
+                <p>첫 인터뷰 10명이 가정 6개를 거의 만장일치로 지지했습니다. 기분은 좋았지만
+                <b>“이게 정상일 리가 없다”</b>고 판단했습니다. 응답자가 질문자를 만족시키려 한다는
+                순응 편향이 의심됐습니다.</p>
+                <p>20명을 다시 뽑아 <b>“나에게 안 맞으면 반증하라”</b>는 지침을 넣고 재인터뷰했더니
+                가정 두 개가 완전히 무너지고 하나는 역전됐습니다. 대신 살아남은 하나는 <b>서로 다른 두 편향 조건에서
+                모두 살아남았다</b>는 훨씬 강한 근거가 됐습니다. 이 검증이 없었다면 2주차 내내
+                <b>이미 무너진 가치 제안(“시간을 아껴준다”)을 계속 붙들고 개발</b>하고 있었을 겁니다.</p>
+                <div class="takeaway"><b>배운 것:</b> 검증의 목적은 확인이 아니라 반증이다.
+                결과가 전부 내 편이면, 그건 좋은 소식이 아니라 <b>설계를 의심할 신호</b>다.
+                (덧붙여 — 이 인터뷰는 <b>AI 시뮬레이션이고 실제 응답자는 0명</b>입니다. 절대 수치는 믿지 않고
+                가정 간 상대 순위만 채택했습니다.)</div>
+              </div>
+            </details>
+
+          </div>
+
+          <hr class="dotted-rule">
+
+          <!-- 솔직한 자기 평가 -->
+          <div class="assess">
+            <h3 class="label">지금 이 도구에 대한 솔직한 평가</h3>
+            <p>
+              <strong>페르소나를 세우는 데까지는 만족합니다.</strong> 자료를 읽고 상대의 니즈·불안·인지된
+              리스크를 세우는 부분은 실제 자료로 여러 번 돌려봐도 납득 가능한 결과가 나옵니다. 아는 것과
+              추정한 것을 구분해 보여주고, 마음에 안 들면 그 항목만 직접 고칠 수도 있습니다.
+            </p>
+            <p>
+              <strong>문제는 그다음입니다.</strong> 페르소나에서 설득 분석으로, 다시 실제 자료 생성으로
+              넘어가는 구간의 완성도는 아직 제 기준에 못 미칩니다. 솔직히 말하면 그 구간의 판단을
+              <strong>거의 전적으로 LLM에게 맡기고 있기 때문</strong>입니다. 결과가 좋을 때는 아주 좋지만,
+              실행마다 흔들립니다.
+            </p>
+            <p>
+              앞으로 영업과 설득에 대한 제 경험과 지식이 충분히 쌓이면, 지금처럼 “알아서 잘 해줘”라고
+              맡기는 대신 <strong>훨씬 구체적인 가이드라인을 직접 설계해 넣고 싶습니다.</strong>
+              목표는 분명합니다 — <strong>원클릭으로 나온 자료를 손대지 않고 그대로 들고 나가
+              영업에 쓸 수 있는 완성도.</strong> 지금은 그 절반쯤 왔다고 봅니다.
+            </p>
+
+            <div class="meter" role="img" aria-label="구간별 체감 완성도: 자료 파싱 및 사실 추출 높음, 페르소나 구축 높음, 설득 전략 설계 보통, 슬라이드 자료 생성 보통 이하">
+              <div class="meter-row">
+                <span class="m-label">자료 파싱 · 추출</span>
+                <span class="meter-track"><span class="meter-fill good" style="width:88%"></span></span>
+                <span class="m-val">88</span>
+              </div>
+              <div class="meter-row">
+                <span class="m-label">페르소나 구축</span>
+                <span class="meter-track"><span class="meter-fill good" style="width:85%"></span></span>
+                <span class="m-val">85</span>
+              </div>
+              <div class="meter-row">
+                <span class="m-label">설득 전략 설계</span>
+                <span class="meter-track"><span class="meter-fill mid" style="width:58%"></span></span>
+                <span class="m-val">58</span>
+              </div>
+              <div class="meter-row">
+                <span class="m-label">자료 생성 품질</span>
+                <span class="meter-track"><span class="meter-fill low" style="width:50%"></span></span>
+                <span class="m-val">50</span>
+              </div>
+            </div>
+            <p style="font-size:11px;color:#a9bad6;margin-top:var(--md)">
+              ※ 자동 측정 지표가 아니라, 실제 자료로 반복 실행하며 내린 개발자 본인의 체감 평가입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─── 다음 ─── -->
+      <section class="plate" id="next">
+        <div class="section-bar">
+          <span class="glyph" aria-hidden="true"></span>
+          <h2 class="label">여기서 더 갈 곳</h2>
+          <span class="num">05</span>
+        </div>
+        <div class="panel-body">
+          <p class="lead">
+            발표 시점에 <strong>남아 있는 것을 숨기지 않고</strong> 적습니다 — 되는 척하지 않는 것도
+            이 프로젝트에서 지키기로 한 규칙 중 하나였습니다.
+          </p>
+          <h3 class="blockhead" style="margin-top:var(--lg)">남은 과제 네 가지</h3>
+          <div class="cards">
+            <div class="card">
+              <span class="card-tab label">최우선</span>
+              <h4>설득 설계에 진짜 가이드라인 넣기</h4>
+              <p>지금은 원칙 6개를 주고 알아서 고르게 합니다. 업종·상대 유형별로 검증된 설득 패턴을 쌓아
+              모델이 <b>고르는 범위 자체를 좁혀주는</b> 방향으로 가야 흔들림이 줄어듭니다.</p>
+            </div>
+            <div class="card">
+              <span class="card-tab label">인터뷰 발견</span>
+              <h4>진짜 독자는 상대의 상사다</h4>
+              <p>2차 인터뷰에서 8명 이상이 자발적으로 “내가 만나는 사람은 결정권자가 아니라, 위에 올릴
+              근거를 모으는 사람”이라고 말했습니다. <b>한 사람만 모델링하는 지금 구조를 흔드는 발견</b>이라
+              대응 설계를 남겨뒀습니다.</p>
+            </div>
+            <div class="card">
+              <span class="card-tab label">검증 대기</span>
+              <h4>다국어 실기 확인</h4>
+              <p>영어·일본어·중국어는 코드 경로와 폰트까지 다 열려 있지만, <b>실제 생성된 카피의 품질은
+              아직 사람 눈으로 확인하지 않았습니다.</b> 검증 전까지는 되는 척하지 않기로 했습니다.</p>
+            </div>
+            <div class="card">
+              <span class="card-tab label">운영</span>
+              <h4>누구나 로그인할 수 있게</h4>
+              <p>지금은 메일 발송 제약 때문에 <b>발표자 본인 계정으로만 로그인</b>됩니다. 도메인 인증을
+              마치면 풀립니다. 로그인 없이 쓰는 핵심 흐름(업로드 → PPT)은 <b>누구나 지금 바로</b> 됩니다.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ══════════ 우측 액션 레일 ══════════ -->
+    <aside class="rail">
+
+      <div class="rail-cta">
+        <a class="rail-btn rail-btn--live" href="https://sales-persona-ai-ruddy.vercel.app" target="_blank" rel="noopener noreferrer">
+          <span class="ico" aria-hidden="true">▶</span> 배포판 체험하기
+        </a>
+        <a class="rail-btn" href="https://sales-persona-ai-ruddy.vercel.app/create" target="_blank" rel="noopener noreferrer">
+          <span class="ico" aria-hidden="true">↑</span> 바로 자료 올리기
+        </a>
+        <a class="rail-btn" href="#pipeline">
+          <span class="ico" aria-hidden="true">≡</span> 동작 흐름 보기
+        </a>
+        <a class="rail-btn" href="#pivot">
+          <span class="ico" aria-hidden="true">↻</span> 1→2주차 변화
+        </a>
+      </div>
+
+      <div class="promo">
+        <span class="wordmark wordmark--sm">10 MIN</span>
+        <p>파일 업로드부터 완성본 PPT 다운로드까지 걸리는 시간</p>
+      </div>
+
+      <div class="spec-box plate">
+        <div class="section-bar"><span class="glyph" aria-hidden="true"></span><h2 class="label">숫자로 보는 현재</h2></div>
+        <div class="spec-list">
+          <div class="spec-item"><span class="k">LLM 파이프라인</span><span class="v">4<small> 단계</small></span></div>
+          <div class="spec-item"><span class="k">슬라이드 레이아웃</span><span class="v">12<small> 종</small></span></div>
+          <div class="spec-item"><span class="k">디자인 테마</span><span class="v">4<small> 종</small></span></div>
+          <div class="spec-item"><span class="k">단위 테스트</span><span class="v">117<small> 개</small></span></div>
+          <div class="spec-item"><span class="k">검증 인터뷰</span><span class="v">30<small> 인</small></span></div>
+          <div class="spec-item"><span class="k">설득 설계 응답</span><span class="v">59<small> 초</small></span></div>
+          <div class="spec-item"><span class="k">수치 누락</span><span class="v">0<small> 건</small></span></div>
+        </div>
+      </div>
+
+      <div class="infobox plate">
+        <div class="infobox-tab label">What is — 판단 카드</div>
+        <div class="infobox-body">
+          프로젝트를 저장하면 자동으로 만들어지는 한 장짜리 요약입니다.
+          <b>어떤 전제에서</b>, <b>무엇을 배제하고 무엇을 택했는지</b>, <b>상대는 어떤 유형이었는지</b>가 담깁니다.
+          여기에 나중에 <b>결과 한 줄</b>만 적어두면, 다음에 비슷한 상대를 만났을 때 그 카드가 먼저 올라옵니다.
+        </div>
+      </div>
+
+      <div class="infobox plate">
+        <div class="infobox-tab label">기술 스택</div>
+        <div class="infobox-body">
+          <div class="tag-cloud">
+            <span class="tag">Next.js 16</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Tailwind v4</span>
+            <span class="tag">Vercel AI SDK</span>
+            <span class="tag">OpenAI gpt-5.4</span>
+            <span class="tag">Supabase</span>
+            <span class="tag">Zustand</span>
+            <span class="tag">pptxgenjs</span>
+            <span class="tag">docx</span>
+            <span class="tag">Vitest</span>
+            <span class="tag">Vercel</span>
+          </div>
+          <p style="margin-top:var(--sm)">
+            LLM 공급자는 <b>환경변수 한 줄로 교체</b>되도록 추상화해 뒀습니다 —
+            개발 중 실제로 Gemini에서 OpenAI로 갈아탔고, 기능 코드는 한 줄도 고치지 않았습니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="infobox plate">
+        <div class="infobox-tab label">개인정보</div>
+        <div class="infobox-body">
+          업로드한 원본은 보관하지 않습니다. 저장은 <b>로그인한 본인만</b> 볼 수 있고,
+          공유 링크는 <b>만든 사람이 언제든 끌 수 있습니다</b>(끄는 즉시 기존 링크도 무효).
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ── 푸터 ── -->
+  <footer class="footer chamfer-frame">
+    <div class="carbon-slab chamfer-face">
+      <div class="footer-inner">
+        <span class="badge-esrb">2026 SUMMER CAMP · SW PROJECT</span>
+        <p>
+          영업달인 강실장 — 고객 완전 분석 기반 원클릭 영업 자료 생성 서비스.<br>
+          배포판 · <a href="https://sales-persona-ai-ruddy.vercel.app" target="_blank" rel="noopener noreferrer">sales-persona-ai-ruddy.vercel.app</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+
+</body></html>

@@ -1,0 +1,479 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>trip-planner 소개</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f1f5f9;
+    --card-bg: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-2: #7c3aed;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard","Apple SD Gothic Neo","Segoe UI","Malgun Gothic",sans-serif;
+    line-height: 1.6;
+  }
+  .bg-decor { position: fixed; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; }
+  .bg-decor .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.25; }
+  .bg-decor .blob-1 { width: 460px; height: 460px; background: var(--accent); top: -150px; right: -120px; }
+  .bg-decor .blob-2 { width: 400px; height: 400px; background: var(--accent-2); bottom: -170px; left: -130px; }
+
+  .hero {
+    position: relative; overflow: hidden;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; padding: 56px 20px 64px;
+    box-shadow: 0 12px 30px -16px rgba(37, 99, 235, 0.5);
+  }
+  .hero::before {
+    content: ""; position: absolute; top: -80px; right: 60px; width: 260px; height: 260px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.32), transparent 70%); pointer-events: none;
+  }
+  .hero-inner { position: relative; z-index: 1; max-width: 1060px; margin: 0 auto; }
+  .hero-grid { display: flex; flex-direction: column; align-items: center; gap: 36px; }
+  .hero-copy { max-width: 620px; text-align: center; }
+  .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 15px; margin-bottom: 22px; opacity: .95; }
+  .brand .logo { font-size: 22px; }
+  .eyebrow {
+    display: inline-block; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.35);
+    padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; margin-bottom: 18px;
+  }
+  .headline { margin: 0 0 14px; font-size: 36px; font-weight: 800; line-height: 1.35; text-wrap: balance; }
+  .hero .lead { margin: 0 auto 28px; font-size: 15.5px; opacity: 0.95; max-width: 560px; }
+  .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    border: 0; padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 700;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: transform .12s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: #fff; color: var(--accent-2); box-shadow: 0 10px 24px -10px rgba(15,23,42,.4); }
+  .btn-ghost { background: rgba(255,255,255,.14); color: #fff; border: 1.5px solid rgba(255,255,255,.5); }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 26px; }
+  .hero-badges span {
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32);
+    padding: 5px 12px; border-radius: 999px; font-size: 12.5px;
+  }
+
+  /* --- 실제 화면 미니 목업 --- */
+  .hero-mock-wrap { width: 100%; max-width: 400px; }
+  .mock-browser {
+    background: #fff; border-radius: 14px; overflow: hidden; color: var(--text);
+    box-shadow: 0 26px 54px -18px rgba(15,23,42,.55); transform: rotate(.6deg);
+  }
+  .mock-bar { display: flex; align-items: center; gap: 5px; padding: 9px 12px; background: #e2e8f0; }
+  .mock-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .mock-dot.r { background: #f87171; } .mock-dot.y { background: #fbbf24; } .mock-dot.g { background: #34d399; }
+  .mock-url { margin-left: 8px; background: #fff; border-radius: 999px; padding: 3px 10px; font-size: 9.5px; color: var(--muted); flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mock-hero { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; padding: 16px 16px 20px; }
+  .mock-badge { display: inline-block; background: rgba(255,255,255,.25); font-size: 8.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-bottom: 7px; }
+  .mock-hero h4 { margin: 0 0 4px; font-size: 13px; }
+  .mock-hero p { margin: 0; font-size: 9px; opacity: .9; }
+  .mock-steps { display: flex; gap: 0; padding: 10px 16px 0; font-size: 8.5px; color: #94a3b8; }
+  .mock-step { flex: 1; text-align: center; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; font-weight: 600; }
+  .mock-step.active { color: var(--accent); border-color: var(--accent); }
+  .mock-panels { padding: 14px 16px 18px; display: grid; gap: 10px; }
+  .mock-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+  .mock-card .mock-label { font-size: 8.5px; font-weight: 800; color: #334155; margin-bottom: 6px; }
+  .mock-field { background: #fff; border: 1px solid var(--border); border-radius: 6px; height: 20px; margin-bottom: 6px; display: flex; align-items: center; padding: 0 8px; font-size: 8.5px; color: #64748b; }
+  .mock-field:last-child { margin-bottom: 0; }
+
+  .page { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+  .stepper { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 28px auto; flex-wrap: wrap; max-width: 900px; }
+  .stepper a {
+    color: var(--muted); text-decoration: none; font-size: 12.5px; font-weight: 600;
+    background: #fff; border: 1px solid var(--border); padding: 7px 14px; border-radius: 999px;
+  }
+  .stepper a:hover { border-color: var(--accent); color: var(--accent); }
+
+  section.block { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 36px 40px; margin-bottom: 22px; }
+  section.block h2 { margin: 0 0 6px; font-size: 23px; }
+  section.block .sub { margin: 0 0 26px; color: var(--muted); font-size: 14px; }
+  .section-icon { font-size: 26px; margin-bottom: 10px; display: block; }
+
+  .highlight-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: -40px auto 26px; max-width: 900px; padding: 0 20px; position: relative; z-index: 2; }
+  .highlight-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-top: 4px solid var(--accent);
+    border-radius: 16px; padding: 20px 18px; box-shadow: 0 14px 30px -18px rgba(15,23,42,.25); text-align: center;
+  }
+  .highlight-card:nth-child(2) { border-top-color: var(--accent-2); }
+  .highlight-card:nth-child(3) { border-top-color: #ea580c; }
+  .highlight-card .num { font-size: 12px; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
+  .highlight-card p { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.4; }
+
+  /* --- 재사용 콜아웃(인용구) --- */
+  .callout {
+    position: relative; border-left: 4px solid var(--accent-2);
+    background: linear-gradient(135deg, #eef2ff, #f5f3ff); border-radius: 0 14px 14px 0;
+    padding: 20px 24px 20px 46px; margin-bottom: 20px;
+  }
+  .callout::before {
+    content: "\201C"; position: absolute; top: -6px; left: 14px; font-size: 46px; line-height: 1;
+    color: var(--accent-2); opacity: .3; font-family: Georgia, serif;
+  }
+  .callout p { margin: 0; font-size: 15px; line-height: 1.7; }
+  .callout p + p { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+  .callout b { color: var(--accent-2); }
+  .callout.callout-alt { border-left-color: var(--accent); background: linear-gradient(135deg, #eff6ff, #ecfeff); }
+  .callout.callout-alt::before { color: var(--accent); }
+  .callout.callout-alt b { color: var(--accent); }
+
+  .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .why-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+  .why-card .why-icon { font-size: 22px; margin-bottom: 8px; display: block; }
+  .why-card h3 { margin: 0 0 8px; font-size: 15px; }
+  .why-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+  /* --- 누구에게: 타임라인 --- */
+  .who-timeline { list-style: none; margin: 0 auto; padding: 0; max-width: 560px; position: relative; }
+  .who-timeline::before {
+    content: ""; position: absolute; left: 15px; top: 6px; bottom: 6px; width: 2px;
+    background: linear-gradient(var(--accent), var(--accent-2));
+  }
+  .who-timeline li { position: relative; display: flex; gap: 16px; align-items: flex-start; padding-bottom: 22px; }
+  .who-timeline li:last-child { padding-bottom: 0; }
+  .who-timeline .dot {
+    flex-shrink: 0; width: 32px; height: 32px; border-radius: 50%; background: #fff; z-index: 1;
+    border: 2px solid var(--accent); color: var(--accent); font-weight: 800; font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .who-timeline li:nth-child(3) .dot, .who-timeline li:nth-child(4) .dot { border-color: var(--accent-2); color: var(--accent-2); }
+  .who-timeline .txt { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; font-size: 13.5px; flex: 1; }
+  .who-timeline .txt .emoji { margin-right: 6px; }
+
+  .try-card {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); border-radius: 18px; padding: 30px 34px;
+    color: #fff; text-align: center; box-shadow: 0 16px 34px -18px rgba(37,99,235,.55);
+  }
+  .try-card h3 { margin: 0 0 8px; font-size: 20px; }
+  .try-card p { margin: 0 0 20px; font-size: 13.5px; opacity: .92; }
+  .try-steps { display: flex; justify-content: center; gap: 18px; margin-top: 24px; flex-wrap: wrap; }
+  .try-step { background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); border-radius: 12px; padding: 14px 18px; font-size: 12.5px; max-width: 200px; }
+  .try-step .num { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: var(--accent-2); align-items: center; justify-content: center; font-weight: 800; font-size: 12px; margin-bottom: 8px; }
+  .try-note { margin-top: 18px; font-size: 12px; opacity: .85; }
+
+  .compare-wrap { overflow-x: auto; }
+  table.compare { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 560px; }
+  table.compare th, table.compare td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.compare th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+  table.compare td.week1-cell { color: var(--muted); }
+  .week-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; margin-bottom: 4px; }
+  .week-badge.w1 { background: #f1f5f9; color: var(--muted); }
+  .week-badge.w2 { background: #eef2ff; color: var(--accent); }
+
+  .why-changed { background: #fff7ed; border: 1px solid #fdba74; border-radius: 14px; padding: 18px 22px; margin: 22px 0 0; font-size: 13.5px; }
+  .why-changed b { color: #c2410c; }
+
+  /* --- 시행착오: 번호 타임라인 + 문제/해결 분할 --- */
+  .lesson-list { list-style: none; margin: 0; padding: 0; position: relative; }
+  .lesson-list::before { content: ""; position: absolute; left: 19px; top: 4px; bottom: 4px; width: 2px; background: var(--border); }
+  .lesson-item { position: relative; padding: 0 0 22px 56px; }
+  .lesson-item:last-child { padding-bottom: 0; }
+  .lesson-num {
+    position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%; z-index: 1;
+    background: #fff; border: 2px solid var(--accent-2); color: var(--accent-2);
+    display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;
+  }
+  .lesson-item .tag {
+    display: inline-block; font-size: 11px; font-weight: 700; color: var(--accent-2);
+    background: #f5f3ff; border: 1px solid #ddd6fe; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+  }
+  .lesson-item h4 { margin: 0 0 10px; font-size: 14.5px; }
+  .lesson-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .lesson-split .box-label { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .03em; margin-bottom: 5px; text-transform: uppercase; opacity: .7; }
+  .lesson-split .problem-box { background: #fef2f2; border: 1px solid #fecaca; border-radius: 10px; padding: 12px 14px; font-size: 12.5px; color: #7f1d1d; }
+  .lesson-split .fix-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 12px 14px; font-size: 12.5px; color: #14532d; }
+  .lesson-split .fix-box code { background: rgba(0,0,0,.06); border-radius: 4px; padding: 1px 5px; font-size: 11px; }
+
+  /* --- Footer 바 --- */
+  .footer-bar { background: #0f172a; color: #cbd5e1; margin-top: 40px; padding: 34px 20px 40px; }
+  .footer-bar-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+  .footer-bar .stack-label { font-size: 11.5px; color: #64748b; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 12px; }
+  .stack-badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .footer-bar .stack-badges span { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.15); color: #cbd5e1; font-size: 12px; padding: 5px 12px; border-radius: 999px; }
+  .footer-bar .footer-note { text-align: center; color: #64748b; font-size: 12.5px; margin: 18px 0 0; }
+  .footer-bar .footer-note a { color: #93c5fd; }
+
+  @media (max-width: 860px) {
+    .hero-mock-wrap { max-width: 320px; }
+  }
+  @media (min-width: 860px) {
+    .hero-grid { flex-direction: row; align-items: center; text-align: left; }
+    .hero-copy { text-align: left; max-width: none; flex: 1.15; }
+    .hero-mock-wrap { flex: 0.85; }
+    .hero .lead { margin-left: 0; }
+    .cta-row, .hero-badges { justify-content: flex-start; }
+  }
+  @media (max-width: 720px) {
+    .why-grid { grid-template-columns: 1fr; }
+    .highlight-row { grid-template-columns: 1fr; margin-top: -24px; }
+    .lesson-split { grid-template-columns: 1fr; }
+    section.block { padding: 26px 20px; }
+    .headline { font-size: 27px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-decor"><div class="blob blob-1"></div><div class="blob blob-2"></div></div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="brand"><span class="logo">🧳</span> trip-planner</div>
+        <span class="eyebrow">✨ 코드스쿼드 개인 프로젝트 · 2주차 발표</span>
+        <h1 class="headline">여행 일정, 손으로 짜지 말고<br>자동으로 만들어 드릴게요</h1>
+        <p class="lead">여행 조건과 방문하고 싶은 장소만 알려주면, 위치·운영시간·이동시간·예산까지 고려해서 날짜별 여행 일정을 자동으로 짜주는 도구입니다.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://trip-planner-7mqv.onrender.com" target="_blank" rel="noopener">🚀 지금 체험하기 →</a>
+        </div>
+        <div class="hero-badges">
+          <span>Python 3.10+ · 표준 라이브러리만 사용</span>
+          <span>Google Maps API 연동</span>
+          <span>친구들과 함께 계획하기</span>
+          <span>날짜별 직접 편집</span>
+        </div>
+      </div>
+
+      <div class="hero-mock-wrap">
+        <div class="mock-browser">
+          <div class="mock-bar">
+            <span class="mock-dot r"></span><span class="mock-dot y"></span><span class="mock-dot g"></span>
+            <span class="mock-url">🔒 trip-planner-7mqv.onrender.com</span>
+          </div>
+          <div class="mock-hero">
+            <span class="mock-badge">📍 실시간 목적지 미리보기</span>
+            <h4>🌊 강릉 · 경포해변</h4>
+            <p>18:52 일몰 · 대중교통 이동 기준</p>
+          </div>
+          <div class="mock-steps">
+            <span class="mock-step active">① 여행 조건</span>
+            <span class="mock-step">② 방문 장소</span>
+            <span class="mock-step">③ 일정 생성</span>
+          </div>
+          <div class="mock-panels">
+            <div class="mock-card">
+              <div class="mock-label">여행 기본 정보</div>
+              <div class="mock-field">여행지 — 강릉</div>
+              <div class="mock-field">숙소 이름 — 경포 호텔</div>
+            </div>
+            <div class="mock-card">
+              <div class="mock-label">방문 희망 장소</div>
+              <div class="mock-field">경포해변, 오죽헌, 강릉커피거리</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="highlight-row">
+  <div class="highlight-card">
+    <div class="num">핵심 1</div>
+    <p>📍 위치 + 운영시간 + 예산을<br>동시에 고려해서 일정 배치</p>
+  </div>
+  <div class="highlight-card">
+    <div class="num">핵심 2</div>
+    <p>👥 친구들과 장소를 모아<br>하나의 일정으로 자동 생성</p>
+  </div>
+  <div class="highlight-card">
+    <div class="num">핵심 3</div>
+    <p>✏️ 생성 후에도 원하는 날짜만<br>골라서 쉽게 재조정</p>
+  </div>
+</div>
+
+<div class="stepper">
+  <a href="#intro">🧭 소개</a>
+  <a href="#try">🔗 체험하기</a>
+  <a href="#changes">🔄 1주차 → 2주차</a>
+  <a href="#lessons">🛠️ 시행착오 &amp; 배운 점</a>
+</div>
+
+<div class="page">
+
+  <section class="block" id="intro">
+    <span class="section-icon">🧭</span>
+    <h2>왜 만들었나요?</h2>
+    <p class="sub">여행 준비 과정에서 실제로 겪었던 불편함에서 출발했습니다.</p>
+
+    <div class="callout">
+      <p>지도 앱은 장소 저장은 잘 되지만, <b>일정까지 자동으로 만들어주지는 않습니다.</b></p>
+      <p>결국 사용자가 직접 위치·운영시간·이동시간을 하나씩 따져가며 일정을 짜야 합니다. 서로 멀리 떨어진 곳을 같은 날 넣거나 하루에 너무 많은 곳을 몰아넣으면, 이동시간만 늘어나고 정작 여행 만족도는 떨어지죠. trip-planner는 이 마지막 단계 — "저장한 장소를 실제로 갈 수 있는 일정으로 바꾸는 일" — 을 대신해 줍니다.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <span class="why-icon">🗺️</span>
+        <h3>위치를 고려한 자동 배치</h3>
+        <p>가까운 장소끼리 같은 날짜로 자동 그룹화하고, 이동 동선을 고려해 방문 순서를 정합니다. <b>덕분에 하루 종일 왔다갔다 하며 시간을 낭비하지 않습니다.</b></p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">⏰</span>
+        <h3>운영시간·예산까지 검증</h3>
+        <p>실제 요일별 영업시간과 예산·이동시간 기준을 넘으면, 우선순위가 낮은 장소부터 자동으로 재조정합니다. <b>덕분에 막상 가보니 문이 닫혀 있거나 예산을 훌쩍 넘기는 일을 미리 막을 수 있습니다.</b></p>
+      </div>
+      <div class="why-card">
+        <span class="why-icon">👥</span>
+        <h3>혼자든, 여럿이든</h3>
+        <p>혼자 계획해도 되고, 친구들과 링크를 공유해서 각자 원하는 장소를 모으면 자동으로 하나의 일정으로 합쳐줍니다. <b>덕분에 단체 채팅방에서 일일이 의견을 맞출 필요가 없습니다.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <span class="section-icon">🙋</span>
+    <h2>누구에게, 언제 쓸모있나요?</h2>
+    <ol class="who-timeline">
+      <li><span class="dot">1</span><div class="txt"><span class="emoji">📍</span> 여행지는 정했지만, 일정을 어떻게 짜야 할지 막막한 사람</div></li>
+      <li><span class="dot">2</span><div class="txt"><span class="emoji">👯</span> 친구들과 같이 가는데, 각자 원하는 곳을 조율해야 하는 사람</div></li>
+      <li><span class="dot">3</span><div class="txt"><span class="emoji">🤔</span> 어디를 갈지도 아직 못 정해서, AI 추천까지 받고 싶은 사람</div></li>
+      <li><span class="dot">4</span><div class="txt"><span class="emoji">💸</span> 정해진 예산 안에서 알차게 여행하고 싶은 사람</div></li>
+    </ol>
+  </section>
+
+  <section class="block" id="try">
+    <span class="section-icon">🔗</span>
+    <h2>체험하기</h2>
+    <p class="sub">실제 Render 서버에 배포되어 있어서, 링크만 있으면 누구나 지금 바로 사용할 수 있어요.</p>
+    <div class="try-card">
+      <h3>✈️ trip-planner 웹 서비스</h3>
+      <p>여행지·기간·예산만 입력하면 AI가 장소를 추천하고, 일정까지 자동으로 만들어 드려요.</p>
+      <a class="btn btn-primary" href="https://trip-planner-7mqv.onrender.com" target="_blank" rel="noopener">🚀 trip-planner-7mqv.onrender.com 열기 →</a>
+      <div class="try-steps">
+        <div class="try-step"><span class="num">1</span><br>여행지·기간·예산·이동수단 입력</div>
+        <div class="try-step"><span class="num">2</span><br>장소 이름 입력 또는 AI 추천 카드에서 선택</div>
+        <div class="try-step"><span class="num">3</span><br>"일정 만들기" → 날짜별 일정 확인 및 편집</div>
+      </div>
+      <div class="try-note">⚠️ 무료 호스팅(Render) 특성상 오래 방문이 없으면 서버가 잠들어요 — 처음 열 때 30~60초 정도 걸릴 수 있습니다.</div>
+    </div>
+  </section>
+
+  <section class="block" id="changes">
+    <span class="section-icon">🔄</span>
+    <h2>1주차 → 2주차, 무엇이 달라졌나요?</h2>
+    <p class="sub">1주차에는 "정확하게 일정을 계산하는 엔진"을 만드는 데 집중했고, 2주차에는 "실제 서비스처럼 쓸 수 있게" 만드는 데 집중했습니다.</p>
+
+    <div class="compare-wrap">
+      <table class="compare">
+        <tbody><tr>
+          <th style="width:18%">구분</th>
+          <th style="width:41%">1주차</th>
+          <th style="width:41%">2주차</th>
+        </tr>
+        <tr>
+          <td>사용 방식</td>
+          <td class="week1-cell"><span class="week-badge w1">1주차</span><br>터미널에서 CLI로 실행, config.json + places.csv 파일을 직접 준비</td>
+          <td><span class="week-badge w2">2주차</span><br>브라우저로 여는 웹 UI, 실제 배포된 링크로 누구나 바로 체험 가능</td>
+        </tr>
+        <tr>
+          <td>장소 입력</td>
+          <td class="week1-cell">CSV 파일에 위치·운영시간·비용을 전부 직접 입력해야 함</td>
+          <td>이름만 입력하면 자동 조회, 또는 AI가 사진 카드로 인기 장소를 추천 → 체크박스로 선택</td>
+        </tr>
+        <tr>
+          <td>협업</td>
+          <td class="week1-cell">혼자 계획하는 것만 가능</td>
+          <td>친구들과 링크 공유 → 각자 원하는 장소 제출 → 자동으로 하나의 일정으로 병합(실시간 반영)</td>
+        </tr>
+        <tr>
+          <td>일정 수정</td>
+          <td class="week1-cell">마음에 안 들면 CSV를 고치고 처음부터 다시 실행</td>
+          <td>결과 화면에서 장소별로 원하는 날짜를 드롭다운으로 골라 바로 재계산</td>
+        </tr>
+        <tr>
+          <td>디자인</td>
+          <td class="week1-cell">기능 검증 위주의 단순한 화면</td>
+          <td>목적지 사진 배너, 사진 중심 추천 카드, 2단 대시보드 레이아웃으로 4차례 개선</td>
+        </tr>
+        <tr>
+          <td>검증</td>
+          <td class="week1-cell">실제 삿포로 여행 데이터로 종단 테스트</td>
+          <td>단위 테스트 145개 자동화 + 내장 브라우저로 화면별 사용자 테스트, 실제 배포 후 라이브 검증</td>
+        </tr>
+      </tbody></table>
+    </div>
+
+    <div class="why-changed">
+      <b>왜 바뀌었나?</b> 1주차 결과물을 친구들에게 보여줬더니 "CSV 입력이 번거롭다", "협업이 어렵다"는 피드백을 받았습니다. 그래서 계산 엔진(그룹화·스케줄링 알고리즘)은 그대로 유지한 채, 입력 방식과 협업, UI를 실제 서비스처럼 개선했습니다.
+    </div>
+  </section>
+
+  <section class="block" id="lessons">
+    <span class="section-icon">🛠️</span>
+    <h2>개발 과정의 시행착오와 배운 점</h2>
+    <p class="sub">특히 기억에 남는 것들만 추렸습니다.</p>
+
+    <ol class="lesson-list">
+      <li class="lesson-item">
+        <span class="lesson-num">1</span>
+        <span class="tag">서버 구조</span>
+        <h4>요청 하나가 서버 전체를 막아버린 문제</h4>
+        <div class="lesson-split">
+          <div class="problem-box"><span class="box-label">😵 문제</span>자동 추천처럼 네트워크 대기가 있는 요청 하나를 처리하는 동안, 다른 모든 요청이 함께 멈춰버리는 걸 브라우저 탭 두 개를 띄워보고 발견했습니다.</div>
+          <div class="fix-box"><span class="box-label">✅ 해결</span>요청을 동시에 처리하도록 서버 구조를 바꿨습니다. <code>HTTPServer → ThreadingHTTPServer</code></div>
+        </div>
+      </li>
+
+      <li class="lesson-item">
+        <span class="lesson-num">2</span>
+        <span class="tag">데이터 정확성</span>
+        <h4>표기 체계가 다르면 "비슷한 이름" 판단이 무의미해짐</h4>
+        <div class="lesson-split">
+          <div class="problem-box"><span class="box-label">😵 문제</span>"삿포로 워싱턴 호텔 플라자"를 검색했더니 정답인데도 영문 정식명("Sapporo Washington Hotel Plaza")으로 돌아와서, 한글-영문 유사도 비교가 낮게 나와 정상 결과를 잘못 걸러내는 버그가 있었습니다.</div>
+          <div class="fix-box"><span class="box-label">✅ 해결</span>입력이 한글인데 결과에 한글이 전혀 없으면 표기 체계가 다르다고 보고, 유사도 검사를 건너뛰도록 예외 처리했습니다.</div>
+        </div>
+      </li>
+
+      <li class="lesson-item">
+        <span class="lesson-num">3</span>
+        <span class="tag">CSS 만으로 인터랙션</span>
+        <h4>체크를 해제해도 카드가 계속 "선택됨"으로 보인 문제</h4>
+        <div class="lesson-split">
+          <div class="problem-box"><span class="box-label">😵 문제</span>추천 카드 클릭 시 테두리가 파랗게 강조되도록 JS 없이 CSS만으로 만들어뒀는데, 카드에 날짜 선택 드롭다운을 추가하자 체크 여부와 상관없이 모든 카드가 "선택됨"으로 보였습니다. 브라우저가 체크박스뿐 아니라 <b>드롭다운의 선택된 옵션에도 똑같이 반응하는 CSS 속성</b>을 그대로 쓰고 있었던 게 원인이었습니다.</div>
+          <div class="fix-box"><span class="box-label">✅ 해결</span>체크박스만 정확히 가리키도록 CSS 조건을 구체화했습니다. <code>:has(:checked) → :has(input[type="checkbox"]:checked)</code></div>
+        </div>
+      </li>
+
+      <li class="lesson-item">
+        <span class="lesson-num">4</span>
+        <span class="tag">폼 파싱</span>
+        <h4>일부만 날짜를 지정했더니 다른 장소가 엉뚱한 날짜로 밀린 문제</h4>
+        <div class="lesson-split">
+          <div class="problem-box"><span class="box-label">😵 문제</span>날짜별 편집 기능에서 여러 장소 중 몇 개만 날짜를 지정하고 나머지는 "자동"으로 남겨두면, 전혀 다른 장소가 엉뚱한 날짜로 배정되는 버그가 있었습니다. 폼 데이터를 읽어오는 표준 기능이 <b>빈 값을 통째로 건너뛰어버려서</b>, 값들의 순서가 하나씩 밀린 게 원인이었습니다.</div>
+          <div class="fix-box"><span class="box-label">✅ 해결</span>빈 값도 그대로 유지하도록 옵션을 켜서 해결하고, 재발 방지용 자동 테스트를 추가했습니다. <code>parse_qs(keep_blank_values=True)</code></div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="callout callout-alt" style="margin-top:22px;">
+      <p><b>AI와의 협업 — 계획을 먼저 세우고, 다른 시각으로 검증받기</b></p>
+      <p>기능을 바로 구현하기보다 설계 계획을 먼저 세우고, 독립적인 검토를 한 번 더 거치는 방식으로 작업했습니다. 그 과정에서 "사용자가 날짜를 못박아도 자동 재배치 로직이 조용히 다른 날짜로 옮겨버리는" 것처럼, 구현하고 나서야 알아챘을 법한 설계 결함이 실제로 발견됐습니다. 덕분에 구현 전에 설계 오류를 미리 발견해 수정할 수 있었고, 디버깅에 쓸 시간도 줄일 수 있었습니다.</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="footer-bar">
+  <div class="footer-bar-inner">
+    <div class="stack-label">기술 스택</div>
+    <div class="stack-badges">
+      <span>Python stdlib http.server</span>
+      <span>Google Places / Distance Matrix API</span>
+      <span>Render 배포</span>
+      <span>GitHub Private Repo</span>
+    </div>
+    <p class="footer-note">trip-planner · 코드스쿼드 개인 프로젝트 · <a href="https://trip-planner-7mqv.onrender.com" target="_blank" rel="noopener">Live Demo</a></p>
+  </div>
+</div>
+
+
+
+</body></html>

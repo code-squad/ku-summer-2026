@@ -1,0 +1,591 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCC Workplan — 도구 소개</title>
+<style>
+  :root{
+    --ink:#1d1d1f; --muted:#7a7a7a; --sub:#333; --line:#e6e6e6;
+    --blue:#0066cc; --blue2:#2997ff; --bg:#fff; --soft:#fafafc;
+    --warm:#f5f5f7; --red:#c9391a; --green:#1b7a3f;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Apple SD Gothic Neo','Malgun Gothic',Inter,sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.55;
+  }
+  a{color:var(--blue); text-decoration:none}
+  .wrap{max-width:920px; margin:0 auto; padding:0 24px}
+  .narrow{max-width:760px}
+
+  /* nav */
+  nav{position:fixed; top:0; left:0; right:0; z-index:50; height:46px; background:rgba(0,0,0,.92);
+      backdrop-filter:saturate(180%) blur(20px); display:flex; align-items:center}
+  nav .wrap{width:100%; display:flex; align-items:center; gap:26px}
+  .brand{font-size:14px; font-weight:600; letter-spacing:-.2px; color:#fff}
+  .brand span{color:var(--blue2)}
+  .navlinks{display:flex; gap:18px; margin-left:auto; font-size:12.5px; color:#c8c8c8; flex-wrap:wrap}
+  .navlinks a{color:#c8c8c8}
+  .navlinks a:hover{color:#fff}
+  .navlinks a.cta{color:var(--blue2); font-weight:600}
+
+  /* sections */
+  section{padding:88px 0; border-top:1px solid var(--line)}
+  section.dark{background:#000; color:#f5f5f7; border-top:none}
+  section.soft{background:var(--warm)}
+  .eyebrow{display:block; font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+           color:var(--blue); margin:0 0 14px}
+  .dark .eyebrow{color:var(--blue2)}
+  h1{font-size:clamp(34px,5.2vw,58px); font-weight:600; line-height:1.06; letter-spacing:-.5px; margin:0 0 22px}
+  h2{font-size:clamp(25px,3.2vw,38px); font-weight:600; line-height:1.12; letter-spacing:-.4px; margin:0 0 18px}
+  h3{font-size:17px; font-weight:600; letter-spacing:-.2px; margin:0 0 8px}
+  p{margin:0 0 16px; font-size:17px; color:var(--sub)}
+  .dark p{color:#c7c7cc}
+  .lead{font-size:clamp(18px,1.8vw,23px); line-height:1.35; color:#333; max-width:64ch}
+  .dark .lead{color:#d8d8dd}
+  b,strong{font-weight:600; color:var(--ink)}
+  .dark b,.dark strong{color:#fff}
+
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 34px}
+  .chip{font-size:13.5px; color:var(--sub); background:var(--soft); border:1px solid #f0f0f0;
+        padding:7px 13px; border-radius:11px}
+  .dark .chip{color:#d0d0d5; background:#141414; border-color:#2a2a2a}
+
+  .btn{display:inline-block; background:var(--blue); color:#fff; font-size:16.5px; font-weight:500;
+       padding:12px 24px; border-radius:9999px}
+  .btn:hover{background:#0055aa}
+  .btn.ghost{background:transparent; color:var(--blue); border:1px solid var(--blue); padding:11px 23px}
+  .btnrow{display:flex; gap:12px; flex-wrap:wrap; margin:0 0 40px}
+
+  .stats{display:flex; gap:38px; flex-wrap:wrap; padding-top:30px; border-top:1px solid var(--line)}
+  .stats div span{display:block; font-size:12px; color:var(--muted)}
+  .stats div b{display:block; font-size:15px; margin-top:4px}
+
+  .grid{display:grid; gap:18px; margin:26px 0 0}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .card{background:var(--soft); border:1px solid #f0f0f0; border-radius:16px; padding:22px}
+  .dark .card{background:#111; border-color:#252525}
+  .dark .card h3{color:#fff}
+  .dark .card .tag{color:#9a9aa0}
+  .dark .card code{background:#1c1c1e; color:#e8e8ed}
+  .card p{font-size:15px; margin:0}
+  .card .tag{font-size:11.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+             color:var(--muted); display:block; margin-bottom:9px}
+
+  /* video */
+  .videobox{margin:30px 0 14px; border-radius:18px; overflow:hidden; background:#000;
+            border:1px solid #1e1e1e; box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  video{display:block; width:100%; height:auto; background:#000}
+  .caption{font-size:13.5px; color:var(--muted); margin:0}
+  .dark .caption{color:#8a8a90}
+
+  /* table */
+  .tblwrap{overflow-x:auto; margin:26px 0 0; border:1px solid var(--line); border-radius:14px}
+  table{border-collapse:collapse; width:100%; min-width:640px; font-size:14.5px}
+  th,td{text-align:left; padding:13px 16px; border-bottom:1px solid var(--line); vertical-align:top}
+  thead th{font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted);
+           background:var(--soft); font-weight:600}
+  tbody tr:last-child td{border-bottom:none}
+  td.k{font-weight:600; white-space:nowrap; width:150px}
+  td.w1{color:var(--muted)}
+  td.w2{color:var(--ink)}
+  .arrow{color:var(--blue); font-weight:600}
+
+  /* change list */
+  .change{border-top:1px solid var(--line); padding:26px 0}
+  .change:first-of-type{border-top:none}
+  .change .n{font-size:12px; font-weight:600; letter-spacing:.08em; color:var(--blue); text-transform:uppercase}
+  .change h3{margin:6px 0 10px; font-size:20px}
+  .whyrow{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:12px}
+  .why{background:var(--soft); border-radius:12px; padding:14px 16px; font-size:14.5px; color:var(--sub)}
+  .why b{display:block; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+         color:var(--muted); margin-bottom:5px; font-weight:600}
+
+  /* mistakes */
+  .mist{border-left:3px solid var(--line); padding:2px 0 2px 20px; margin:0 0 28px}
+  .mist.fixed{border-left-color:var(--green)}
+  .mist.open{border-left-color:var(--red)}
+  .mist .lbl{font-size:11.5px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  .mist h3{margin:5px 0 8px}
+  .mist p{font-size:15px; margin:0 0 8px}
+  .badge{display:inline-block; font-size:11.5px; font-weight:600; padding:3px 9px; border-radius:9999px;
+         background:#eef7f1; color:var(--green)}
+  .badge.o{background:#fdeeea; color:var(--red)}
+
+  .lesson{background:#000; color:#f5f5f7; border-radius:20px; padding:34px 30px; margin:34px 0 0}
+  .lesson h3{color:#fff; font-size:22px; margin:0 0 10px; letter-spacing:-.3px}
+  .lesson p{color:#c7c7cc; font-size:16px}
+  .lesson b,.lesson strong{color:#fff; font-weight:600}
+  .lesson code{background:#1c1c1e; color:#e8e8ed}
+  .lesson .q{font-size:clamp(20px,2.6vw,28px); font-weight:600; line-height:1.3; color:#fff;
+             letter-spacing:-.3px; margin:0 0 22px}
+  .lesson hr{border:none; border-top:1px solid #262626; margin:26px 0}
+
+  ul.clean{margin:0; padding-left:20px; font-size:15px; color:var(--sub)}
+  ul.clean li{margin-bottom:7px}
+  .dark ul.clean{color:#c7c7cc}
+
+  code{font-family:'SF Mono',ui-monospace,Menlo,monospace; font-size:.9em;
+       background:#f0f0f2; padding:1.5px 5px; border-radius:5px; color:#333}
+  .dark code{background:#1c1c1e; color:#d8d8dd}
+
+  footer{padding:56px 0 72px; text-align:center; border-top:1px solid var(--line)}
+  footer p{font-size:13.5px; color:var(--muted); margin:0 0 6px}
+
+  @media (max-width:640px){
+    section{padding:64px 0}
+    .navlinks{display:none}
+    .stats{gap:22px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">MCC <span>Workplan</span></span>
+    <div class="navlinks">
+      <a href="#why">왜 만들었나</a>
+      <a href="#demo">데모</a>
+      <a href="#how">동작</a>
+      <a href="#diff">1주차→2주차</a>
+      <a href="#lessons">배운 점</a>
+      <a class="cta" href="https://mcc-workplan.vercel.app/workplan-app" target="_blank" rel="noopener">체험하기 →</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ─────────────── HERO ─────────────── -->
+<header style="padding:140px 0 84px">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--muted)">Case → Workplan Generator · 2주차 발표</span>
+    <h1>하버드 케이스 PDF를 넣으면,<br>워크플랜 엑셀이 나옵니다.</h1>
+    <p class="lead">케이스를 정독해 <b>주요 내용과 Exhibit 전수 분석</b>을 정리하고,
+      <b>Issue Question → KQ → SQ → 조사항목</b>과 각 질문의 <b>가설(HYPO/AF)</b>·<b>Output Image</b>까지
+      학회 제출 포맷 그대로 엑셀로 내려주는 도구입니다.</p>
+    <div class="chips">
+      <span class="chip">PDF 업로드</span>
+      <span class="chip">pdf.js 텍스트 추출</span>
+      <span class="chip">Claude API · Tool Use</span>
+      <span class="chip">2단계 파이프라인</span>
+      <span class="chip">Exhibit 전수 분석</span>
+      <span class="chip">Excel 다운로드</span>
+    </div>
+    <div class="btnrow">
+      <a class="btn" href="https://mcc-workplan.vercel.app/workplan-app" target="_blank" rel="noopener">체험하기 →</a>
+      <a class="btn ghost" href="#demo">데모 영상 보기</a>
+    </div>
+    <div class="stats">
+      <div><span>대상 사용자</span><b>케이스 준비 학생 · 초기 문제정의가 필요한 실무자</b></div>
+      <div><span>현재 상태</span><b>Phase 1 (MVP) · 배포 완료</b></div>
+      <div><span>실측 처리 시간</span><b>22p 케이스 기준 약 4분 (Sonnet 5)</b></div>
+    </div>
+  </div>
+</header>
+
+<!-- ─────────────── WHY ─────────────── -->
+<section id="why">
+  <div class="wrap">
+    <span class="eyebrow">01 · 왜 만들었나</span>
+    <h2>가장 오래 걸리는 구간은<br>분석이 아니라 <b>분해</b>였습니다.</h2>
+    <p class="lead">케이스를 다 읽고도 "그래서 뭘 먼저 확인해야 하지?"에서 멈춥니다.
+      Exhibit 13개를 한 장씩 넘겨보며 어느 것이 쓸모 있는지 판단하는 데만 한 시간이 갑니다.
+      이 도구는 결론을 대신 내리지 않습니다. 대신 <b>답해야 할 질문의 목록과 순서</b>를 먼저 세워줍니다.</p>
+
+    <div class="grid g3">
+      <div class="card">
+        <span class="tag">누구에게</span>
+        <h3>케이스 스터디를 준비하는 학생</h3>
+        <p>스스로 KQ를 잡아본 뒤, 이 도구 결과와 <b>대조군</b>으로 비교하는 용도. 정답지가 아니라 채점 기준표에 가깝습니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">누구에게</span>
+        <h3>팀 논의를 시작해야 하는 사람</h3>
+        <p>모든 결과가 같은 계층 구조로 나오기 때문에, "네 구조와 내 구조가 왜 다른가"부터 이야기를 시작할 수 있습니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">누구에게</span>
+        <h3>초기 문제정의가 필요한 실무자</h3>
+        <p>자료는 쌓여 있는데 무엇부터 확인할지 정리가 안 될 때, 조사항목 단위까지 내려간 초안이 필요한 경우.</p>
+      </div>
+    </div>
+
+    <div class="grid g2" style="margin-top:34px">
+      <div class="card">
+        <span class="tag">이럴 때 씁니다</span>
+        <ul class="clean">
+          <li>케이스를 받았고, 워크플랜 초안을 <b>오늘 안에</b> 만들어야 할 때</li>
+          <li>Exhibit이 10개 넘어가서 무엇을 근거로 쓸지 판단이 안 설 때</li>
+          <li>IQ가 Yes/No로 갈리는 케이스라 <b>분기 구조</b>를 짜야 할 때</li>
+          <li>내가 잡은 KQ가 MECE한지 <b>비교해볼 대상</b>이 필요할 때</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">이럴 땐 쓰지 마세요</span>
+        <ul class="clean">
+          <li>스캔 이미지 PDF — 텍스트 추출이 안 되면 아무것도 못 합니다</li>
+          <li>결과를 그대로 제출하려는 경우 — 초안이지 정답이 아닙니다</li>
+          <li>수치가 이미지로만 들어간 Exhibit에서 정량 근거를 기대할 때</li>
+          <li>대외비 자료 — API로 텍스트가 나간다는 점은 알고 쓰셔야 합니다</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── DEMO ─────────────── -->
+<section id="demo" class="dark">
+  <div class="wrap">
+    <span class="eyebrow">02 · 데모</span>
+    <h2 style="color:#fff">실제로 돌려본 48초</h2>
+    <p class="lead">HBS <i>Gogoro: From Electric Scooter to Energy Platform</i> (22페이지, 58,340자)를 넣고
+      워크플랜 엑셀을 받기까지. Issue Question 입력란은 비워서 <b>케이스에서 직접 IQ를 도출</b>하게 했습니다.
+      아래 재생 버튼을 누르면 바로 재생됩니다.</p>
+
+    <div class="videobox">
+      <video controls="" preload="metadata" playsinline="" poster="demo-poster.jpg">
+        <source src="demo.mp4" type="video/mp4">
+        이 브라우저는 video 태그를 지원하지 않습니다. <a href="demo.mp4">영상 파일 직접 열기</a>
+      </video>
+    </div>
+    <p class="caption">화면 기록 · 2026-07-30 · 모델 Sonnet 5 · 소요 238초 · 결과 IQ 2 · KQ 6 · SQ 13 · 조사항목 28 · Exhibit 13건 · 시트 6장</p>
+
+    <div class="grid g3" style="margin-top:34px">
+      <div class="card">
+        <span class="tag">사용자가 하는 일</span>
+        <h3>두 가지뿐</h3>
+        <p>PDF를 끌어다 놓고, API 키를 넣고, 버튼을 누른다. 그다음은 기다리기만 하면 됩니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">화면에서 확인</span>
+        <h3>다운로드 전에 미리보기</h3>
+        <p>케이스 요약 · Exhibit 분석 · IQ 쪼개기 · KQ·SQ·HYPO를 탭으로 훑어본 뒤 엑셀을 받습니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">받는 것</span>
+        <h3>편집 가능한 엑셀</h3>
+        <p><code>workplan.xlsx</code> — 학회 제출 포맷 그대로. 지우고 고치는 것을 전제로 만들었습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── HOW ─────────────── -->
+<section id="how">
+  <div class="wrap">
+    <span class="eyebrow">03 · 동작 방식</span>
+    <h2>한 번에 다 시키지 않고,<br>두 단계로 나눴습니다.</h2>
+    <p class="lead">읽는 일과 설계하는 일은 성격이 다른 작업입니다.
+      한 프롬프트에 몰아넣으면 케이스마다 결과 편차가 커집니다.</p>
+
+    <div class="tblwrap">
+      <table>
+        <thead>
+          <tr><th>단계</th><th>하는 일</th><th>산출</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="k">Stage 0<br><span style="font-weight:400;color:var(--muted);font-size:13px">브라우저</span></td>
+            <td>pdf.js로 PDF 텍스트 추출. 페이지 수·글자 수를 화면에 표시해 <b>제대로 읽혔는지 먼저 확인</b>시킵니다.</td>
+            <td>plain text</td>
+          </tr>
+          <tr>
+            <td class="k">Stage 1<br><span style="font-weight:400;color:var(--muted);font-size:13px">Claude</span></td>
+            <td>케이스 정독 — 핵심 의사결정 · 상황 · 트레이드오프 · 놓치기 쉬운 지점 · 사실 수집.
+                그리고 <b>Exhibit 전수 분석</b>: 구성 · 핵심 수치 · So What · 활용 가능 분석 · 데이터 함정.</td>
+            <td>스키마 고정 JSON</td>
+          </tr>
+          <tr>
+            <td class="k">Stage 2<br><span style="font-weight:400;color:var(--muted);font-size:13px">Claude</span></td>
+            <td>Stage 1 결과만 보고 워크플랜 설계 — IQ 도출(필요하면 Yes/No 분기 IQ) → IQ 쪼개기 →
+                KQ → SQ → 조사항목, 그리고 각 단계의 <b>HYPO · AF · Output Image</b>.</td>
+            <td>스키마 고정 JSON</td>
+          </tr>
+          <tr>
+            <td class="k">Stage 3<br><span style="font-weight:400;color:var(--muted);font-size:13px">브라우저</span></td>
+            <td>두 JSON을 합쳐 시트별로 서식을 입혀 엑셀 생성. 화면 미리보기도 같은 데이터로 그립니다.</td>
+            <td><code>workplan.xlsx</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid g3" style="margin-top:30px">
+      <div class="card">
+        <span class="tag">방향 1</span>
+        <h3>초안이지, 정답이 아니다</h3>
+        <p>그래서 화면 편집 기능보다 <b>엑셀 내보내기</b>를 먼저 만들었습니다. 사람이 손대기 가장 쉬운 포맷이기 때문입니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">방향 2</span>
+        <h3>구조를 스키마로 강제한다</h3>
+        <p>자유 텍스트 요약이면 매번 형태가 달라집니다. Tool Use로 JSON 스키마를 고정해 <b>항상 같은 구조</b>가 나오게 했습니다.</p>
+      </div>
+      <div class="card">
+        <span class="tag">방향 3</span>
+        <h3>서버를 아예 두지 않는다</h3>
+        <p>업로드한 PDF와 API 키가 이 페이지 밖으로 나가지 않습니다. 브라우저가 Anthropic API를 직접 호출합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── DIFF ─────────────── -->
+<section id="diff" class="soft">
+  <div class="wrap">
+    <span class="eyebrow">04 · 1주차 → 2주차</span>
+    <h2>무엇이, 왜 달라졌나</h2>
+    <p class="lead">1주차에 만든 것은 <b>기획서와 소개 페이지</b>였습니다. 동작하는 것은 없었습니다.
+      2주차에는 실제로 돌아가는 앱을 만들었고, 그 과정에서 <b>1주차 설계의 절반이 틀렸다는 것</b>을 알게 됐습니다.</p>
+
+    <div class="tblwrap">
+      <table>
+        <thead>
+          <tr><th style="width:150px">항목</th><th>1주차</th><th>2주차</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="k">결과물</td><td class="w1">PRD · TODO · 소개 페이지</td><td class="w2"><b>동작하는 앱</b> + Vercel 배포</td></tr>
+          <tr><td class="k">데이터 모델</td><td class="w1">KQ → SQ → Task (3단)</td><td class="w2"><b>IQ(분기) → KQ → SQ → 조사항목</b> + HYPO · AF · Output Image</td></tr>
+          <tr><td class="k">프롬프트</td><td class="w1">1회 호출로 전부 생성</td><td class="w2"><b>2단계 분리</b> — 정독·Exhibit / 워크플랜 설계</td></tr>
+          <tr><td class="k">Exhibit</td><td class="w1">고려 안 함</td><td class="w2"><b>전수 분석</b> — So What · 데이터 함정 · 이미지 전용 판별</td></tr>
+          <tr><td class="k">아키텍처</td><td class="w1">스택 미정 (Node? Python?)</td><td class="w2"><b>서버 없음</b> — HTML 1파일, 브라우저 단독 실행</td></tr>
+          <tr><td class="k">산출 엑셀</td><td class="w1">표 1장 구상</td><td class="w2"><b>시트 6~7장</b> — 요약 · Exhibit · KQ·SQ·HYPO · IQ별 구체화</td></tr>
+          <tr><td class="k">근거</td><td class="w1">일반적인 컨설팅 상식</td><td class="w2"><b>MCC Guide Book 4th Ed. · 신입교육 Day 1~4 · 학회 제출물 2종</b></td></tr>
+          <tr><td class="k">검증</td><td class="w1">없음</td><td class="w2"><b>실제 HBS 케이스로 테스트</b> + 품질 감사 13항목</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:44px">
+      <div class="change">
+        <span class="n">변화 01</span>
+        <h3>KQ·SQ·Task → IQ·KQ·SQ·조사항목 + 가설</h3>
+        <p>1주차에는 "Task"라는 이름을 썼습니다. 학회 제출물 2종을 실제로 뜯어보니 <b>맨 아래 칸은 할 일이 아니라 조사항목</b>이었고,
+          더 중요한 것은 각 질문마다 <b>HYPO(가설)와 AF(가설의 근거)</b>, 그리고 <b>Output Image(어떤 표·차트로 답을 낼 것인가)</b>가
+          붙어 있다는 점이었습니다. 가설 없는 워크플랜은 그냥 할 일 목록입니다.</p>
+        <div class="whyrow">
+          <div class="why"><b>왜 바꿨나</b>실제 포맷을 학습 자료로 넣기 전에는, 무엇이 빠졌는지조차 몰랐습니다.</div>
+          <div class="why"><b>어떻게 바꿨나</b>Guide Book과 제출물 2종을 지침서로 정리해 프롬프트에 통째로 주입했습니다.</div>
+        </div>
+      </div>
+
+      <div class="change">
+        <span class="n">변화 02</span>
+        <h3>분기 IQ를 만들 수 있게 했다</h3>
+        <p>실제 케이스는 "도입할 것인가?"에서 답이 갈립니다. Yes면 어떻게 할 것인가, No면 대신 무엇을 할 것인가 —
+          워크플랜이 두 갈래로 나뉩니다. 1주차 모델에는 이 개념이 없었습니다.
+          지금은 IQ1이 Yes/No 판단형이면 <b>IQ2-1 · IQ2-2를 조건부로 생성</b>합니다.</p>
+        <div class="whyrow">
+          <div class="why"><b>왜 바꿨나</b>1주차 피드백 — "케이스 유형마다 필요한 질문 구조가 다른데 하나의 프롬프트로 되나요?"</div>
+          <div class="why"><b>결과</b>Gogoro 테스트에서 IQ를 비워둔 채로도 3단 분기 구조를 스스로 만들어냈습니다.</div>
+        </div>
+      </div>
+
+      <div class="change">
+        <span class="n">변화 03</span>
+        <h3>프롬프트를 하나에서 둘로 쪼갰다</h3>
+        <p>1주차에는 한 번의 요청으로 KQ부터 Task까지 다 시켰습니다. 케이스에 따라 KQ가 7개로 늘거나
+          SQ와 Task의 구분이 무너지는 일이 반복됐습니다. 2주차에는 <b>읽기(Stage 1)</b>와 <b>설계(Stage 2)</b>를 분리했습니다.
+          Stage 2는 원문이 아니라 Stage 1의 정제된 JSON만 봅니다.</p>
+        <div class="whyrow">
+          <div class="why"><b>왜 바꿨나</b>한 번에 두 가지 성격의 일을 시키면 둘 다 대충 합니다.</div>
+          <div class="why"><b>부수 효과</b>Stage 1 결과를 따로 볼 수 있어 어디서 틀렸는지 추적이 됩니다.</div>
+        </div>
+      </div>
+
+      <div class="change">
+        <span class="n">변화 04</span>
+        <h3>서버를 없앴다</h3>
+        <p>1주차 PRD에는 "업로드된 PDF를 처리 직후 서버에서 삭제한다"고 적었습니다.
+          2주차에 생각을 바꿨습니다 — <b>서버에 안 남기는 가장 확실한 방법은 서버를 두지 않는 것</b>입니다.
+          지금은 HTML 파일 하나가 전부이고, 브라우저가 Anthropic API를 직접 호출합니다.
+          파일도 키도 이 페이지 밖으로 나가지 않습니다.</p>
+        <div class="whyrow">
+          <div class="why"><b>왜 바꿨나</b>1주차 피드백 — "학회 자료나 회사 케이스를 올려도 괜찮은가요?"</div>
+          <div class="why"><b>대가</b>사용자가 본인 API 키를 직접 준비해야 합니다. MVP에서는 감수할 만한 트레이드오프로 봤습니다.</div>
+        </div>
+      </div>
+
+      <div class="change">
+        <span class="n">변화 05</span>
+        <h3>Exhibit을 1급 시민으로 올렸다</h3>
+        <p>1주차 설계에는 Exhibit이라는 단어 자체가 없었습니다. 실제 HBS 케이스를 넣어보니
+          Gogoro는 Exhibit이 13건이었고, 워크플랜 품질의 절반이 <b>어느 Exhibit을 근거로 쓸 수 있는가</b>에 달려 있었습니다.
+          그래서 Exhibit별로 핵심 수치 · So What · 활용 가능한 분석 · <b>데이터 함정</b>까지 뽑는 단계를 넣었습니다.</p>
+        <div class="whyrow">
+          <div class="why"><b>실제로 잡아낸 것</b>Exhibit 4의 본문–표 가격 불일치, Exhibit 10이 5월까지만 있어 프로모션 효과 검증 불가 등.</div>
+          <div class="why"><b>한계도 드러남</b>13건 중 4건(31%)이 이미지라 수치를 읽을 수 없었습니다 — 아래 참조.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── LESSONS ─────────────── -->
+<section id="lessons">
+  <div class="wrap">
+    <span class="eyebrow">05 · 시행착오와 배운 점</span>
+    <h2>잘못 들어간 길들</h2>
+    <p class="lead">되돌린 결정과 빠뜨린 것을 그대로 남겨둡니다.
+      이 기록이 다음 단계의 판단 근거가 되기 때문입니다.</p>
+
+    <h3 style="margin:38px 0 20px; font-size:15px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)">1주차 — 기획 단계에서</h3>
+
+    <div class="mist fixed">
+      <span class="lbl">Mistake 01</span>
+      <h3>PRD 없이 기능부터 나열했다</h3>
+      <p>"PDF 올리면 엑셀 나오는 거"라는 한 줄만 들고 구현 목록을 만들었습니다.
+        할 일이 40개로 늘어났고, MVP에 필요 없는 간트차트·담당자 배정까지 초기 목록에 섞였습니다.</p>
+      <p><span class="badge">수정</span> PRD에 <b>Non-Goals 절을 먼저</b> 쓰고, 거기 적힌 항목을 TODO에서 Phase 3으로 밀어냈습니다.</p>
+    </div>
+
+    <div class="mist fixed">
+      <span class="lbl">Mistake 02</span>
+      <h3>TODO가 PRD에 없는 절을 가리키고 있었다</h3>
+      <p>TODO에 <code>(PRD 4.1절)</code>이라고 적어뒀는데 PRD에는 4.1절이 없었습니다.
+        아이디어를 TODO에만 먼저 적고 PRD 반영을 잊은 것입니다. 문서 두 개의 진실이 갈라졌습니다.</p>
+      <p><span class="badge">수정</span> 아이디어는 <b>PRD에 먼저</b> 반영하고, TODO는 그 하위 체크리스트로만 쓰는 규칙으로 바꿨습니다.</p>
+    </div>
+
+    <div class="mist fixed">
+      <span class="lbl">Mistake 03</span>
+      <h3>스택을 정하지 않고 라이브러리를 먼저 골랐다</h3>
+      <p>PDF 파싱은 Python이 좋다고 들어 pdfplumber를, 엑셀은 예제가 많아 보여 exceljs를 적어뒀습니다.
+        언어가 다른 조합을 한 표에 나란히 써놓고 한참 뒤에 알아차렸습니다.</p>
+      <p><span class="badge">수정</span> 순서를 뒤집어 <b>스택 확정을 Phase 0 첫 항목</b>으로 두었습니다.
+        결국 2주차에는 서버를 없애면서 이 문제 자체가 사라졌습니다.</p>
+    </div>
+
+    <h3 style="margin:44px 0 20px; font-size:15px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)">2주차 — 실제로 돌려보고 나서</h3>
+
+    <div class="mist fixed">
+      <span class="lbl">Mistake 04</span>
+      <h3>스키마 상한을 근거 없이 타이트하게 잡았다</h3>
+      <p>케이스 사실 수집 개수를 12~24개로 제한해뒀습니다. 실제 HBS 케이스를 넣자
+        <code>keyFacts 28개 (허용 12~24)</code>로 검증에 걸렸습니다.
+        본문 12페이지 + Exhibit 13건짜리 케이스에서 8개 카테고리를 채우면 카테고리당 3.5건만 해도 28건입니다.
+        <b>상한을 정할 때 실제 케이스 하나를 세어보지 않았던 것</b>이 원인이었습니다.</p>
+      <p><span class="badge">수정</span> maxItems 24 → 30, Exhibit별 핵심수치 상한도 5 → 6으로 조정.</p>
+    </div>
+
+    <div class="mist fixed">
+      <span class="lbl">Mistake 05</span>
+      <h3>이미지로만 들어간 Exhibit을 생각하지 못했다</h3>
+      <p>Gogoro 케이스의 Exhibit 3·6·7·8은 이미지라 PDF 텍스트 추출로 수치를 읽을 수 없습니다.
+        규칙이 없으면 <b>없는 수치를 있는 것처럼 지어낼 위험</b>이 있는 지점이었습니다.</p>
+      <p><span class="badge">수정</span> "이미지 전용 Exhibit은 데이터 공백으로 명시하고 근거로 쓰지 않는다"는 규칙을 Stage 1 지침에 추가.
+        수정 후 테스트에서 해당 Exhibit들은 어디에도 인용되지 않았고, 총소유비용은 <b>본문 수치로 대체 재구성</b>했다고 스스로 밝혔습니다.</p>
+    </div>
+
+    <div class="mist open">
+      <span class="lbl">Mistake 06</span>
+      <h3>80/20을 지침에 썼지만 지켜지지 않았다</h3>
+      <p>"중요한 가지를 더 깊게 파라"고 적었는데, 결과는 KQ 4개 × SQ 3개 × 조사항목 4개의
+        <b>완전 균등 트리</b>였습니다. 지침에 문장으로 적는 것만으로는 모델이 강약을 주지 않습니다.</p>
+      <p><span class="badge o">미해결</span> 지침을 검증 가능한 자기점검 형태로 고쳐뒀지만, 효과 확인은 다음 테스트 과제입니다.
+        여전히 균등하면 스키마 레벨에서 강제해야 합니다.</p>
+    </div>
+
+    <div class="mist fixed">
+      <span class="lbl">Mistake 07</span>
+      <h3>배포할 때 케이스 PDF까지 같이 올릴 뻔했다</h3>
+      <p>폴더에는 HBS 케이스 원본과 학회 지침서가 들어 있었습니다.
+        그대로 Vercel에 올렸다면 <b>URL을 아는 누구나 저작권 자료를 내려받을 수 있는</b> 상태가 됩니다.</p>
+      <p><span class="badge">수정</span> <code>.vercelignore</code>로 3개 파일만 올라가게 제한하고,
+        배포 후 <code>/Gogoro_case.pdf</code>가 <b>404가 뜨는지 직접 확인</b>하는 절차를 문서에 넣었습니다.
+        API 키를 환경변수에 넣지 않은 것도 같은 이유입니다 — 정적 사이트에서는 그대로 노출됩니다.</p>
+    </div>
+
+    <div class="mist open">
+      <span class="lbl">Mistake 08</span>
+      <h3>내가 만든 기준으로 내 결과를 채점했다</h3>
+      <p>품질 감사 13항목 중 10개 통과 · 1개 결함 · 2개 판정 유보가 나왔는데,
+        유보 2건은 <b>검사기 쪽이 틀린 false positive</b>였습니다. "대체 재구성"이라고 밝힌 것을 위반으로 잡아냈습니다.</p>
+      <p><span class="badge o">한계</span> 산출물을 만든 것과 같은 기준으로 검사했으니 자기 채점입니다.
+        사람 검토는 대체되지 않는다는 것이 결론입니다.</p>
+    </div>
+
+    <div class="lesson">
+      <p class="q">"한 번에 완성되는 것은 없다.<br>그리고 모르면 찾아보는 습관을 길러라."</p>
+
+      <h3>한 번에 완성되는 것은 없다</h3>
+      <p>1주차에 그럴듯한 기획서를 썼지만, 실제로 케이스 하나를 넣어보자마자
+        스키마 상한이 깨지고, 생각지 못한 이미지 Exhibit이 나오고, 지침에 써둔 80/20이 무시됐습니다.
+        <b>돌려보기 전에는 무엇이 틀렸는지 알 수 없습니다.</b>
+        그래서 2주차의 방식은 이렇게 바뀌었습니다 — 완벽한 설계를 먼저 하지 말고,
+        <b>돌아가는 것을 만들고 · 실제 데이터를 넣고 · 깨진 곳을 고친다.</b>
+        엑셀 스키마는 두 번 고쳤고, 프롬프트 지침은 네 군데를 다시 썼습니다.
+        지금 버전도 완성이 아니라 다음 테스트에서 또 깨질 예정입니다.</p>
+
+      <hr>
+
+      <h3>모르면 찾아보는 습관을 길러라</h3>
+      <p>이번에 막혔던 지점은 대부분 <b>몰라서</b> 막힌 것이었지, 어려워서 막힌 것이 아니었습니다.
+        브라우저에서 API를 직접 부르면 CORS에 막히는데, 이를 허용하는 헤더가 따로 있다는 것.
+        출력 형태를 고정하려면 요약을 부탁하는 대신 <b>Tool Use로 JSON 스키마를 강제</b>하면 된다는 것.
+        pdf.js는 워커 경로를 따로 지정해야 동작한다는 것.
+        정적 배포에서 특정 파일을 빼려면 <code>.vercelignore</code>를 쓴다는 것.
+        전부 문서에 이미 적혀 있었고, 찾아본 순간 10분 만에 해결됐습니다.</p>
+      <p style="margin-bottom:0">더 중요한 배움은 <b>도메인 쪽</b>이었습니다.
+        1주차의 KQ·SQ·Task 모델은 제가 아는 범위에서 상상한 구조였습니다.
+        학회 Guide Book과 실제 제출물 2종을 구해서 읽고 나서야 IQ · 분기 · HYPO · AF · Output Image가 보였습니다.
+        <b>내 머릿속에서 설계하지 말고, 실제로 그 일을 하는 사람의 산출물을 먼저 구해서 볼 것.</b>
+        이번 2주에서 가장 크게 바뀐 습관입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────── NEXT ─────────────── -->
+<section id="next" class="soft">
+  <div class="wrap">
+    <span class="eyebrow">06 · 남은 것</span>
+    <h2>아직 열려 있는 문제</h2>
+    <div class="grid g2" style="margin-top:26px">
+      <div class="card">
+        <span class="tag">한계</span>
+        <ul class="clean">
+          <li><b>이미지 Exhibit의 수치를 읽을 수 없다</b> — 구조적 한계. Vision 입력을 쓰면 풀리지만 현재는 텍스트 전용</li>
+          <li>스캔 이미지 PDF 미지원</li>
+          <li>병합 셀·다단 헤더가 있는 표는 텍스트 추출 과정에서 구조가 깨질 수 있다</li>
+          <li>품질 감사가 자기 채점이다</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag">다음 테스트에서 확인할 것</span>
+        <ul class="clean">
+          <li>80/20 지침 수정이 실제로 효과가 있는지</li>
+          <li>다른 유형의 케이스 — 원인 규명형처럼 IQ 분기가 안 생기는 케이스</li>
+          <li>Issue Question을 지정해준 경우 그대로 IQ1로 쓰는지</li>
+          <li>Exhibit이 없는 케이스 · 스캔 PDF의 에러 메시지</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:48px; text-align:center">
+      <h2 style="margin-bottom:14px">직접 넣어보세요</h2>
+      <p style="max-width:52ch; margin:0 auto 26px">텍스트 추출이 가능한 케이스 PDF와 Claude API 키만 있으면 됩니다.
+        파일도 키도 브라우저 밖으로 나가지 않습니다.</p>
+      <a class="btn" href="https://mcc-workplan.vercel.app/workplan-app" target="_blank" rel="noopener">
+        mcc-workplan.vercel.app 체험하기 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>MCC Workplan</b> · HBS 케이스 PDF → 케이스요약 · Exhibit분석 · IQ·KQ·SQ·HYPO → Excel</p>
+    <p>PRD 2026-07-22 · 1주차 소개 페이지 2026-07-28 · 2주차 앱 · 테스트 · 배포 2026-07-30</p>
+    <p style="margin-top:14px">
+      <a href="workplan-app.html">앱 (로컬)</a> ·
+      <a href="workplan.html">1주차 소개 페이지</a> ·
+      <a href="https://mcc-workplan.vercel.app/workplan-app" target="_blank" rel="noopener">배포 버전</a>
+    </p>
+  </div>
+</footer>
+
+
+
+</body></html>
